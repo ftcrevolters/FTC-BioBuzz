@@ -62,6 +62,13 @@ public class intakeMechanism implements Mechanism {
         .setStart(() -> intakeMotor.setPower(0))
                 .requiring(intakeMotor);
 
+    }
+
+    public Command spitIntake(){
+        return Command.build()
+                .setStart(() -> intakeMotor.setPower(-1))
+                .requiring(intakeMotor);
+    }
 
     Command myFirstCommand = Command.build()
             .setStart(() -> { })
