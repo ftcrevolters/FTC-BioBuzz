@@ -15,6 +15,9 @@ public class intakeMechanism implements Mechanism {
 
     // Declare variables for the intake mechanism with all the hardware needed
     private DcMotor armMotor;
+
+    private DcMotor intakeMotor;
+
     private HardwareMap hmap;
     private Telemetry telemetry;
 
@@ -25,6 +28,8 @@ public class intakeMechanism implements Mechanism {
         this.telemetry = telemetry;
         armMotor = hmap.get(DcMotor.class, "armMotor");
         armMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        intakeMotor = hmap.get(DcMotor.class, "intakeMotor");
+        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         telemetry.addData("Intake Mechanism", "Initialized");
         telemetry.update();
     }
@@ -47,6 +52,15 @@ public class intakeMechanism implements Mechanism {
                 .setEnd(endCondition -> armMotor.setPower(0))
                 .requiring(armMotor);
     }
+    public Command startIntake(){
+        return Command.build()
+        .setStart(() -> intakeMotor.setPower(1))
+                .requiring(intakeMotor);
+    }
+    public Command stopIntake(){
+        return Command.build()
+        .setStart(() -> intakeMotor.setPower(0))
+                .requiring(intakeMotor);
 
 
     Command myFirstCommand = Command.build()
