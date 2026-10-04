@@ -20,8 +20,8 @@ dependencies {
     implementation 'com.pedropathing:tuning:1.0.1'
     implementation 'com.pedropathing.ivy:pedro:1.1.1'
 
-    implementation 'dev.nextftc.v2:control:0.1.0'
-    implementation 'dev.nextftc.v2:hardware:0.1.0'
-    implementation 'dev.nextftc.v2:robot:0.1.0'
+    //implementation 'dev.nextftc.v2:control:0.1.0'
+    //implementation 'dev.nextftc.v2:hardware:0.1.0'
+    //implementation 'dev.nextftc.v2:robot:0.1.0'
 }
 
