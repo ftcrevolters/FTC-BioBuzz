@@ -24,7 +24,6 @@ public class MyOpMode extends LinearOpMode {
 
         // Compose: raise the arm, wait 200ms
         Command sequence = sequential(
-                intake.raiseArm(2.0),
                 waitMs(200)
         );
 

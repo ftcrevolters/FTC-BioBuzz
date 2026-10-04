@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.intakeMechanism;
+import org.firstinspires.ftc.teamcode.commands.intakeCommand;
 
 public class Robot {
     public HardwareMap hardwaremap;
@@ -13,6 +15,7 @@ public class Robot {
     public  Robot(OpMode opmode){
         hardwaremap = opmode.hardwareMap;
         telemetry = opmode.telemetry;
-        intake = new Intake(this);
+        intakeMechanism intake = new intakeMechanism(hardwaremap, telemetry);
+        intakeCommand intakeCommand = new intakeCommand(intake);
     }
 }

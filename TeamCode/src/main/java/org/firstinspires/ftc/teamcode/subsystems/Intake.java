@@ -22,8 +22,6 @@ public class Intake {
     public Intake(Robot robot){
         motor = robot.hardwaremap.get(DcMotor.class, "motor");
         this.telemetry = robot.telemetry;
-
-
     }
 
     public Command on(){
