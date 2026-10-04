@@ -22,20 +22,46 @@ public class ExampleAuto extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     // Poses
-    private final Pose startPose = poseFactory.of(5.6, 135.1, 90);
-    private final Pose parkPose = poseFactory.of(5.6, 104.8, 90);
+    private final Pose startPose = poseFactory.of(84, 132, 270);
+
+    private final Pose firstPose = poseFactory.of(132, 132, 90);
+
+    private final Pose secondPose = poseFactory.of(84, 12, 90);
+
+    private final Pose thirdPose = poseFactory.of(96, 12, 270);
+
+    private final Pose fourthPose = poseFactory.of(84, 12, 90);
+    private final Pose parkPose = poseFactory.of(48, 132, 180);
 
     // Path methods
-
-
-    private Path startToPark(){
-        return line(startPose, parkPose).linear(startPose, parkPose);
+    private Path startToFirst(){
+        return line(startPose, firstPose).linear(startPose, firstPose);
     }
+
+    private Path firstToSecond(){
+        return line(firstPose, secondPose).linear(firstPose, secondPose);
+    }
+
+    private Path secondToThird(){
+        return line(secondPose, thirdPose).linear(secondPose, thirdPose);
+    }
+
+    private Path thirdToFourth(){
+        return line(thirdPose, fourthPose).linear(thirdPose, fourthPose);
+    }
+    private Path fourthToPark(){
+        return line(fourthPose, parkPose).linear(fourthPose, parkPose);
+    }
+
+
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToPark())
-                // Add mechanism commands here.
+                follow(follower, startToFirst()),
+                follow(follower, firstToSecond()),
+                follow(follower, secondToThird()),
+                follow(follower, thirdToFourth()),
+                follow(follower, fourthToPark())
         );
     }
 
