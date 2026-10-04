@@ -6,6 +6,7 @@ import com.pedropathing.ivy.behaviors.ConflictBehavior;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -14,23 +15,26 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class depositMechanism{
 
     // Declare variables for the intake mechanism with all the hardware needed
-    private DcMotor armMotor;
+    private DcMotor depositMotor;
     private HardwareMap hmap;
     private Telemetry telemetry;
 
-    private final DcMotorEx wheel;
+    private int DEPOSIT_STATUS;
+    private double depositPower = 0.5;
+
+
 
     // Constructor for the intake mechanism
 
     public depositMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
         this.hmap = hardwareMap;
         this.telemetry = telemetry;
-        armMotor = hmap.get(DcMotor.class, "armMotor");
-        armMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        depositMotor = hmap.get(DcMotor.class, "intakeMotor");
+        depositMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+
         telemetry.addData("Deposit Mechanism", "Initialized");
         telemetry.update();
-        wheel = hardwareMap.get(DcMotorEx.class, "wheelMotor");
-        wheel.setDirection(DcMotor.Direction.FORWARD);
     }
     // Methods for the deposit mechanism
 
@@ -45,16 +49,16 @@ public class depositMechanism{
     // commands for the deposit mechanism
     public Command startDeposit() {
         return Command.build()
-                .setStart(() -> wheel.setPower(0.5))
+                .setStart(() -> depositMotor.setPower(0.7))
                 .setDone(() -> true)
-                .requiring(wheel);
+                .requiring(depositMotor);
     }
 
     public Command startShoot() {
         return Command.build()
                 .setStart(() -> {})
                 .setDone(() -> false)
-                .requiring(wheel)
+                .requiring(depositMotor)
                 .setInterruptedBehavior(InterruptedBehavior.END)
                 .setBlockedBehavior(BlockedBehavior.CANCEL)
                 .setConflictBehavior(ConflictBehavior.OVERRIDE);
@@ -62,27 +66,39 @@ public class depositMechanism{
     public Command endShoot() {
         return Command.build()
                 .setStart(() -> {
-                    wheel.setPower(0);
+                    depositMotor.setPower(0);
                 })
                 .setDone(() -> true)
-                .requiring(wheel);
+                .requiring(depositMotor);
     }
 
+    public void start()
+    {
+        depositMotor.setPower(depositPower);
+    }
 
+    public int getDeposit(){
+        return DEPOSIT_STATUS;
+    }
 
-    Command myFirstCommand = Command.build()
-            .setStart(() -> {
-            })
-            .setExecute(() -> {
-            })
-            .setDone(() -> {
-                return true;
-            })
-            .setEnd(endCondition -> {
-            })
-            .requiring(/* requirements */)
-            .setInterruptedBehavior(InterruptedBehavior.END)
-            .setBlockedBehavior(BlockedBehavior.CANCEL)
-            .setConflictBehavior(ConflictBehavior.OVERRIDE)
-            .setPriority(1);
+    public void setDeposit(double power)
+    {
+        depositPower = power;
+    }
+
+    private void update()
+    {
+        if (depositPower == 0)
+            DEPOSIT_STATUS = 0;
+        if (depositPower > 0)
+            DEPOSIT_STATUS = 1;
+        if (depositPower < 0)
+            DEPOSIT_STATUS = -1;
+    }
+
+    public void periodic()
+    {
+        update();
+    }
+
 }
