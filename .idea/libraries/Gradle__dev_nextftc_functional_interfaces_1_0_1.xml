@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: dev.nextftc:functional-interfaces:1.0.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="dev.nextftc" artifactId="functional-interfaces" version="1.0.1" baseVersion="1.0.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/dev.nextftc/functional-interfaces/1.0.1/fc201214a68220603c41e1f783cf0828842c39a6/functional-interfaces-1.0.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

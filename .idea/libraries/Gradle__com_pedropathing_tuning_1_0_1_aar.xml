@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: com.pedropathing:tuning:1.0.1@aar" external-system-id="GRADLE">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/9.1.0/transforms/81d6f7d486c6780c4b465ebbd7c79464/workspace/transformed/tuning-1.0.1/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/9.1.0/transforms/81d6f7d486c6780c4b465ebbd7c79464/workspace/transformed/tuning-1.0.1/AndroidManifest.xml" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.pedropathing/tuning/1.0.1/c4cc80cd51e50a104d16ba8492580ac9a71f889c/tuning-1.0.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

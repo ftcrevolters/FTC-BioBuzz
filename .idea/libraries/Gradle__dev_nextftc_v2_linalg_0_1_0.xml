@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: dev.nextftc.v2:linalg:0.1.0" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="dev.nextftc.v2" artifactId="linalg" version="0.1.0" baseVersion="0.1.0" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/dev.nextftc.v2/linalg/0.1.0/615bc2b28241b8dd7c4c861bf57d518ab1fcc299/linalg-0.1.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

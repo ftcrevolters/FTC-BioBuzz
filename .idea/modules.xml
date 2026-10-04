@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/FtcRobotController/FTC-BioBuzz.FtcRobotController.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/FtcRobotController/FTC-BioBuzz.FtcRobotController.androidTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/FtcRobotController/FTC-BioBuzz.FtcRobotController.main.iml" filepath="$PROJECT_DIR$/.idea/modules/FtcRobotController/FTC-BioBuzz.FtcRobotController.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/FtcRobotController/FTC-BioBuzz.FtcRobotController.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/FtcRobotController/FTC-BioBuzz.FtcRobotController.unitTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/TeamCode/FTC-BioBuzz.TeamCode.iml" filepath="$PROJECT_DIR$/.idea/modules/TeamCode/FTC-BioBuzz.TeamCode.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/TeamCode/FTC-BioBuzz.TeamCode.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/TeamCode/FTC-BioBuzz.TeamCode.androidTest.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/TeamCode/FTC-BioBuzz.TeamCode.main.iml" filepath="$PROJECT_DIR$/.idea/modules/TeamCode/FTC-BioBuzz.TeamCode.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/TeamCode/FTC-BioBuzz.TeamCode.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/TeamCode/FTC-BioBuzz.TeamCode.unitTest.iml" />
+    </modules>
+  </component>
+</project>
