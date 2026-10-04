@@ -9,9 +9,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-import dev.nextftc.robot.Mechanism;
-
-public class intakeMechanism implements Mechanism {
+public class intakeMechanism{
 
     // Declare variables for the intake mechanism with all the hardware needed
     private DcMotor armMotor;
