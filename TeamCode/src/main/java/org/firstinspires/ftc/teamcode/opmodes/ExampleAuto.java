@@ -1,0 +1,94 @@
+package org.firstinspires.ftc.teamcode.opmodes;
+
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
+import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+
+@Autonomous
+public class ExampleAuto extends OpMode {
+    private Follower follower;
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+
+    // Poses
+    private final Pose startPose = poseFactory.of(84, 132, 270);
+
+    private final Pose firstPose = poseFactory.of(132, 132, 90);
+
+    private final Pose secondPose = poseFactory.of(84, 12, 90);
+
+    private final Pose thirdPose = poseFactory.of(96, 12, 270);
+
+    private final Pose fourthPose = poseFactory.of(84, 12, 90);
+    private final Pose parkPose = poseFactory.of(48, 132, 180);
+
+    // Path methods
+    private Path startToFirst(){
+        return line(startPose, firstPose).linear(startPose, firstPose);
+    }
+
+    private Path firstToSecond(){
+        return line(firstPose, secondPose).linear(firstPose, secondPose);
+    }
+
+    private Path secondToThird(){
+        return line(secondPose, thirdPose).linear(secondPose, thirdPose);
+    }
+
+    private Path thirdToFourth(){
+        return line(thirdPose, fourthPose).linear(thirdPose, fourthPose);
+    }
+    private Path fourthToPark(){
+        return line(fourthPose, parkPose).linear(fourthPose, parkPose);
+    }
+
+
+
+    private Command autoRoutine() {
+        return sequential(
+                follow(follower, startToFirst()),
+                follow(follower, firstToSecond()),
+                follow(follower, secondToThird()),
+                follow(follower, thirdToFourth()),
+                follow(follower, fourthToPark())
+        );
+    }
+
+    @Override
+    public void init() {
+        Scheduler.reset();
+
+        follower = Constants.create(hardwareMap);
+        follower.setPose(startPose);
+        follower.update();
+    }
+
+    @Override
+    public void start() {
+        schedule(autoRoutine());
+    }
+
+    @Override
+    public void loop() {
+        follower.update();
+        Scheduler.execute();
+        // add your other methods needed in the loop here
+
+        telemetry.addData("X", follower.pose().x());
+        telemetry.addData("Y", follower.pose().y());
+        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Follower Mode", follower.mode());
+        telemetry.update();
+    }
+}
