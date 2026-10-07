@@ -24,7 +24,7 @@ public class ExampleAuto extends OpMode {
     // Poses
     private final Pose startPose = poseFactory.of(84, 132, 270);
 
-    private final Pose firstPose = poseFactory.of(132, 132, 90);
+    private final Pose firstPose = poseFactory.of(132, 132, 270);
 
     private final Pose secondPose = poseFactory.of(84, 12, 90);
 
@@ -57,11 +57,11 @@ public class ExampleAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToFirst()),
-                follow(follower, firstToSecond()),
-                follow(follower, secondToThird()),
-                follow(follower, thirdToFourth()),
-                follow(follower, fourthToPark())
+                follow(follower, startToFirst())
+                //follow(follower, firstToSecond()),
+                //follow(follower, secondToThird()),
+                //follow(follower, thirdToFourth()),
+                //follow(follower, fourthToPark())
         );
     }
 
@@ -72,6 +72,16 @@ public class ExampleAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
+    }
+    @Override
+    public void init_loop(){
+        follower.update();
+        telemetry.addData("X", follower.pose().x());
+        telemetry.addData("Y", follower.pose().y());
+        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        telemetry.addData("Follower Mode", follower.mode());
+        telemetry.update();
+
     }
 
     @Override
