@@ -29,8 +29,8 @@ public class depositMechanism{
     public depositMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
         this.hmap = hardwareMap;
         this.telemetry = telemetry;
-        depositMotor = hmap.get(DcMotor.class, "intakeMotor");
-        depositMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        depositMotor = hmap.get(DcMotor.class, "depositMotor");
+        depositMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
 
         telemetry.addData("Deposit Mechanism", "Initialized");
