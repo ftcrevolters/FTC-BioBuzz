@@ -26,7 +26,7 @@ public class ExampleAuto extends OpMode {
 
     private final Pose firstPose = poseFactory.of(132, 132, 270);
 
-    private final Pose secondPose = poseFactory.of(84, 12, 90);
+    private final Pose secondPose = poseFactory.of(120, 110, 270);
 
     private final Pose thirdPose = poseFactory.of(96, 12, 270);
 
@@ -57,8 +57,8 @@ public class ExampleAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToFirst())
-                //follow(follower, firstToSecond()),
+                follow(follower, startToFirst()),
+                follow(follower, firstToSecond())
                 //follow(follower, secondToThird()),
                 //follow(follower, thirdToFourth()),
                 //follow(follower, fourthToPark())
