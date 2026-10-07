@@ -47,31 +47,6 @@ public class depositMechanism{
     // periodic method for the deposit mechanism
 
     // commands for the deposit mechanism
-    public Command startDeposit() {
-        return Command.build()
-                .setStart(() -> depositMotor.setPower(0.7))
-                .setDone(() -> true)
-                .requiring(depositMotor);
-    }
-
-    public Command startShoot() {
-        return Command.build()
-                .setStart(() -> {})
-                .setDone(() -> false)
-                .requiring(depositMotor)
-                .setInterruptedBehavior(InterruptedBehavior.END)
-                .setBlockedBehavior(BlockedBehavior.CANCEL)
-                .setConflictBehavior(ConflictBehavior.OVERRIDE);
-    }
-    public Command endShoot() {
-        return Command.build()
-                .setStart(() -> {
-                    depositMotor.setPower(0);
-                })
-                .setDone(() -> true)
-                .requiring(depositMotor);
-    }
-
     public void start()
     {
         depositMotor.setPower(depositPower);

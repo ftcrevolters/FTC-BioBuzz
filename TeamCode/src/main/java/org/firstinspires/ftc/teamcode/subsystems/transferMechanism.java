@@ -26,43 +26,6 @@ public class transferMechanism {
         transferMotor.setPower(transferPower);
     }
 
-    public Command startTransfer() {
-        return Command.build()
-                .setStart(() -> transferMotor.setPower(0.7))
-                .setDone(() -> true)
-                .requiring(transferMotor);
-    }
-
-    public Command startShoot() {
-        return Command.build()
-                .setStart(() -> {
-                    transferMotor.setPower(0.5);
-
-
-                })
-                .setExecute(() -> {
-                    start();
-                })
-                .setDone(() -> {
-                    return true;
-                })
-                .setEnd(endCondition -> {
-                })
-                .requiring();
-    }
-
-    public Command endShoot() {
-        return Command.build()
-                .setStart(() -> {
-                    transferMotor.setPower(0);
-                })
-                .setDone(() -> {
-                    return true;
-                })
-                .setEnd(endCondition -> {
-                })
-                .requiring();
-    }
 
     public int getDeposit() {
         return TRANSFER_STATUS;
