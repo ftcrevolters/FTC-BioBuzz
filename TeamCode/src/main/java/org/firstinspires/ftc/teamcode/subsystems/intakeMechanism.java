@@ -46,8 +46,6 @@ public class intakeMechanism{
     /**
      * Start intake motor
      */
-
-
     public void start()
     {
         intakeMotor.setPower(intakePower);
@@ -55,11 +53,19 @@ public class intakeMechanism{
 
     // Getters for the intake mechanism
     // 0 - stop, 1 - intake, -1 - spit
+
+    /**
+     * Get Intake
+     * @return
+     */
     public int getIntake()
     {
         return INTAKE_STATUS;
     }
     // Setters for the intake mechanism
+    /**
+     * Set intake
+     */
 
     public void setIntake(double power)
     {
@@ -67,6 +73,10 @@ public class intakeMechanism{
     }
 
     // Update method for the intake mechanism
+
+    /**
+     * update
+     */
     private void update()
     {
         if (intakePower == 0)
@@ -78,6 +88,10 @@ public class intakeMechanism{
     }
     // periodic method for the intake mechanism
 
+    /**
+     * Number of pollens
+     * @return
+     */
     public int pollenCount()
     {
         return count;
