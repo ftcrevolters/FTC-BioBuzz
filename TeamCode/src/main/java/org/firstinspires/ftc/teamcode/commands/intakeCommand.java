@@ -12,6 +12,11 @@ public class intakeCommand {
     {
      this.intake = intake;
     }
+
+    /**
+     * Starts the intake
+     * @return
+     */
     public Command startIntake(){
         return Command.build()
                 .setStart(()->{
@@ -28,6 +33,10 @@ public class intakeCommand {
                 .requiring();
     }
 
+    /**
+     * Stops the intake from moving
+     * @return
+     */
     public Command stopIntake(){
         return Command.build()
                 .setStart(()->{
@@ -41,6 +50,10 @@ public class intakeCommand {
                 .requiring();
     }
 
+    /**
+     * Spits the intake if anything is to be jammed
+     * @return
+     */
     public Command spitIntake(){
         return Command.build()
                 .setStart(()->{

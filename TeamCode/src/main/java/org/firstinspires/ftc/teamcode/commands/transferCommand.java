@@ -13,6 +13,11 @@ public class transferCommand {
         this.transfer = transfer;
 
     }
+
+    /**
+     * starts sending pollen/nectar to deposit
+     * @return
+     */
     public Command startShoot(){
         return Command.build()
                 .setStart(()->{
@@ -26,6 +31,11 @@ public class transferCommand {
                 .setEnd(endCondition->{})
                 .requiring();
     }
+
+    /**
+     * stops sending pollen/nectar to deposit
+     * @return
+     */
     public Command endShoot() {
         return Command.build()
                 .setStart(() -> {

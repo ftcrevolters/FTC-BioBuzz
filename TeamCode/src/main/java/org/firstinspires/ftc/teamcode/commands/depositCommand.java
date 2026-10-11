@@ -14,6 +14,11 @@ public class depositCommand  {
     public depositCommand(depositMechanism deposit){
         this.deposit = deposit;
     }
+
+    /**
+     * starts the motor for shooting
+     * @return
+     */
     public Command startDeposit(){
         return Command.build()
                 .setStart(()->{
@@ -23,6 +28,11 @@ public class depositCommand  {
 
                 .requiring();
     }
+
+    /**
+     * Starts shooting command
+     * @return
+     */
     public Command startShoot(){
         return Command.build()
                 .setStart(()->{
@@ -38,11 +48,15 @@ public class depositCommand  {
                 .requiring();
     }
 
+    /**
+     * Stop shooting command
+     * @return
+     */
     public Command endShoot() {
         return Command.build()
                 .setStart(() -> {
                     deposit.setDeposit(0);
-                    deposit.endShoot();
+
                 })
                 .setDone(()->{
                     return true;
