@@ -47,6 +47,10 @@ public class depositMechanism{
     // periodic method for the deposit mechanism
 
     // commands for the deposit mechanism
+
+    /**
+     * Starts the deposit command
+     */
     public void start()
     {
         depositMotor.setPower(depositPower);
@@ -56,10 +60,19 @@ public class depositMechanism{
         return DEPOSIT_STATUS;
     }
 
+    /**
+     * Starts the deposit power
+     * @param power
+     */
+
     public void setDeposit(double power)
     {
         depositPower = power;
     }
+
+    /**
+     * Checking Status for Deposit
+     */
 
     private void update()
     {
