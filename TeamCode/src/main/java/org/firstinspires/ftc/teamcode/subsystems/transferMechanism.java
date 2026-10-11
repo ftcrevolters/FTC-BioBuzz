@@ -47,4 +47,8 @@ public class transferMechanism {
     public void periodic() {
         update();
     }
+
+    public void endShoot() {
+        transferMotor.setPower(0);
+    }
 }
