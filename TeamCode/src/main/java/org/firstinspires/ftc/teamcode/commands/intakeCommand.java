@@ -8,9 +8,14 @@ import org.firstinspires.ftc.teamcode.subsystems.intakeMechanism;
 public class intakeCommand {
     // commands for the intake mechanism
     intakeMechanism intake;
-    public intakeCommand(intakeMechanism intake)
+    HardwareMap hmap;
+    Telemetry telemetry;
+
+    public intakeCommand(HardwareMap hardwareMap, Telemetry telemetry)
     {
-     this.intake = intake;
+        this.hmap = hardwareMap;
+        this.telemetry = telemetry;
+        this.intake = new intakeMechanism(hardwareMap, telemetry);
     }
 
     /**

@@ -12,14 +12,14 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 public class Intake {
-    DcMotor motor;
-    Mode mode = Mode.OFF;
-    double power = 1;
-    double off = 0;
-    double reverse = -1;
-    Telemetry telemetry;
+    private DcMotor motor;
+    private Mode mode = Mode.OFF;
+    private double power = 1;
+    private double off = 0;
+    private double reverse = -1;
+    private Telemetry telemetry;
 
-    public Intake(Robot robot){
+    private Intake(Robot robot){
         motor = robot.hardwaremap.get(DcMotor.class, "motor");
         this.telemetry = robot.telemetry;
     }
