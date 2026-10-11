@@ -27,8 +27,11 @@ public class intakeMechanism{
     private Telemetry telemetry;
 
     // Constructor for the intake mechanism
+
     /**
      * Constructor
+     * @param hardwareMap
+     * @param telemetry
      */
 
     public intakeMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
@@ -43,8 +46,9 @@ public class intakeMechanism{
         telemetry.update();
     }
     // Methods for the intake mechanism
+
     /**
-     * Start intake motor
+     * Start motor
      */
     public void start()
     {
@@ -65,6 +69,7 @@ public class intakeMechanism{
     // Setters for the intake mechanism
     /**
      * Set intake
+     * @return
      */
 
     public void setIntake(double power)
@@ -76,6 +81,7 @@ public class intakeMechanism{
 
     /**
      * update
+     * @return
      */
     private void update()
     {
