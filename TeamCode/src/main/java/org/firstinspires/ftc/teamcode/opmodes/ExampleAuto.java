@@ -30,8 +30,9 @@ public class ExampleAuto extends OpMode {
     private final Pose firstPose = poseFactory.of(132, 132, 270);
 
     private final Pose secondPose = poseFactory.of(83, 22, 270);
+    private final Pose controlPose1 = poseFactory.of(103.24454148471617, 121.04257641921396, 0);
 
-    private final Pose controlPose1 = poseFactory.of(141.0422, 69.3796, 0);
+    private final Pose controlPose2 = poseFactory.of(128.18777292576416, 55.27620087336244, 0);
 
     private final Pose thirdPose = poseFactory.of(96, 12, 270);
 
