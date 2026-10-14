@@ -10,8 +10,8 @@ public abstract class Robot_Opmode extends OpMode {
 
     public  void init(){
         Scheduler.reset();
-        robot = new Robot(this);
-        schedule(robot.intake.periodic());
+        //robot = new Robot(this);
+        //schedule(robot.intake.periodic());
     }
     @Override
     public void init_loop() {

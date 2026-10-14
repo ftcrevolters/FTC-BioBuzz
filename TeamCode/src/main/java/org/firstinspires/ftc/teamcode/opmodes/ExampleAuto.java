@@ -22,12 +22,13 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 @Autonomous
 public class ExampleAuto extends OpMode {
     private Robot robot;
+
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     // Poses
     private final Pose startPose = poseFactory.of(84, 132, 270);
 
-    private final Pose firstPose = poseFactory.of(132, 132, 270);
+    private final Pose firstPose = poseFactory.of(128.6, 126.1, 270);
 
     private final Pose secondPose = poseFactory.of(83, 22, 270);
     private final Pose controlPose1 = poseFactory.of(103.24454148471617, 121.04257641921396, 0);
