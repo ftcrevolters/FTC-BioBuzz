@@ -9,6 +9,7 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -26,7 +27,9 @@ public class ExampleAuto extends OpMode {
 
     private final Pose firstPose = poseFactory.of(132, 132, 270);
 
-    private final Pose secondPose = poseFactory.of(120, 110, 270);
+    private final Pose secondPose = poseFactory.of(83, 22, 270);
+
+    private final Pose controlPose1 = poseFactory.of(141.0422, 69.3796, 0);
 
     private final Pose thirdPose = poseFactory.of(96, 12, 270);
 
@@ -39,7 +42,9 @@ public class ExampleAuto extends OpMode {
     }
 
     private Path firstToSecond(){
-        return line(firstPose, secondPose).linear(firstPose, secondPose);
+        //return line(firstPose, secondPose).linear(firstPose, secondPose);
+        return curve(firstPose, controlPose1, secondPose).linear(firstPose, secondPose);
+
     }
 
     private Path secondToThird(){
