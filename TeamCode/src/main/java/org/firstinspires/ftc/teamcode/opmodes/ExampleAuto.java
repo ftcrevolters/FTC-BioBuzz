@@ -11,15 +11,17 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.api.Paths.path;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous
 public class ExampleAuto extends OpMode {
-    private Follower follower;
+    private Robot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     // Poses
@@ -62,8 +64,12 @@ public class ExampleAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToFirst()),
-                follow(follower, firstToSecond())
+                robot.Follow(startToFirst()),
+                robot.Follow(firstToSecond()),
+                robot.Follow(secondToThird()),
+                robot.Follow(thirdToFourth()),
+                robot.Follow(fourthToPark())
+
                 //follow(follower, secondToThird()),
                 //follow(follower, thirdToFourth()),
                 //follow(follower, fourthToPark())
@@ -73,19 +79,22 @@ public class ExampleAuto extends OpMode {
     @Override
     public void init() {
         Scheduler.reset();
+        robot = new Robot(hardwareMap);
+        robot.setPose(startPose);
+        schedule(robot.periodic());
 
-        follower = Constants.create(hardwareMap);
-        follower.setPose(startPose);
-        follower.update();
     }
     @Override
     public void init_loop(){
-        follower.update();
-        telemetry.addData("X", follower.pose().x());
-        telemetry.addData("Y", follower.pose().y());
-        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
-        telemetry.addData("Follower Mode", follower.mode());
-        telemetry.update();
+        //robot.periodic();
+        schedule(robot.periodic());
+
+
+        //telemetry.addData("X", robot.pose().x());
+        //telemetry.addData("Y", follower.pose().y());
+        //telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        //telemetry.addData("Follower Mode", follower.mode());
+        //telemetry.update();
 
     }
 
@@ -96,14 +105,13 @@ public class ExampleAuto extends OpMode {
 
     @Override
     public void loop() {
-        follower.update();
         Scheduler.execute();
         // add your other methods needed in the loop here
 
-        telemetry.addData("X", follower.pose().x());
-        telemetry.addData("Y", follower.pose().y());
-        telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
-        telemetry.addData("Follower Mode", follower.mode());
-        telemetry.update();
+        //telemetry.addData("X", follower.pose().x());
+       // telemetry.addData("Y", follower.pose().y());
+        //telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+       // telemetry.addData("Follower Mode", follower.mode());
+        //telemetry.update();
     }
 }
