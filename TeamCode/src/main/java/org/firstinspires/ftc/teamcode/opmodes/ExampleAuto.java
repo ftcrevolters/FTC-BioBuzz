@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -23,54 +24,33 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 public class ExampleAuto extends OpMode {
     private Robot robot;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
 
     // Poses
-    private final Pose startPose = poseFactory.of(84, 132, 270);
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose firstPose = poseFactory.of(128.6, 126.1, 270);
+    private final Pose start = poseFactory.of(84, 132, 270);
+    private final Pose path1 = poseFactory.of(126, 128, 90);
+    private final Pose point2Start = poseFactory.of(126, 128, 90);
+    private final Pose point2 = poseFactory.of(87.0895, 30.6179, 90);
+    private final Pose point2Control1 = poseFactory.of(110.0087, 84.8777, 0);
 
-    private final Pose secondPose = poseFactory.of(83, 22, 270);
-    private final Pose controlPose1 = poseFactory.of(103.24454148471617, 121.04257641921396, 0);
-
-    private final Pose controlPose2 = poseFactory.of(128.18777292576416, 55.27620087336244, 0);
-
-    private final Pose thirdPose = poseFactory.of(96, 12, 270);
-
-    private final Pose fourthPose = poseFactory.of(84, 12, 90);
-    private final Pose parkPose = poseFactory.of(48, 132, 180);
-
-    // Path methods
-    private Path startToFirst(){
-        return line(startPose, firstPose).linear(startPose, firstPose);
+    public Path path1() {
+        return Paths.line(start, path1).linear(start, path1);
     }
 
-    private Path firstToSecond(){
-        //return line(firstPose, secondPose).linear(firstPose, secondPose);
-        return curve(firstPose, controlPose1, secondPose).linear(firstPose, secondPose);
-
-    }
-
-    private Path secondToThird(){
-        return line(secondPose, thirdPose).linear(secondPose, thirdPose);
-    }
-
-    private Path thirdToFourth(){
-        return line(thirdPose, fourthPose).linear(thirdPose, fourthPose);
-    }
-    private Path fourthToPark(){
-        return line(fourthPose, parkPose).linear(fourthPose, parkPose);
+    public Path path2() {
+        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
     }
 
 
 
     private Command autoRoutine() {
         return sequential(
-                robot.Follow(startToFirst()),
-                robot.Follow(firstToSecond()),
-                robot.Follow(secondToThird()),
-                robot.Follow(thirdToFourth()),
-                robot.Follow(fourthToPark())
+                robot.Follow(path1()),
+                robot.Follow(path2())
+//                robot.Follow(path3()),
+//                robot.Follow(path4())
+//                robot.Follow(path5())
 
                 //follow(follower, secondToThird()),
                 //follow(follower, thirdToFourth()),
@@ -82,14 +62,15 @@ public class ExampleAuto extends OpMode {
     public void init() {
         Scheduler.reset();
         robot = new Robot(hardwareMap);
-        robot.setPose(startPose);
+        robot.setPose(start);
         schedule(robot.periodic());
 
     }
     @Override
     public void init_loop(){
+        Scheduler.execute();
         //robot.periodic();
-        schedule(robot.periodic());
+//        schedule(robot.periodic());
 
 
         //telemetry.addData("X", robot.pose().x());
@@ -110,10 +91,10 @@ public class ExampleAuto extends OpMode {
         Scheduler.execute();
         // add your other methods needed in the loop here
 
-        //telemetry.addData("X", follower.pose().x());
-       // telemetry.addData("Y", follower.pose().y());
-        //telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
-       // telemetry.addData("Follower Mode", follower.mode());
-        //telemetry.update();
+        telemetry.addData("X", robot.follower.pose().x());
+        telemetry.addData("Y", robot.follower.pose().y());
+        telemetry.addData("Heading", Math.toDegrees(robot.follower.pose().heading()));
+        telemetry.addData("Follower Mode", robot.follower.mode());
+        telemetry.update();
     }
 }
