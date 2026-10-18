@@ -22,6 +22,10 @@ public class transferMechanism {
         telemetry.update();
     }
 
+    /**
+     * Starts the transfer command
+     */
+
     public void start() {
         transferMotor.setPower(transferPower);
     }
@@ -34,6 +38,10 @@ public class transferMechanism {
     public void setDeposit(double power) {
         transferPower = power;
     }
+
+    /**
+     * Checks status of transfer
+     */
 
     private void update() {
         if (transferPower == 0)
@@ -48,6 +56,9 @@ public class transferMechanism {
         update();
     }
 
+    /**
+     * Ends shoot command for transfer
+     */
     public void endShoot() {
         transferMotor.setPower(0);
     }

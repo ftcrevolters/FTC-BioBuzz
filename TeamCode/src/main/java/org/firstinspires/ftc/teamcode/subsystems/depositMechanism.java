@@ -60,10 +60,19 @@ public class depositMechanism{
         return DEPOSIT_STATUS;
     }
 
+    /**
+     * Starts the deposit power
+     * @param power
+     */
+
     public void setDeposit(double power)
     {
         depositPower = power;
     }
+
+    /**
+     * Checking Status for Deposit
+     */
 
     private void update()
     {
