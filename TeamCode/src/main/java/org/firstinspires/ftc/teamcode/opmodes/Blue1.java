@@ -43,12 +43,12 @@ public class Blue1 extends OpMode{
     // Poses
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(80.6638, 6.7611, 0);
+    private final Pose start = poseFactory.of(80.6638, 6.7611, 90);
     private final Pose point1 = poseFactory.of(86.4857, 110.4828, -90);
     private final Pose point1Control1 = poseFactory.of(56.3605, 42.8462, 0);
     private final Pose path2Start = poseFactory.of(86.4857, 110.4828, 0);
-    private final Pose path2 = poseFactory.of(117.2575, 138.2686, 0);
-    private final Pose point3Start = poseFactory.of(117.2575, 138.2686, 0);
+    private final Pose path2 = poseFactory.of(114.0186, 135.0297, 0);
+    private final Pose point3Start = poseFactory.of(114.0186, 135.0297, 0);
     private final Pose point3 = poseFactory.of(87.4506, 34.0465, 99);
     private final Pose point3Control1 = poseFactory.of(137.7825, 65.2589, 0);
     private final Pose point4Start = poseFactory.of(87.4506, 34.0465, 0);
