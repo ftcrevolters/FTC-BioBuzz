@@ -26,21 +26,18 @@ public class Blue2 extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(84, 132, 270);
-    private final Pose path1 = poseFactory.of(130.7173, 133.1986, 90);
+    private final Pose path1 = poseFactory.of(131.7091, 130.2231, 90);
     private final Pose path1Control1 = poseFactory.of(90, 80, 0);
-    private final Pose point2Start = poseFactory.of(130.7173, 133.1986, 90);
+    private final Pose point2Start = poseFactory.of(131.7091, 130.2231, 90);
     private final Pose point2 = poseFactory.of(85.5386, 15.2371, 90);
     private final Pose point2Control1 = poseFactory.of(132.8481, 24.9474, 0);
     private final Pose point3Start = poseFactory.of(85.5386, 15.2371, 270);
     private final Pose point3 = poseFactory.of(94.3884, 10.0319, 270);
     private final Pose point4Start = poseFactory.of(94.3884, 10.0319, 90);
-    private final Pose point4 = poseFactory.of(52.6086, 122.6846, 270);
-    private final Pose point5Start = poseFactory.of(52.6086, 122.6846, 270);
-    private final Pose point5 = poseFactory.of(46.5596, 134.0526, 90);
-    private final Pose point6Start = poseFactory.of(46.5596, 134.0526, 90);
-    private final Pose point6 = poseFactory.of(89.8364, 32.1799, 90);
-    private final Pose point7Start = poseFactory.of(89.8364, 32.1799, 0);
-    private final Pose point7 = poseFactory.of(139.4848, 29.5479, 90);
+    private final Pose point4 = poseFactory.of(84.0164, 104.1706, 270);
+    private final Pose point4Control1 = poseFactory.of(75.2208, 47.3143, 0);
+    private final Pose point5 = poseFactory.of(130.5012, 94.0035, 0);
+    private final Pose point6 = poseFactory.of(131.4165, 38.7947, 90.9498);
 
     public Path path1() {
         return Paths.curve(start, path1Control1, path1).linear(start, path1);
@@ -55,19 +52,15 @@ public class Blue2 extends OpMode {
     }
 
     public Path path4() {
-        return Paths.line(point4Start, point4).linear(point4Start, point4);
+        return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
     }
 
     public Path path5() {
-        return Paths.line(point5Start, point5).linear(point5Start, point5);
+        return Paths.line(point4, point5).constant(point5);
     }
 
     public Path path6() {
-        return Paths.line(point6Start, point6).linear(point6Start, point6);
-    }
-
-    public Path path7() {
-        return Paths.line(point7Start, point7).linear(point7Start, point7);
+        return Paths.line(point5, point6).reverseTangent();
     }
 
 
@@ -78,8 +71,8 @@ public class Blue2 extends OpMode {
                 robot.Follow(path3()),
                 robot.Follow(path4()),
                 robot.Follow(path5()),
-                robot.Follow(path6()),
-                robot.Follow(path7())
+                robot.Follow(path6())
+
                 //follow(follower, secondToThird()),
                 //follow(follower, thirdToFourth()),
                 //follow(follower, fourthToPark())
