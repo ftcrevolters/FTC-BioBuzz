@@ -31,7 +31,7 @@ public class Robot {
     depositCommand depositCommand;
     transferCommand transferCommand;
 
-    public  Robot(HardwareMap hardwareMap){
+    public Robot(HardwareMap hardwareMap){
         //hardwaremap = opmode.hardwareMap;
         //telemetry = opmode.telemetry;
        // this.intakeCommand = new intakeCommand(hardwaremap, telemetry);
@@ -49,6 +49,14 @@ public class Robot {
     }
     public void setPose(Pose pose){
         follower.setPose(pose);
+    }
+
+    public void drive(double forward, double lateral, double turn){
+        follower.manual(forward, lateral, turn);
+    }
+
+    public void update(){
+        follower.update();
     }
 
 

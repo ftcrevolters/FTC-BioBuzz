@@ -4,6 +4,9 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public abstract class Robot_Opmode extends OpMode {
     protected Robot robot;
@@ -17,6 +20,9 @@ public abstract class Robot_Opmode extends OpMode {
     public void init_loop() {
         Scheduler.execute();
     }
+
+    public abstract void init(HardwareMap hardwareMap, Telemetry telemetry);
+
     @Override
     public void loop(){
         Scheduler.execute();

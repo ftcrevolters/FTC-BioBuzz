@@ -21,6 +21,7 @@ public class limelightTest extends LinearOpMode {
             x.allianceNectar(GameElementDetector.Alliance.BLUE);
             x.setTarget(GameElementDetector.Target.POLLEN);
             x.setTarget(GameElementDetector.Target.BLUE_NECTAR);
+            x.setTarget(GameElementDetector.Target.RED_NECTAR);
         }
     }
 }
