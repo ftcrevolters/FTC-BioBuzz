@@ -10,6 +10,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -31,6 +32,8 @@ public class Robot {
     depositCommand depositCommand;
     transferCommand transferCommand;
 
+    DcMotorEx intake;
+
     public Robot(HardwareMap hardwareMap){
         //hardwaremap = opmode.hardwareMap;
         //telemetry = opmode.telemetry;
@@ -38,6 +41,7 @@ public class Robot {
        // this.depositCommand = new depositCommand(hardwaremap, telemetry);
         //this.transferCommand = new transferCommand(hardwaremap, telemetry);
         follower = Constants.create(hardwareMap);
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
     }
     public Command Follow(Path path){
         return follow(follower,path);
@@ -57,6 +61,15 @@ public class Robot {
 
     public void update(){
         follower.update();
+    }
+
+    public void startIntake(double power){
+
+        intake.setPower(power);
+    }
+
+    public void stopIntake(){
+        intake.setPower(0);
     }
 
 

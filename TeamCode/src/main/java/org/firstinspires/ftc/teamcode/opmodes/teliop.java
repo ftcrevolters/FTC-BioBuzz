@@ -21,6 +21,7 @@ public class teliop extends OpMode {
     private Telemetry telemetry;
 
     //private Follower follower;
+
     private Robot robot;
     @Override
     public void init() {
@@ -36,14 +37,16 @@ public class teliop extends OpMode {
     }
     @Override
     public void loop(){
-        if(gamepad1.a){
+        double power = gamepad1.right_trigger;
+
+        if(gamepad1.right_trigger_pressed){
             //robot.intake.on().schedule();
             //robot.deposit.on().schedule();
             //robot.transfer.on().schedule
-            robot.startIntake();
+            robot.startIntake(power);
 
         }
-        if(gamepad1.b){
+        if(power == 0){
             //robot.intake.off().schedule();
             //robot.deposit.off().schedule();
             //robot.transfer.off().scheduele();
