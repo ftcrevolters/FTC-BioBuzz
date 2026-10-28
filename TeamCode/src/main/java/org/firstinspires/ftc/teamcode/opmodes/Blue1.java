@@ -47,17 +47,17 @@ public class Blue1 extends OpMode{
     private final Pose point1 = poseFactory.of(86.4857, 110.4828, -90);
     private final Pose point1Control1 = poseFactory.of(56.3605, 42.8462, 0);
     private final Pose path2Start = poseFactory.of(86.4857, 110.4828, 0);
-    private final Pose path2 = poseFactory.of(114.0186, 135.0297, 0);
-    private final Pose point3Start = poseFactory.of(114.0186, 135.0297, 0);
+    private final Pose path2 = poseFactory.of(129.9614, 127.975, 0);
+    private final Pose point3Start = poseFactory.of(129.9614, 127.975, 0);
     private final Pose point3 = poseFactory.of(87.4506, 34.0465, 99);
-    private final Pose point3Control1 = poseFactory.of(137.7825, 65.2589, 0);
+    private final Pose point3Control1 = poseFactory.of(113.0858, 15.6631, 0);
     private final Pose point4Start = poseFactory.of(87.4506, 34.0465, 0);
     private final Pose point4 = poseFactory.of(95.1016, 9.2704, -90);
     private final Pose point5Start = poseFactory.of(95.1016, 9.2704, 0);
     private final Pose point5 = poseFactory.of(87.231, 34.4728, 90);
     private final Pose point6Start = poseFactory.of(87.231, 34.4728, 0);
     private final Pose point6 = poseFactory.of(130.4707, 34.0079, 270);
-    private final Pose point6Control1 = poseFactory.of(102.0258, 63.6016, 0);
+    private final Pose point6Control1 = poseFactory.of(102.4306, 26.759, 0);
 
     public Path path1() {
         return Paths.curve(start, point1Control1, point1).linear(start, point1);
@@ -81,16 +81,18 @@ public class Blue1 extends OpMode{
 
     public Path path6() {
         return Paths.curve(point6Start, point6Control1, point6).linear(point6Start, point6);
-    }
+    } 
 
 
     private Command autoRoutine() {
         return sequential(
                 robot.Follow(path1()),
-                robot.Follow(path2())
-//                robot.Follow(path3()),
-//                robot.Follow(path4())
-//                robot.Follow(path5())
+                robot.Follow(path2()),
+                robot.Follow(path3()),
+                robot.Follow(path4()),
+                robot.Follow(path5()),
+                robot.Follow(path6())
+
 
                 //follow(follower, secondToThird()),
                 //follow(follower, thirdToFourth()),
