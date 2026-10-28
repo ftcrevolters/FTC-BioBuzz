@@ -40,12 +40,14 @@ public class teliop extends OpMode {
             //robot.intake.on().schedule();
             //robot.deposit.on().schedule();
             //robot.transfer.on().schedule
+            robot.startIntake();
 
         }
         if(gamepad1.b){
             //robot.intake.off().schedule();
             //robot.deposit.off().schedule();
             //robot.transfer.off().scheduele();
+            robot.stopIntake();
 
 
         }
