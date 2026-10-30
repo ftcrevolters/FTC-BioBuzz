@@ -43,14 +43,14 @@ public class teliop extends OpMode {
             //robot.intake.on().schedule();
             //robot.deposit.on().schedule();
             //robot.transfer.on().schedule
-            robot.startIntake(power);
+            //robot.startIntake(power);
 
         }
         if(power == 0){
             //robot.intake.off().schedule();
             //robot.deposit.off().schedule();
             //robot.transfer.off().scheduele();
-            robot.stopIntake();
+            //robot.stopIntake();
 
 
         }
