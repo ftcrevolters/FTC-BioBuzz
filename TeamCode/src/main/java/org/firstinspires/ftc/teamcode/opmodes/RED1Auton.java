@@ -35,7 +35,7 @@ public class RED1Auton extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose path1 = poseFactory.of(10.893, 11.9017, 270);
+    private final Pose path1 = poseFactory.of(6.59, 11.47, 270);
     private final Pose path1Control1 = poseFactory.of(32.5944, 49.5385, 0);
     private final Pose point2Start = poseFactory.of(10.893, 11.9017, 270);
     private final Pose point2 = poseFactory.of(58.4378, 115.9192, 270);
