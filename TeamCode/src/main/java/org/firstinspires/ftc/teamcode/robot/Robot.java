@@ -87,5 +87,7 @@ public class Robot {
     }
 
 
-
+    public void stopIntake() {
+        intake.setPower(0);
+    }
 }
