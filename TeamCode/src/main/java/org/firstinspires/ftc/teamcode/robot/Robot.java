@@ -31,10 +31,13 @@ public class Robot {
     intakeCommand intakeCommand;
 
     DcMotorEx intake;
+    DcMotorEx flywheel;
+    DcMotorEx transfer;
+
+
     depositCommand depositCommand;
     transferCommand transferCommand;
 
-    //DcMotorEx intake;
 
     public Robot(HardwareMap hardwareMap){
         //hardwaremap = opmode.hardwareMap;
@@ -44,8 +47,8 @@ public class Robot {
         //this.transferCommand = new transferCommand(hardwaremap, telemetry);
         follower = Constants.create(hardwareMap);
          intake = hardwareMap.get(DcMotorEx.class, "intake");
-        // transfer = hardwareMap.get(DcMotorEx.class, "transfer");
-        // flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        transfer = hardwareMap.get(DcMotorEx.class, "transfer");
+        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
     }
     public Command Follow(Path path){
         return follow(follower,path);
@@ -73,8 +76,8 @@ public class Robot {
     }
     public void startShoot(){
 
-        //flywheel.setPower(1);
-        //transfer.setPower(1);
+        flywheel.setPower(1);
+        transfer.setPower(1);
     }
 
 
