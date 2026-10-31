@@ -47,8 +47,8 @@ public class Blue1 extends OpMode{
     private final Pose point1 = poseFactory.of(86.4857, 110.4828, -90);
     private final Pose point1Control1 = poseFactory.of(56.3605, 42.8462, 0);
     private final Pose path2Start = poseFactory.of(86.4857, 110.4828, 0);
-    private final Pose path2 = poseFactory.of(129.9614, 127.975, 0);
-    private final Pose point3Start = poseFactory.of(129.9614, 127.975, 0);
+    private final Pose path2 = poseFactory.of(123.8339, 127.423, 0);
+    private final Pose point3Start = poseFactory.of(123.8339, 127.423, 0);
     private final Pose point3 = poseFactory.of(87.4506, 34.0465, 99);
     private final Pose point3Control1 = poseFactory.of(113.0858, 15.6631, 0);
     private final Pose point4Start = poseFactory.of(87.4506, 34.0465, 0);
@@ -81,7 +81,7 @@ public class Blue1 extends OpMode{
 
     public Path path6() {
         return Paths.curve(point6Start, point6Control1, point6).linear(point6Start, point6);
-    } 
+    }
 
 
     private Command autoRoutine() {
