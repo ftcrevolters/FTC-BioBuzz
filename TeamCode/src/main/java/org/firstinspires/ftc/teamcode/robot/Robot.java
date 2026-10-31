@@ -29,6 +29,8 @@ public class Robot {
 
 
     intakeCommand intakeCommand;
+
+    DcMotorEx intake;
     depositCommand depositCommand;
     transferCommand transferCommand;
 
@@ -41,7 +43,7 @@ public class Robot {
        // this.depositCommand = new depositCommand(hardwaremap, telemetry);
         //this.transferCommand = new transferCommand(hardwaremap, telemetry);
         follower = Constants.create(hardwareMap);
-       // intake = hardwareMap.get(DcMotorEx.class, "intake");
+         intake = hardwareMap.get(DcMotorEx.class, "intake");
         // transfer = hardwareMap.get(DcMotorEx.class, "transfer");
         // flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
     }
@@ -67,7 +69,7 @@ public class Robot {
 
     public void startIntake(double power){
 
-        //intake.setPower(power);
+        intake.setPower(power);
     }
     public void startShoot(){
 
