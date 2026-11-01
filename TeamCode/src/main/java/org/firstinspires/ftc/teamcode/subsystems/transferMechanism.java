@@ -7,18 +7,21 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class transferMechanism {
-    private DcMotor transferMotor;
+    private DcMotor transferMotor1;
+    private DcMotor transferMotor2;
     private int TRANSFER_STATUS;
     private double transferPower = 0.5;
     private HardwareMap hmap;
-    private Telemetry telemetry;
+    private Telemetry localTelemetry;
 
     public transferMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
         this.hmap = hardwareMap;
-        this.telemetry = telemetry;
-        transferMotor = hmap.get(DcMotor.class, "intakeMotor");
-        transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        telemetry.addData("Intake Mechanism", "Initialized");
+        this.localTelemetry = telemetry;
+        transferMotor1 = hmap.get(DcMotor.class, "transferMotor1");
+        transferMotor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transferMotor2 = hmap.get(DcMotor.class, "transferMotor2");
+        transferMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        telemetry.addData("Transfer Mechanism", "Initialized");
         telemetry.update();
     }
 
@@ -27,15 +30,16 @@ public class transferMechanism {
      */
 
     public void start() {
-        transferMotor.setPower(transferPower);
+        transferMotor1.setPower(transferPower);
+        transferMotor2.setPower(-(transferPower));
     }
 
 
-    public int getDeposit() {
+    public int getTransfer() {
         return TRANSFER_STATUS;
     }
 
-    public void setDeposit(double power) {
+    public void setTransfer(double power) {
         transferPower = power;
     }
 
@@ -60,6 +64,7 @@ public class transferMechanism {
      * Ends shoot command for transfer
      */
     public void endShoot() {
-        transferMotor.setPower(0);
+        transferMotor1.setPower(0);
+        transferMotor2.setPower(0);
     }
 }

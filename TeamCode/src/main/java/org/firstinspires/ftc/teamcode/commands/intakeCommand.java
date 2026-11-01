@@ -9,12 +9,12 @@ public class intakeCommand {
     // commands for the intake mechanism
     intakeMechanism intake;
     HardwareMap hmap;
-    Telemetry telemetry;
+    Telemetry localTelemetry;
 
     public intakeCommand(HardwareMap hardwareMap, Telemetry telemetry)
     {
         this.hmap = hardwareMap;
-        this.telemetry = telemetry;
+        this.localTelemetry = telemetry;
         this.intake = new intakeMechanism(hardwareMap, telemetry);
     }
 
@@ -25,7 +25,7 @@ public class intakeCommand {
     public Command startIntake(){
         return Command.build()
                 .setStart(()->{
-                    intake.setIntake(0.5);
+                    intake.setIntake(-0.5);
                 })
                 .setExecute(()->{intake.start();})
                 .setDone(()->{
@@ -62,7 +62,7 @@ public class intakeCommand {
     public Command spitIntake(){
         return Command.build()
                 .setStart(()->{
-                    intake.setIntake(-0.5);
+                    intake.setIntake(0.5);
                 })
                 .setExecute(()->{intake.start();})
                 .setDone(()->{

@@ -92,7 +92,7 @@ public class Blue2 extends OpMode {
     @Override
     public void init() {
         Scheduler.reset();
-        robot = new Robot(hardwareMap);
+        robot = new Robot(hardwareMap, telemetry);
         robot.setPose(start);
         schedule(robot.periodic());
 

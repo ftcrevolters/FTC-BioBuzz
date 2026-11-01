@@ -17,7 +17,7 @@ public class depositMechanism{
     // Declare variables for the intake mechanism with all the hardware needed
     private DcMotor depositMotor;
     private HardwareMap hmap;
-    private Telemetry telemetry;
+    private Telemetry localTelemetry;
 
     private int DEPOSIT_STATUS;
     private double depositPower = 0.5;
@@ -28,7 +28,7 @@ public class depositMechanism{
 
     public depositMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
         this.hmap = hardwareMap;
-        this.telemetry = telemetry;
+        this.localTelemetry = telemetry;
         depositMotor = hmap.get(DcMotor.class, "depositMotor");
         depositMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 

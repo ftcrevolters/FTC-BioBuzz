@@ -24,7 +24,7 @@ public class intakeMechanism{
     private int count;
 
     private HardwareMap hmap;
-    private Telemetry telemetry;
+    private Telemetry localTelemetry;
 
     // Constructor for the intake mechanism
 
@@ -36,7 +36,7 @@ public class intakeMechanism{
 
     public intakeMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
         this.hmap = hardwareMap;
-        this.telemetry = telemetry;
+        this.localTelemetry = telemetry;
         intakeMotor = hmap.get(DcMotor.class, "intakeMotor");
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 

@@ -12,11 +12,11 @@ public class transferCommand {
     transferMechanism transfer;
 
     HardwareMap hmap;
-    Telemetry telemetry;
+    Telemetry localTelemetry;
     public transferCommand(HardwareMap hardwareMap, Telemetry telemetry)
     {
         this.hmap = hardwareMap;
-        this.telemetry = telemetry;
+        this.localTelemetry = telemetry;
         this.transfer = new transferMechanism(hardwareMap, telemetry);
     }
 
