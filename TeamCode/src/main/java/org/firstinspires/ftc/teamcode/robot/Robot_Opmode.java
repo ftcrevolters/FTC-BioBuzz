@@ -26,7 +26,7 @@ public abstract class Robot_Opmode extends OpMode {
     @Override
     public void loop(){
         Scheduler.execute();
-        robot.telemetry.update();
+        telemetry.update();
     }
 }
 

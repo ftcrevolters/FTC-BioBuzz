@@ -14,11 +14,11 @@ public class depositCommand  {
     //commands for deposit mechanism
     depositMechanism deposit;
     HardwareMap hmap;
-    Telemetry telemetry;
+    Telemetry localTelemetry;
     public depositCommand(HardwareMap hardwareMap, Telemetry telemetry)
     {
         this.hmap = hardwareMap;
-        this.telemetry = telemetry;
+        this.localTelemetry = telemetry;
         this.deposit = new depositMechanism(hardwareMap, telemetry);
     }
 
