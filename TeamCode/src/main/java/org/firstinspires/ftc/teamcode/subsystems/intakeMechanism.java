@@ -83,7 +83,7 @@ public class intakeMechanism{
      * update
      * @return
      */
-    private void update()
+    public void update()
     {
         if (intakePower == 0)
             INTAKE_STATUS = 0;
@@ -91,6 +91,8 @@ public class intakeMechanism{
             INTAKE_STATUS = 1;
         if (intakePower < 0)
             INTAKE_STATUS = -1;
+
+        intakeMotor.setPower(intakePower);
     }
     // periodic method for the intake mechanism
 
@@ -102,8 +104,5 @@ public class intakeMechanism{
     {
         return count;
     }
-    public void periodic()
-    {
-        update();
-    }
+    public void periodic() { update(); }
 }
