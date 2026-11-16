@@ -80,7 +80,7 @@ public class TestLimelight extends LinearOpMode {
     // Calculate horizontal distance using camera angle
     private double calculateDistance(double ty) {
 
-        double angle = Math.toRadians(CAMERA_ANGLE - ty);
+        double angle = Math.toRadians(CAMERA_ANGLE + ty);
 
         double heightDifference =
                 CAMERA_HEIGHT - POLLEN_CENTER_HEIGHT;
@@ -89,6 +89,9 @@ public class TestLimelight extends LinearOpMode {
             return -1;
         }
 
-        return heightDifference / Math.tan(angle);
+
+        double hypo = heightDifference / Math.tan(angle);
+
+        return hypo * Math.sin(angle);
     }
 }
