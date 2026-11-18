@@ -30,7 +30,7 @@ public class ShooterTest extends LinearOpMode {
             // Pretend we get these from your odometry or localization system
             double robotX = 48.0;
             double robotY = 72.0;
-            ShooterCalculator.Alliance alliance = ShooterCalculator.Alliance.BLUE;
+            ShooterCalculator.HiveTarget alliance = ShooterCalculator.HiveTarget.HIVE_1;
 
             // Get target coordinates based on alliance
             double[] target = ShooterCalculator.getTargetCoordinates(alliance);

@@ -2,17 +2,27 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 public class ShooterCalculator {
 
-    // Alliance list enum
-    public enum Alliance {
-        RED, BLUE
+    // All 4 Hive options
+    public enum HiveTarget {
+        HIVE_1, // (47.27, 62.60)
+        HIVE_2, // (47.27, 81.40)
+        HIVE_3, // (96.73, 62.60)
+        HIVE_4  // (96.73, 81.40)
     }
 
-    // Returns target scoring coordinates based on your alliance
-    public static double[] getTargetCoordinates(Alliance alliance) {
-        if (alliance == Alliance.RED) {
-            return new double[] { 72.0, 62.60 }; // Red target point
-        } else {
-            return new double[] { 72.0, 81.40 }; // Blue target point
+    // Returns the exact (X, Y) coordinates for the chosen hive
+    public static double[] getTargetCoordinates(HiveTarget hive) {
+        switch (hive) {
+            case HIVE_1:
+                return new double[] { 47.27, 62.60 };
+            case HIVE_2:
+                return new double[] { 47.27, 81.40 };
+            case HIVE_3:
+                return new double[] { 96.73, 62.60 };
+            case HIVE_4:
+                return new double[] { 96.73, 81.40 };
+            default:
+                return new double[] { 47.27, 62.60 };
         }
     }
 
