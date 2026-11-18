@@ -85,8 +85,8 @@ public class TestLimelight extends LinearOpMode {
         double heightDifference =
                 CAMERA_HEIGHT - POLLEN_CENTER_HEIGHT;
 
-        if (angle <= 0 || angle >= Math.PI / 2) {
-            return -1;
+        if (angle <= 0) {
+            return 0;
         }
 
 
