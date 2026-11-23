@@ -13,6 +13,7 @@ import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.api.Paths.path;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
@@ -75,12 +76,30 @@ public class Blue2 extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
+                robot.depositCommand.startDeposit(),
+                robot.intakeCommand.startIntake(),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
                 robot.Follow(path1()),
                 robot.Follow(path2()),
+                robot.intakeCommand.TakeFlower(),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
                 robot.Follow(path3()),
+                waitMs(2000),
+                robot.intakeCommand.RaiseFlower(),
                 robot.Follow(path4()),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
+                robot.intakeCommand.TakeFlower(),
                 robot.Follow(path5()),
                 robot.Follow(path6()),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
                 robot.Follow(path7())
 
                 //follow(follower, secondToThird()),

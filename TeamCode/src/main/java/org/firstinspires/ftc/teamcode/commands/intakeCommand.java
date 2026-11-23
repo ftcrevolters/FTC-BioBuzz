@@ -71,6 +71,28 @@ public class intakeCommand {
                 .setEnd(endCondition->{})
                 .requiring();
     }
+    public Command TakeFlower() {
+        return Command.build()
+                .setStart(() -> {
+                    intake.getFlower();
+                })
+                .setDone(()->{
+                    return true;
+                })
+                .setEnd(endCondition->{})
+                .requiring();
+    }
+    public Command RaiseFlower() {
+        return Command.build()
+                .setStart(() -> {
+                    intake.raiseFlower();
+                })
+                .setDone(()->{
+                    return true;
+                })
+                .setEnd(endCondition->{})
+                .requiring();
+    }
     public void periodic() {
         intake.periodic();
     }
