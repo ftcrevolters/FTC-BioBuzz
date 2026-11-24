@@ -7,6 +7,7 @@ import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -14,6 +15,7 @@ public class intakeMechanism{
 
     // Declare variables for the intake mechanism with all the hardware needed
     private DcMotor intakeMotor;
+    private Servo flowerIntake;
     // Beam breaker
     private DigitalChannel beamBreaker;
 
@@ -39,8 +41,7 @@ public class intakeMechanism{
         this.localTelemetry = telemetry;
         intakeMotor = hmap.get(DcMotor.class, "intakeMotor");
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-        beamBreaker = hmap.get(DigitalChannel.class, "beamBreaker");
+        flowerIntake = hmap.get(Servo.class, "FlowerIntake");
 
         telemetry.addData("Intake Mechanism", "Initialized");
         telemetry.update();
@@ -76,6 +77,8 @@ public class intakeMechanism{
     {
         intakePower = power;
     }
+    public void getFlower(){flowerIntake.setPosition(0.4);}
+    public void raiseFlower(){flowerIntake.setPosition(0);}
 
     // Update method for the intake mechanism
 
