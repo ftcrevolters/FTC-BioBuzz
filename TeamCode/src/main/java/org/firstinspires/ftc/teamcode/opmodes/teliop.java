@@ -25,37 +25,21 @@ public class teliop extends OpMode {
         Scheduler.execute();
 
         double power = gamepad1.left_trigger;
+        robot.depositCommand.startDeposit().schedule();
 
-        if (gamepad1.dpad_up) {
-            robot.intakeCommand.startIntake().schedule();
-        }
-        if (gamepad1.dpad_left) {
-            robot.intakeCommand.stopIntake().schedule();
-        }
-
-        if (gamepad1.dpad_down) {
-            robot.intakeCommand.spitIntake().schedule();
-        }
-
-       // if (gamepad1.a) {
-            //robot.depositCommand.startDeposit().schedule();
+       // if (gamepad1.dpad_up) {
+         //   robot.intakeCommand.startIntake().schedule();
+        //}
+        //if (gamepad1.dpad_left) {
+          //  robot.intakeCommand.stopIntake().schedule();
         //}
 
-        //if (gamepad1.b) {
-           // robot.transferCommand.startShoot().schedule();
+        //if (gamepad1.dpad_down) {
+            //robot.intakeCommand.spitIntake().schedule();
         //}
-
-        //if (gamepad1.x) {
-           // robot.depositCommand.endShoot().schedule();
-            //robot.transferCommand.endShoot().schedule();
-        //}
-
-        //if (gamepad1.left_trigger_pressed) {
-            //robot.intake.on().schedule();
-            //robot.deposit.on().schedule();
-            //robot.transfer.on().schedule
-           // robot.depositCommand.startShoot().schedule();
-       // }
+        if (gamepad1.right_trigger_pressed){
+            robot.transferCommand.startShoot().schedule();
+        }
         robot.drive(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         robot.update();
     }

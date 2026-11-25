@@ -40,20 +40,6 @@ public class depositCommand  {
      * Starts shooting command
      * @return
      */
-    public Command startShoot(){
-        return Command.build()
-                .setStart(()->{
-                    //transfer.setTransfer(0.5);
-                   // transfer.start();
-
-                })
-                .setExecute(()->{deposit.start();})
-                .setDone(()->{
-                    return true;
-                })
-                .setEnd(endCondition->{})
-                .requiring();
-    }
 
     /**
      * Stop shooting command

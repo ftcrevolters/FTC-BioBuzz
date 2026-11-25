@@ -41,7 +41,7 @@ public class intakeMechanism{
         this.localTelemetry = telemetry;
         intakeMotor = hmap.get(DcMotor.class, "intakeMotor");
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        flowerIntake = hmap.get(Servo.class, "FlowerIntake");
+        flowerIntake = hmap.get(Servo.class, "flowerIntake");
 
         telemetry.addData("Intake Mechanism", "Initialized");
         telemetry.update();

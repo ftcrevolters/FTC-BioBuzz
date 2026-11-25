@@ -10,10 +10,9 @@
 
         <LynxModule name="Expansion Hub 2" port="2">
             <!-- Motors -->
-            <goBILDA5202SeriesMotor name="pollenShooter" port="0" />
-            <goBILDA5202SeriesMotor name="intakeMotor" port="1" />
-            <goBILDA5202SeriesMotor name="rf" port="2" />
-            <goBILDA5202SeriesMotor name="rr" port="3" />
+            <goBILDA5202SeriesMotor name="depositMotor" port="0" />
+            <goBILDA5202SeriesMotor name="transferMotor" port="1" />
+            <goBILDA5202SeriesMotor name="intakeMotor" port="2" />
 
             <!-- Servos -->
             <Servo name="rightIntakeRamp" port="1" />
@@ -24,13 +23,14 @@
 
         <LynxModule name="Control Hub" port="173">
             <!-- Motors -->
-            <goBILDA5202SeriesMotor name="Lf" port="0" />
-            <goBILDA5202SeriesMotor name="Rf" port="1" />
-            <goBILDA5202SeriesMotor name="Lr" port="2" />
-            <goBILDA5202SeriesMotor name="Rr" port="3" />
+            <goBILDA5202SeriesMotor name="lf" port="0" />
+            <goBILDA5202SeriesMotor name="rf" port="1" />
+            <goBILDA5202SeriesMotor name="lr" port="2" />
+            <goBILDA5202SeriesMotor name="rr" port="3" />
 
             <!-- Servos -->
-            <Servo name="leftIntakeRamp" port="0" />
+            <Servo name="transferServo" port="0" />
+            <Servo name="flowerIntake" port="1" />
 
             <!-- I2C bus 1 -->
             <goBILDAPinpoint name="pinpoint" port="0" bus="1" />
