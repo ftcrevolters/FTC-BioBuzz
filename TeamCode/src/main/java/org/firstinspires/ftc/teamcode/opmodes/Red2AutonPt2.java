@@ -15,11 +15,13 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
+import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(name = "Red2AutonPt2", group = "Autonomous")
 public class Red2AutonPt2 extends LinearOpMode {
 
     private Follower follower;
+    private Robot robot;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -41,11 +43,11 @@ public class Red2AutonPt2 extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1()),
-                follow(follower, path2()),
-                follow(follower, path3()),
-                follow(follower, path4()),
-                follow(follower, path5())
+                robot.Follow(path1()),
+                robot.Follow(path2()),
+                robot.Follow(path3()),
+                robot.Follow(path4()),
+                robot.Follow(path5())
         );
     }
 
