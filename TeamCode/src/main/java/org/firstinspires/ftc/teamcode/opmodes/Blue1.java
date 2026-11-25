@@ -38,6 +38,7 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous (name = "blue1" ,group = "Autonomous")
+
 public class Blue1 extends OpMode{
     private Robot robot;
 
