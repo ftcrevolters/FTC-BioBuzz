@@ -3,24 +3,25 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class transferMechanism {
     private DcMotor transferMotor1;
-    private DcMotor transferMotor2;
     private int TRANSFER_STATUS;
     private double transferPower = 0.5;
+    public Servo transferServo;
     private HardwareMap hmap;
     private Telemetry localTelemetry;
 
     public transferMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
         this.hmap = hardwareMap;
         this.localTelemetry = telemetry;
-        transferMotor1 = hmap.get(DcMotor.class, "transferMotor1");
+        transferMotor1 = hmap.get(DcMotor.class, "transferMotor");
         transferMotor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        transferMotor2 = hmap.get(DcMotor.class, "transferMotor2");
-        transferMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transferServo = hmap.get(Servo.class, "transferServo");
+
         telemetry.addData("Transfer Mechanism", "Initialized");
         telemetry.update();
     }
@@ -31,7 +32,7 @@ public class transferMechanism {
 
     public void start() {
         transferMotor1.setPower(transferPower);
-        transferMotor2.setPower(-(transferPower));
+        transferServo.setPosition(0.5);
     }
 
 
@@ -65,6 +66,5 @@ public class transferMechanism {
      */
     public void endShoot() {
         transferMotor1.setPower(0);
-        transferMotor2.setPower(0);
     }
 }

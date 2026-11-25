@@ -6,6 +6,7 @@ import com.pedropathing.ivy.behaviors.ConflictBehavior;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -20,9 +21,7 @@ public class depositMechanism{
     private Telemetry localTelemetry;
 
     private int DEPOSIT_STATUS;
-    private double depositPower = 0.5;
-
-
+    private double depositPower = 1;
 
     // Constructor for the intake mechanism
 
@@ -31,8 +30,7 @@ public class depositMechanism{
         this.localTelemetry = telemetry;
         depositMotor = hmap.get(DcMotor.class, "depositMotor");
         depositMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-
-
+        depositMotor.setDirection(DcMotor.Direction.REVERSE);
         telemetry.addData("Deposit Mechanism", "Initialized");
         telemetry.update();
     }

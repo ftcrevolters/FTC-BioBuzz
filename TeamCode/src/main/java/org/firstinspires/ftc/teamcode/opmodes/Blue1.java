@@ -88,10 +88,23 @@ public class Blue1 extends OpMode{
 
     private Command autoRoutine() {
         return sequential(
+                robot.intakeCommand.startIntake(),
+                robot.depositCommand.startDeposit(),
+                waitMs(1000),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
                 robot.Follow(path1()),
                 robot.Follow(path2()),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
+                robot.intakeCommand.TakeFlower(),
                 robot.Follow(path3()),
                 robot.Follow(path4()),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
                 robot.Follow(path5()),
                 robot.Follow(path6())
 
