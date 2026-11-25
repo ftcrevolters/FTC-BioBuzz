@@ -30,6 +30,7 @@
 
             <!-- Servos -->
             <Servo name="transferServo" port="0" />
+            <Servo name="flowerIntake" port="1" />
 
             <!-- I2C bus 1 -->
             <goBILDAPinpoint name="pinpoint" port="0" bus="1" />
