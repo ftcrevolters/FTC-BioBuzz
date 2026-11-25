@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<!--
+  BioBuzz Qual 2 robot configuration, built into the app.
+  After deploying, it shows up on the Driver Hub under Configure Robot as "biobuzz_code".
+  Pick it and press Activate. You can't edit it on the hub; change it here and redeploy.
+  Names must match the hardwareMap.get(...) names in the code.
+-->
+<Robot type="FirstInspires-FTC">
+    <LynxUsbDevice name="Control Hub Portal" serialNumber="(embedded)" parentModuleAddress="173">
+
+        <LynxModule name="Expansion Hub 2" port="2">
+            <!-- Motors -->
+            <goBILDA5202SeriesMotor name="pollenShooter" port="0" />
+            <goBILDA5202SeriesMotor name="intakeMotor" port="1" />
+            <goBILDA5202SeriesMotor name="rf" port="2" />
+            <goBILDA5202SeriesMotor name="rr" port="3" />
+
+            <!-- Servos -->
+            <Servo name="rightIntakeRamp" port="1" />
+            <Servo name="pollenAngler" port="2" />
+            <Servo name="pollenTurret" port="4" />
+            <Servo name="pollenTurret2" port="5" />
+        </LynxModule>
+
+        <LynxModule name="Control Hub" port="173">
+            <!-- Motors -->
+            <goBILDA5202SeriesMotor name="Lf" port="0" />
+            <goBILDA5202SeriesMotor name="Rf" port="1" />
+            <goBILDA5202SeriesMotor name="Lr" port="2" />
+            <goBILDA5202SeriesMotor name="Rr" port="3" />
+
+            <!-- Servos -->
+            <Servo name="leftIntakeRamp" port="0" />
+
+            <!-- I2C bus 1 -->
+            <goBILDAPinpoint name="pinpoint" port="0" bus="1" />
+        </LynxModule>
+    </LynxUsbDevice>
+
+    <!-- Limelight on the Control Hub's USB (shows as eth0:172.29.0.22 on the hub). -->
+    <EthernetDevice name="limelight" serialNumber="EthernetOverUsb:eth0:172.29.0.22" port="0" ipAddress="172.29.0.1" />
+</Robot>
