@@ -18,7 +18,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous
+@Autonomous(name = "blue2", group = "Autonomous")
 public class Blue2 extends OpMode {
     private Robot robot;
 
