@@ -14,11 +14,6 @@
             <goBILDA5202SeriesMotor name="transferMotor" port="1" />
             <goBILDA5202SeriesMotor name="intakeMotor" port="2" />
 
-            <!-- Servos -->
-            <Servo name="rightIntakeRamp" port="1" />
-            <Servo name="pollenAngler" port="2" />
-            <Servo name="pollenTurret" port="4" />
-            <Servo name="pollenTurret2" port="5" />
         </LynxModule>
 
         <LynxModule name="Control Hub" port="173">

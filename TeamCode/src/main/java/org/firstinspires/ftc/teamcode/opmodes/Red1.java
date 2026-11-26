@@ -47,18 +47,18 @@ public class Red1 extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                robot.intakeCommand.startIntake(),
+                robot.depositCommand.startDeposit(),
                 robot.transferCommand.startShoot(),
                 waitMs(2000),
                 robot.transferCommand.endShoot(),
                 robot.Follow(path1()),
-                robot.intakeCommand.startIntake(),
-                robot.depositCommand.startDeposit(),
                 robot.Follow(path2()),
                 robot.transferCommand.startShoot(),
                 waitMs(2000),
                 robot.transferCommand.endShoot(),
-                robot.Follow(path3()),
                 robot.intakeCommand.TakeFlower(),
+                robot.Follow(path3()),
                 robot.Follow(path4())
         );
     }

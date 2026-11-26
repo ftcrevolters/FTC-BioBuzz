@@ -29,7 +29,7 @@ public class depositCommand  {
     public Command startDeposit(){
         return Command.build()
                 .setStart(()->{
-                    deposit.setDeposit(0.5);
+                    deposit.setDeposit(-0.85);
                 })
                 .setExecute(()->{deposit.start();})
 

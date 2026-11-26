@@ -50,4 +50,7 @@ public class Blue2Auton_pt2 {public class Paths {
     public Path path6() {
         return com.pedropathing.api.Paths.line(point5, point6).reverseTangent();
     }
-}}
+
+    }
+
+}

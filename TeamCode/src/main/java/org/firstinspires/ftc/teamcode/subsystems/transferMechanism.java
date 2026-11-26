@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -20,6 +21,7 @@ public class transferMechanism {
         this.localTelemetry = telemetry;
         transferMotor1 = hmap.get(DcMotor.class, "transferMotor");
         transferMotor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transferMotor1.setDirection(DcMotorSimple.Direction.FORWARD);
         transferServo = hmap.get(Servo.class, "transferServo");
 
         telemetry.addData("Transfer Mechanism", "Initialized");
@@ -31,7 +33,7 @@ public class transferMechanism {
      */
 
     public void start() {
-        transferMotor1.setPower(transferPower);
+        transferMotor1.setPower(-transferPower);
         transferServo.setPosition(0.5);
     }
 
@@ -66,5 +68,6 @@ public class transferMechanism {
      */
     public void endShoot() {
         transferMotor1.setPower(0);
+        transferServo.setPosition(0.4);
     }
 }
