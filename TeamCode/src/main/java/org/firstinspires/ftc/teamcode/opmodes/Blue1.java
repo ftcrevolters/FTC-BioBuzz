@@ -45,11 +45,24 @@ public class Blue1 extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                robot.intakeCommand.startIntake(),
+                robot.depositCommand.startDeposit(),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
                 robot.Follow(path1()),
                 robot.Follow(path2()),
                 robot.Follow(path3()),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
+                robot.intakeCommand.TakeFlower(),
                 robot.Follow(path4()),
+                robot.intakeCommand.TakeFlower(),
                 robot.Follow(path5()),
+                robot.transferCommand.startShoot(),
+                waitMs(2000),
+                robot.transferCommand.endShoot(),
                 robot.Follow(path6())       );
     }
 
