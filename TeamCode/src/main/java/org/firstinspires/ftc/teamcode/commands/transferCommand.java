@@ -4,56 +4,34 @@ import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.subsystems.depositMechanism;
 import org.firstinspires.ftc.teamcode.subsystems.transferMechanism;
 
 public class transferCommand {
-    //commands for deposit mechanism
-    transferMechanism transfer;
+    // commands for transfer mechanism
+    private final transferMechanism transfer;
 
-    HardwareMap hmap;
-    Telemetry localTelemetry;
-    public transferCommand(HardwareMap hardwareMap, Telemetry telemetry)
-    {
-        this.hmap = hardwareMap;
-        this.localTelemetry = telemetry;
+    public transferCommand(HardwareMap hardwareMap, Telemetry telemetry) {
         this.transfer = new transferMechanism(hardwareMap, telemetry);
     }
 
     /**
-     * starts sending pollen/nectar to deposit
-     * @return
+     * Starts sending pollen/nectar to the deposit and finishes immediately,
+     * leaving the transfer running until endShoot() is run.
      */
-    public Command startShoot(){
+    public Command startShoot() {
         return Command.build()
-                .setStart(()->{
-                    transfer.start();
-
-                })
-                .setExecute(()->{transfer.start();})
-                .setDone(()->{
-                    return true;
-                })
-                .setEnd(endCondition->{})
+                .setStart(() -> transfer.start())
+                .setDone(() -> true)
                 .requiring();
     }
 
     /**
-     * stops sending pollen/nectar to deposit
-     * @return
+     * Stops sending pollen/nectar to the deposit.
      */
     public Command endShoot() {
         return Command.build()
-                .setStart(() -> {
-                    transfer.endShoot();
-                })
-                .setDone(()->{
-                    return true;
-                })
-                .setEnd(endCondition->{})
+                .setStart(() -> transfer.endShoot())
+                .setDone(() -> true)
                 .requiring();
     }
-
-
 }
-

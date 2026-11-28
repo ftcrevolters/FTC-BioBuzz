@@ -102,9 +102,7 @@ public class Blue2 extends OpMode {
                 robot.transferCommand.endShoot(),
                 robot.Follow(path7())
 
-                //follow(follower, secondToThird()),
-                //follow(follower, thirdToFourth()),
-                //follow(follower, fourthToPark())
+
         );
     }
 
@@ -114,11 +112,12 @@ public class Blue2 extends OpMode {
         robot = new Robot(hardwareMap, telemetry);
         robot.setPose(start);
         schedule(robot.periodic());
+        schedule(autoRoutine());
 
     }
     @Override
     public void init_loop(){
-        Scheduler.execute();
+//        Scheduler.execute();
         //robot.periodic();
 //        schedule(robot.periodic());
 
@@ -133,7 +132,7 @@ public class Blue2 extends OpMode {
 
     @Override
     public void start() {
-        schedule(autoRoutine());
+
     }
 
     @Override

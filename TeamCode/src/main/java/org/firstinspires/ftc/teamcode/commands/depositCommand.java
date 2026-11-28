@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.intakeMechanism;
 public class depositCommand  {
     //commands for deposit mechanism
     depositMechanism deposit;
+
     HardwareMap hmap;
     Telemetry localTelemetry;
     public depositCommand(HardwareMap hardwareMap, Telemetry telemetry)
@@ -26,13 +27,11 @@ public class depositCommand  {
      * starts the motor for shooting
      * @return
      */
-    public Command startDeposit(){
+    public Command startDeposit() {
         return Command.build()
-                .setStart(()->{
-                    deposit.setDeposit(-0.95);
-                })
-                .setExecute(()->{deposit.start();})
-
+                .setStart(() -> deposit.setDeposit(-1.0))
+                .setExecute(() -> deposit.setDeposit(-0.95))   // only if depositMechanism has periodic()
+                .setDone(() -> true)                    // or a "at speed" check, see below
                 .requiring();
     }
 

@@ -21,7 +21,7 @@ public class depositMechanism{
     private Telemetry localTelemetry;
 
     private int DEPOSIT_STATUS;
-    private double depositPower = 1;
+    private double depositPower = -0.95;
 
     // Constructor for the intake mechanism
 
