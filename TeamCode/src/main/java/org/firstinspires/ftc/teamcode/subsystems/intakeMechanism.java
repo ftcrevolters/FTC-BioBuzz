@@ -5,6 +5,7 @@ import com.pedropathing.ivy.behaviors.BlockedBehavior;
 import com.pedropathing.ivy.behaviors.ConflictBehavior;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -41,7 +42,9 @@ public class intakeMechanism{
         this.localTelemetry = telemetry;
         intakeMotor = hmap.get(DcMotor.class, "intakeMotor");
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        intakeMotor.setDirection(DcMotor.Direction.REVERSE);
         flowerIntake = hmap.get(Servo.class, "flowerIntake");
+        flowerIntake.setDirection(Servo.Direction.FORWARD);
 
         telemetry.addData("Intake Mechanism", "Initialized");
         telemetry.update();
@@ -77,8 +80,16 @@ public class intakeMechanism{
     {
         intakePower = power;
     }
-    public void getFlower(){flowerIntake.setPosition(0.4);}
-    public void raiseFlower(){flowerIntake.setPosition(0);}
+    public void getFlower(){
+        flowerIntake.setPosition(0.6);
+        localTelemetry.addData("flower servo position", flowerIntake.getPosition());
+        localTelemetry.update();
+    }
+    public void raiseFlower(){
+        flowerIntake.setPosition(0);
+        localTelemetry.addData("flower servo position", flowerIntake.getPosition());
+        localTelemetry.update();
+    }
 
     // Update method for the intake mechanism
 
@@ -96,6 +107,9 @@ public class intakeMechanism{
             INTAKE_STATUS = -1;
 
         intakeMotor.setPower(intakePower);
+        localTelemetry.addData("Intake motor power", intakeMotor.getPower());
+        localTelemetry.addData("flower servo position", flowerIntake.getPosition());
+        localTelemetry.update();
     }
     // periodic method for the intake mechanism
 

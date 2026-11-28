@@ -24,7 +24,7 @@ public class teliop extends OpMode {
     public void loop() {
         Scheduler.execute();
 
-        double power = gamepad1.left_trigger;
+
         robot.depositCommand.startDeposit().schedule();
 
         if (gamepad1.dpad_up) {
@@ -38,7 +38,7 @@ public class teliop extends OpMode {
             robot.intakeCommand.spitIntake().schedule();
         }
         if (gamepad1.right_trigger_pressed){
-            robot.transferCommand.startShoot().schedule();
+            robot.transferCommand.startShoot().schedule();//
         }
         if (gamepad1.rightTriggerWasReleased()){
             robot.transferCommand.endShoot().schedule();

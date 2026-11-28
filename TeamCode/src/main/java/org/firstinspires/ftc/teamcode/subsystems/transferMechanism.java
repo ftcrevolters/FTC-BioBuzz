@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class transferMechanism {
     private DcMotor transferMotor1;
     private int TRANSFER_STATUS;
-    private double transferPower = 0.5;
+    private double transferPower = 0.7;
     public Servo transferServo;
     private HardwareMap hmap;
     private Telemetry localTelemetry;
@@ -45,7 +45,6 @@ public class transferMechanism {
     public void setTransfer(double power) {
         transferPower = power;
     }
-
     /**
      * Checks status of transfer
      */

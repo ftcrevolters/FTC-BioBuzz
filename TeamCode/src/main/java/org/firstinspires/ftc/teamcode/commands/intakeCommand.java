@@ -25,7 +25,7 @@ public class intakeCommand {
     public Command startIntake(){
         return Command.build()
                 .setStart(()->{
-                    intake.setIntake(0.5);
+                    intake.setIntake(0.3);
                 })
                 .setExecute(()->{intake.periodic();})
                 .setDone(()->{
