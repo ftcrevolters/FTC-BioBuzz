@@ -38,7 +38,7 @@ public class teliop extends OpMode {
             robot.intakeCommand.spitIntake().schedule();
         }
         if (gamepad1.right_trigger_pressed){
-            robot.transferCommand.startShoot().schedule();//
+            robot.transferCommand.startShoot().schedule();
         }
         if (gamepad1.rightTriggerWasReleased()){
             robot.transferCommand.endShoot().schedule();

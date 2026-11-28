@@ -40,7 +40,7 @@ public class Robot {
     }
 
     public void drive(double forward, double lateral, double turn){
-        follower.manual(forward, lateral, turn);
+        follower.manual(forward, turn, lateral);
     }
 
     public void update(){

@@ -71,7 +71,7 @@ public class intakeCommand {
                 .setEnd(endCondition->{})
                 .requiring();
     }
-    public Command TakeFlower() {
+    public Command RaiseFlower() {
         return Command.build()
                 .setStart(() -> {
                     intake.getFlower();
@@ -82,7 +82,7 @@ public class intakeCommand {
                 .setEnd(endCondition->{})
                 .requiring();
     }
-    public Command RaiseFlower() {
+    public Command TakeFlower() {
         return Command.build()
                 .setStart(() -> {
                     intake.raiseFlower();
