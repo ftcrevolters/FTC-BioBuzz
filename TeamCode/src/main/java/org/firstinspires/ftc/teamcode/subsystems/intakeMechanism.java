@@ -16,6 +16,7 @@ public class intakeMechanism{
 
     // Declare variables for the intake mechanism with all the hardware needed
     private DcMotor intakeMotor;
+    private DcMotor transferMotor;
     private Servo flowerIntake;
     // Beam breaker
     private DigitalChannel beamBreaker;
@@ -41,8 +42,11 @@ public class intakeMechanism{
         this.hmap = hardwareMap;
         this.localTelemetry = telemetry;
         intakeMotor = hmap.get(DcMotor.class, "intakeMotor");
-        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         intakeMotor.setDirection(DcMotor.Direction.REVERSE);
+        transferMotor = hmap.get(DcMotor.class, "transferMotor");
+        transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transferMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         flowerIntake = hmap.get(Servo.class, "flowerIntake");
         flowerIntake.setDirection(Servo.Direction.FORWARD);
 
@@ -57,6 +61,7 @@ public class intakeMechanism{
     public void start()
     {
         intakeMotor.setPower(intakePower);
+        transferMotor.setPower(intakePower);
     }
 
     // Getters for the intake mechanism
@@ -107,6 +112,7 @@ public class intakeMechanism{
             INTAKE_STATUS = -1;
 
         intakeMotor.setPower(intakePower);
+        transferMotor.setPower(intakePower);
         localTelemetry.addData("Intake motor power", intakeMotor.getPower());
         localTelemetry.addData("flower servo position", flowerIntake.getPosition());
         localTelemetry.update();
@@ -121,5 +127,7 @@ public class intakeMechanism{
     {
         return count;
     }
-    public void periodic() { update(); }
+    public void periodic() {
+        update();
+    }
 }

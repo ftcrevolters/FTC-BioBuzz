@@ -32,7 +32,7 @@ public class Robot {
 
     public Command periodic(){
         //return infinite(() -> depositCommand.periodic());
-        return infinite(() -> follower.update());
+        return infinite(this::update);
     }
 
     public void setPose(Pose pose){
@@ -40,11 +40,13 @@ public class Robot {
     }
 
     public void drive(double forward, double lateral, double turn){
-        follower.manual(forward, turn, lateral);
+        follower.manual(forward, lateral, turn);
     }
 
     public void update(){
         follower.update();
+        intakeCommand.periodic();
+
     }
 
     public void startIntake(double power){

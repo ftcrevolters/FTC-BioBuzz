@@ -138,6 +138,7 @@ public class Blue2 extends OpMode {
     @Override
     public void loop() {
         Scheduler.execute();
+        robot.periodic();
         // add your other methods needed in the loop here
 
         telemetry.addData("X", robot.follower.pose().x());

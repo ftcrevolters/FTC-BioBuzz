@@ -1,4 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -25,7 +27,15 @@ public class teliop extends OpMode {
         Scheduler.execute();
 
 
-        robot.depositCommand.startDeposit().schedule();
+        if (gamepad1.rightTriggerWasPressed()) {
+            robot.depositCommand.startDeposit().schedule();
+            robot.transferCommand.unblock().schedule();
+
+        }
+        if (gamepad1.rightTriggerWasReleased()){
+            robot.depositCommand.stopDeposit().schedule();
+            robot.transferCommand.block().schedule();
+        }
 
         if (gamepad1.dpad_up) {
             robot.intakeCommand.startIntake().schedule();
@@ -37,12 +47,12 @@ public class teliop extends OpMode {
         if (gamepad1.dpad_down) {
             robot.intakeCommand.spitIntake().schedule();
         }
-        if (gamepad1.right_trigger_pressed){
-            robot.transferCommand.startShoot().schedule();
-        }
-        if (gamepad1.rightTriggerWasReleased()){
-            robot.transferCommand.endShoot().schedule();
-        }
+       // if (gamepad1.right_trigger_pressed){
+         //   robot.transferCommand.startShoot().schedule();
+       // }
+        //if (gamepad1.rightTriggerWasReleased()){
+          //  robot.transferCommand.endShoot().schedule();
+        //}
         if (gamepad1.left_trigger_pressed){
             robot.intakeCommand.TakeFlower().schedule();
         }

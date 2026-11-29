@@ -25,16 +25,11 @@ public class intakeCommand {
     public Command startIntake(){
         return Command.build()
                 .setStart(()->{
-                    intake.setIntake(0.3);
-                })
-                .setExecute(()->{intake.periodic();})
-                .setDone(()->{
-                    return intake.pollenCount() == 4;
-                })
-                .setEnd(endCondition->{
-                    intake.setIntake(0);
+                    intake.setIntake(0.7);
                     intake.start();
                 })
+                .setExecute(()->{intake.periodic();})
+                .setDone(()-> true)
                 .requiring();
     }
 
@@ -46,6 +41,7 @@ public class intakeCommand {
         return Command.build()
                 .setStart(()->{
                     intake.setIntake(0);
+                    intake.start();
                 })
                 .setExecute(()->{intake.periodic();})
                 .setDone(()->{
@@ -62,7 +58,8 @@ public class intakeCommand {
     public Command spitIntake(){
         return Command.build()
                 .setStart(()->{
-                    intake.setIntake(-0.5);
+                    intake.setIntake(-0.7);
+                    intake.start();
                 })
                 .setExecute(()->{intake.periodic();})
                 .setDone(()->{

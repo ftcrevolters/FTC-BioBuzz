@@ -49,10 +49,6 @@ public class depositMechanism{
     /**
      * Starts the deposit command
      */
-    public void start()
-    {
-        depositMotor.setPower(depositPower);
-    }
 
     public int getDeposit(){
         return DEPOSIT_STATUS;
@@ -65,7 +61,7 @@ public class depositMechanism{
 
     public void setDeposit(double power)
     {
-        depositPower = power;
+        depositMotor.setPower(power);
     }
 
     /**

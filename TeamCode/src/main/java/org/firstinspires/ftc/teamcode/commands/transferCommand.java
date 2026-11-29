@@ -34,4 +34,18 @@ public class transferCommand {
                 .setDone(() -> true)
                 .requiring();
     }
+    public Command block() {
+        return Command.build()
+                .setStart(() -> transfer.block())
+                .setDone(() -> true)
+                .requiring();
+    }
+    public Command unblock() {
+        return Command.build()
+                .setStart(() -> transfer.unblock())
+                .setDone(() -> true)
+                .requiring();
+    }
+
+
 }

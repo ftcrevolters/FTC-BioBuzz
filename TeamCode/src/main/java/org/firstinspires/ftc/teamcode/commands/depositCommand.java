@@ -29,9 +29,8 @@ public class depositCommand  {
      */
     public Command startDeposit() {
         return Command.build()
-                .setStart(() -> deposit.setDeposit(-1.0))
-                .setExecute(() -> deposit.setDeposit(-0.95))   // only if depositMechanism has periodic()
-                .setDone(() -> true)                    // or a "at speed" check, see below
+                .setStart(() -> deposit.setDeposit(-0.93))
+                .setDone(() -> true)
                 .requiring();
     }
 
@@ -44,16 +43,10 @@ public class depositCommand  {
      * Stop shooting command
      * @return
      */
-    public Command endShoot() {
+    public Command stopDeposit() {
         return Command.build()
-                .setStart(() -> {
-                    deposit.setDeposit(0);
-
-                })
-                .setDone(()->{
-                    return true;
-                })
-                .setEnd(endCondition->{})
+                .setStart(() -> deposit.setDeposit(0))
+                .setDone(()-> true)
                 .requiring();
     }
 }
