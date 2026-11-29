@@ -40,8 +40,7 @@ public class intakeCommand {
     public Command stopIntake(){
         return Command.build()
                 .setStart(()->{
-                    intake.setIntake(0);
-                    intake.start();
+                    intake.end();
                 })
                 .setExecute(()->{intake.periodic();})
                 .setDone(()->{

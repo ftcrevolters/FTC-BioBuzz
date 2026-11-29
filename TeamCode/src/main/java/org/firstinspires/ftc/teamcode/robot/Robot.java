@@ -46,7 +46,7 @@ public class Robot {
     public void update(){
         follower.update();
         intakeCommand.periodic();
-
+        depositCommand.periodic();
     }
 
     public void startIntake(double power){

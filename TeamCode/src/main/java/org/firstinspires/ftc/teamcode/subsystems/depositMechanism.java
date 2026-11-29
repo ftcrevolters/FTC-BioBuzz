@@ -21,7 +21,7 @@ public class depositMechanism{
     private Telemetry localTelemetry;
 
     private int DEPOSIT_STATUS;
-    private double depositPower = -0.95;
+    private double depositPower = 0;
 
     // Constructor for the intake mechanism
 
@@ -61,7 +61,7 @@ public class depositMechanism{
 
     public void setDeposit(double power)
     {
-        depositMotor.setPower(power);
+        depositPower = power;
     }
 
     /**
@@ -76,6 +76,8 @@ public class depositMechanism{
             DEPOSIT_STATUS = 1;
         if (depositPower < 0)
             DEPOSIT_STATUS = -1;
+
+        depositMotor.setPower(depositPower);
     }
 
     public void periodic()

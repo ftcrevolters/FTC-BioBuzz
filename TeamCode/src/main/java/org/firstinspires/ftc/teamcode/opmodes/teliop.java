@@ -26,37 +26,28 @@ public class teliop extends OpMode {
     public void loop() {
         Scheduler.execute();
 
+        robot.depositCommand.startDeposit().schedule();
 
-        if (gamepad1.rightTriggerWasPressed()) {
-            robot.depositCommand.startDeposit().schedule();
+        if(gamepad1.right_bumper){
             robot.transferCommand.unblock().schedule();
-
-        }
-        if (gamepad1.rightTriggerWasReleased()){
-            robot.depositCommand.stopDeposit().schedule();
+            robot.intakeCommand.startIntake().schedule();
+        }else{
             robot.transferCommand.block().schedule();
         }
 
-        if (gamepad1.dpad_up) {
+        if (gamepad1.right_trigger > 0.1) {
             robot.intakeCommand.startIntake().schedule();
+        } else if (gamepad1.left_trigger > 0.1) {
+            robot.intakeCommand.spitIntake().schedule();
         }
-        if (gamepad1.dpad_left) {
+        else{
             robot.intakeCommand.stopIntake().schedule();
         }
 
-        if (gamepad1.dpad_down) {
-            robot.intakeCommand.spitIntake().schedule();
-        }
-       // if (gamepad1.right_trigger_pressed){
-         //   robot.transferCommand.startShoot().schedule();
-       // }
-        //if (gamepad1.rightTriggerWasReleased()){
-          //  robot.transferCommand.endShoot().schedule();
-        //}
-        if (gamepad1.left_trigger_pressed){
+        if (gamepad1.dpad_down){
             robot.intakeCommand.TakeFlower().schedule();
         }
-        if(gamepad1.leftTriggerWasReleased()){
+        else{
             robot.intakeCommand.RaiseFlower().schedule();
         }
         robot.drive(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);

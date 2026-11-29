@@ -76,28 +76,30 @@ public class Blue2 extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
+                robot.transferCommand.block(),
                 robot.depositCommand.startDeposit(),
+                waitMs(5000),
                 robot.intakeCommand.startIntake(),
-                robot.transferCommand.startShoot(),
+                robot.transferCommand.unblock(),
                 waitMs(2000),
-                robot.transferCommand.endShoot(),
+                robot.transferCommand.block(),
                 robot.Follow(path1()),
                 robot.Follow(path2()),
                 robot.intakeCommand.TakeFlower(),
-                robot.transferCommand.startShoot(),
+                robot.transferCommand.unblock(),
                 waitMs(2000),
-                robot.transferCommand.endShoot(),
+                robot.transferCommand.block(),
                 robot.Follow(path3()),
                 waitMs(2000),
                 robot.intakeCommand.RaiseFlower(),
                 robot.Follow(path4()),
-                robot.transferCommand.startShoot(),
+                robot.transferCommand.unblock(),
                 waitMs(2000),
-                robot.transferCommand.endShoot(),
+                robot.transferCommand.block(),
                 robot.intakeCommand.TakeFlower(),
                 robot.Follow(path5()),
                 robot.Follow(path6()),
-                robot.transferCommand.startShoot(),
+                robot.transferCommand.unblock(),
                 waitMs(2000),
                 robot.transferCommand.endShoot(),
                 robot.Follow(path7())
@@ -111,13 +113,13 @@ public class Blue2 extends OpMode {
         Scheduler.reset();
         robot = new Robot(hardwareMap, telemetry);
         robot.setPose(start);
-        schedule(robot.periodic());
-        schedule(autoRoutine());
+
 
     }
     @Override
     public void init_loop(){
-//        Scheduler.execute();
+        Scheduler.execute();
+        robot.transferCommand.block().schedule();
         //robot.periodic();
 //        schedule(robot.periodic());
 
@@ -132,6 +134,8 @@ public class Blue2 extends OpMode {
 
     @Override
     public void start() {
+        schedule(robot.periodic());
+        schedule(autoRoutine());
 
     }
 

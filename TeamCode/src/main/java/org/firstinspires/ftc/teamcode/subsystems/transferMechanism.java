@@ -21,7 +21,7 @@ public class transferMechanism {
         this.localTelemetry = telemetry;
         transferMotor1 = hmap.get(DcMotor.class, "transferMotor");
         transferMotor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        transferMotor1.setDirection(DcMotorSimple.Direction.FORWARD);
+        transferMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
         transferServo = hmap.get(Servo.class, "transferServo");
 
         telemetry.addData("Transfer Mechanism", "Initialized");
@@ -34,7 +34,7 @@ public class transferMechanism {
 
     public void start() {
         transferMotor1.setPower(-transferPower);
-        transferServo.setPosition(0.5);
+        transferServo.setPosition(1);
     }
 
 
@@ -63,7 +63,7 @@ public class transferMechanism {
      */
     public void endShoot() {
         transferMotor1.setPower(0);
-        transferServo.setPosition(0);
+        transferServo.setPosition(1);
     }
     public void block() {
         transferServo.setPosition(1);

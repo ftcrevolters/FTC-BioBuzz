@@ -29,7 +29,7 @@ public class depositCommand  {
      */
     public Command startDeposit() {
         return Command.build()
-                .setStart(() -> deposit.setDeposit(-0.93))
+                .setStart(() -> deposit.setDeposit(-1))
                 .setDone(() -> true)
                 .requiring();
     }
@@ -48,5 +48,9 @@ public class depositCommand  {
                 .setStart(() -> deposit.setDeposit(0))
                 .setDone(()-> true)
                 .requiring();
+    }
+
+    public void periodic() {
+        deposit.periodic();
     }
 }

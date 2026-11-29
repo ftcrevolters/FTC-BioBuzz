@@ -64,6 +64,10 @@ public class intakeMechanism{
         transferMotor.setPower(intakePower);
     }
 
+    public void end(){
+        intakeMotor.setPower(0);
+    }
+
     // Getters for the intake mechanism
     // 0 - stop, 1 - intake, -1 - spit
 
