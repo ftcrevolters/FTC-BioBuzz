@@ -26,24 +26,22 @@ public class Blue2 extends OpMode {
     // Poses
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(84.0295, 132, 270);
-    private final Pose point1 = poseFactory.of(131.2567, 131.0079, 90);
-    private final Pose point1Control1 = poseFactory.of(107.0138, 120.6425, 0);
-    private final Pose point2Start = poseFactory.of(131.2567, 131.0079, 90);
-    private final Pose point2 = poseFactory.of(83.0154, 19.6871, 90);
-    private final Pose point2Control1 = poseFactory.of(121.8152, 32.359, 0);
-    private final Pose point3Start = poseFactory.of(83.0154, 19.6871, 90);
-    private final Pose point3 = poseFactory.of(94.382, 9.3439, 270);
-    private final Pose point4Start = poseFactory.of(94.382, 9.3439, 270);
-    private final Pose point4 = poseFactory.of(84.9563, 1%10.0062, 270);
-    private final Pose point4Control1 = poseFactory.of(141.5, 93.4899, 0);
-    private final Pose point5Start = poseFactory.of(84.9563, 110.0062, 270);
-    private final Pose point5 = poseFactory.of(132.3066, 94.417, 0);
-    private final Pose point6Start = poseFactory.of(132.3066, 94.417, 0);
-    private final Pose point6 = poseFactory.of(83.9747, 25.3017, 90);
-    private final Pose point6Control1 = poseFactory.of(118.9675, 25.4471, 0);
-    private final Pose point7Start = poseFactory.of(83.9747, 25.3017, 90);
-    private final Pose point7 = poseFactory.of(134.0549, 27.323, 0);
+
+    private final Pose start = poseFactory.of(82.2699, 132.6963, 270);
+    private final Pose point1 = poseFactory.of(133.1734, 130.1799, 90);
+    private final Pose point1Control1 = poseFactory.of(113.9366, 115.3903, 0);
+    private final Pose point2Start = poseFactory.of(133.1734, 130.1799, 90);
+    private final Pose point2 = poseFactory.of(80.2871, 133.7239, 270);
+    private final Pose point2Control1 = poseFactory.of(102.1597, 107.9, 0);
+    private final Pose point3Start = poseFactory.of(80.2871, 133.7239, 270);
+    private final Pose point3 = poseFactory.of(85.4535, 28.6583, 90);
+    private final Pose point3Control1 = poseFactory.of(64.4338, 30.52, 0);
+    private final Pose point4Start = poseFactory.of(85.4535, 28.6583, 90);
+    private final Pose point4 = poseFactory.of(94.7068, 10.1334, 270);
+    private final Pose point5Start = poseFactory.of(94.7068, 10.1334, 270);
+    private final Pose point5 = poseFactory.of(84.4061, 31.5328, 90);
+    private final Pose point6Start = poseFactory.of(84.4061, 31.5328, 90);
+    private final Pose point6 = poseFactory.of(131.4111, 38.62, 0);
 
     public Path path1() {
         return Paths.curve(start, point1Control1, point1).linear(start, point1);
@@ -54,11 +52,11 @@ public class Blue2 extends OpMode {
     }
 
     public Path path3() {
-        return Paths.line(point3Start, point3).linear(point3Start, point3);
+        return Paths.curve(point3Start, point3Control1, point3).linear(point3Start, point3);
     }
 
     public Path path4() {
-        return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
+        return Paths.line(point4Start, point4).linear(point4Start, point4);
     }
 
     public Path path5() {
@@ -66,11 +64,7 @@ public class Blue2 extends OpMode {
     }
 
     public Path path6() {
-        return Paths.curve(point6Start, point6Control1, point6).linear(point6Start, point6);
-    }
-
-    public Path path7() {
-        return Paths.line(point7Start, point7).linear(point7Start, point7);
+        return Paths.line(point6Start, point6).linear(point6Start, point6);
     }
 
 
@@ -101,9 +95,7 @@ public class Blue2 extends OpMode {
                 robot.Follow(path6()),
                 robot.transferCommand.unblock(),
                 waitMs(2000),
-                robot.transferCommand.endShoot(),
-                robot.Follow(path7())
-
+                robot.transferCommand.endShoot()
 
         );
     }
