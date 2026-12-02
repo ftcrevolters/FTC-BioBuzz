@@ -29,7 +29,7 @@ public class Blue2 extends OpMode {
 
     private final Pose start = poseFactory.of(82.2699, 132.6963, 270);
     private final Pose shoot = poseFactory.of(82.2699, 124.6963, 270);
-    private final Pose point1 = poseFactory.of(133.1734, 133, 90);
+    private final Pose point1 = poseFactory.of(131.5734, 132, 90);
     private final Pose point1Control1 = poseFactory.of(113.9366, 115.3903, 0);
     private final Pose point2Start = poseFactory.of(133.1734, 130.1799, 90);
     private final Pose point2 = poseFactory.of(82.2699, 124.7239, 270);
@@ -114,8 +114,6 @@ public class Blue2 extends OpMode {
         Scheduler.reset();
         robot = new Robot(hardwareMap, telemetry);
         robot.setPose(start);
-
-
     }
     @Override
     public void init_loop(){

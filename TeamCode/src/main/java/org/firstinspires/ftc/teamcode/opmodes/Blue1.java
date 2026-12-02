@@ -15,14 +15,13 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(name = "Blue1", group = "Autonomous")
-public class Blue1 extends LinearOpMode {
-
-    private Follower follower;
+public class Blue1 extends OpMode {
 
     private Robot robot;
 
@@ -66,32 +65,6 @@ public class Blue1 extends LinearOpMode {
                 robot.Follow(path6())       );
     }
 
-    @Override
-    public void runOpMode() {
-        Scheduler.reset();
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
-
-        waitForStart();
-        schedule(autoRoutine());
-
-        while (opModeIsActive()) {
-            follower.update();
-            Scheduler.execute();
-
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
-            telemetry.update();
-        }
-    }
 
     public Path path1() {
         return Paths.line(start, path1).linear(start, path1);
@@ -115,6 +88,39 @@ public class Blue1 extends LinearOpMode {
 
     public Path path6() {
         return Paths.line(point5, point6).tangent();
+    }
+
+    @Override
+    public void init() {
+        Scheduler.reset();
+        robot = new Robot(hardwareMap, telemetry);
+        robot.setPose(start);
+    }
+
+    @Override
+    public void init_loop(){
+        Scheduler.execute();
+        robot.transferCommand.block().schedule();
+    }
+
+    @Override
+    public void loop() {
+        Scheduler.execute();
+        robot.periodic();
+        // add your other methods needed in the loop here
+
+        telemetry.addData("X", robot.follower.pose().x());
+        telemetry.addData("Y", robot.follower.pose().y());
+        telemetry.addData("Heading", Math.toDegrees(robot.follower.pose().heading()));
+        telemetry.addData("Follower Mode", robot.follower.mode());
+        telemetry.update();
+    }
+
+    @Override
+    public void start() {
+        schedule(robot.periodic());
+        schedule(autoRoutine());
+
     }
 }
 

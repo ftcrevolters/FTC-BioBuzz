@@ -14,6 +14,7 @@ public class depositCommand  {
     //commands for deposit mechanism
     depositMechanism deposit;
 
+
     HardwareMap hmap;
     Telemetry localTelemetry;
     public depositCommand(HardwareMap hardwareMap, Telemetry telemetry)

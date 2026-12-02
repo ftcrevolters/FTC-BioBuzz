@@ -67,9 +67,9 @@ public class Red2 extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
+
+        robot.setPose(start);
+        robot.update();
 
         waitForStart();
         schedule(autoRoutine());

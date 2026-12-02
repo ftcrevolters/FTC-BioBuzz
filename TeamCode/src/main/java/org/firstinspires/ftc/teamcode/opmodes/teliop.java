@@ -16,6 +16,7 @@ public class teliop extends OpMode {
     @Override
     public void init() {
         robot = new Robot(hardwareMap,telemetry);
+        Scheduler.reset();
     }
 
     public void start() {
@@ -51,6 +52,6 @@ public class teliop extends OpMode {
             robot.intakeCommand.RaiseFlower().schedule();
         }
         robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
-        robot.update();
+        robot.periodic().schedule();
     }
 }

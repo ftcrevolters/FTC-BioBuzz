@@ -4,12 +4,14 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @TeleOp(name = "Manual PID with Ticks")
 public class ShooterTest extends LinearOpMode {
 
     private DcMotorEx flywheelMotor;
+    private DcMotorEx transferMotor1;
     private ElapsedTime timer = new ElapsedTime();
 
     @Override
@@ -20,16 +22,21 @@ public class ShooterTest extends LinearOpMode {
         flywheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flywheelMotor.setDirection(DcMotor.Direction.FORWARD);
 
+        transferMotor1 = hardwareMap.get(DcMotorEx.class, "transferMotor");
+        transferMotor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transferMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
+
         // --- MANUAL PID COEFFICIENTS (Tuned for Ticks/Sec) ---
         // Since error values in ticks/sec are much larger than RPM,
         // these gains are scaled down to prevent motor power from instantly maxing out.
         double Kp = 0.0001;
         double Ki = 0.00001;
         double Kd = 0.000001;
-        double Kf = 0.0002; // Feedforward helps push the motor toward the target speed
+        double Kf = 0.0005; // Feedforward helps push the motor toward the target speed
 
         double previousError = 0;
         double integral = 0;
+        double targetVelocity = 1650;
 
         waitForStart();
         timer.reset();
@@ -48,7 +55,16 @@ public class ShooterTest extends LinearOpMode {
 
             // 2. Set target velocity in ticks per second
             // (Adjust this based on your motor's max speed, e.g., 3000 to 5000 ticks/sec to start)
-            double targetVelocity = 3000.0;
+            if(gamepad1.dpadDownWasPressed()){
+                targetVelocity = targetVelocity - 50;
+            }else if(gamepad1.dpadUpWasPressed()){
+                targetVelocity = targetVelocity + 50;
+            }
+
+            if(gamepad1.right_trigger > 0.1){
+                transferMotor1.setPower(0.7);
+            }
+
 
             // --- MANUAL PID CALCULATION ---
             double error = targetVelocity - actualVelocity;
