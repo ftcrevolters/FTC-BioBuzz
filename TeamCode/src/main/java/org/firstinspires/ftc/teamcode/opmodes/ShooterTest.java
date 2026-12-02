@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@TeleOp(name = "Manual PID with RPM Conversion")
+@TeleOp(name = "Manual PID with Ticks")
 public class ShooterTest extends LinearOpMode {
 
     private DcMotorEx flywheelMotor;
@@ -20,16 +20,13 @@ public class ShooterTest extends LinearOpMode {
         flywheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flywheelMotor.setDirection(DcMotor.Direction.FORWARD);
 
-        // --- MOTOR & GEARBOX CONSTANTS ---
-        // Change this to match your motor's exact encoder ticks per revolution (CPR)
-        // Example: GoBILDA 5202 series planetary motors typically have ~537.7 ticks/rev
-        final double TICKS_PER_REV = 537.7;
-
-        // Manual PID Coefficients (tuned for RPM instead of ticks/sec)
-        double Kp = 0.005;
-        double Ki = 0.001;
-        double Kd = 0.0001;
-        double Kf = 0.0008;
+        // --- MANUAL PID COEFFICIENTS (Tuned for Ticks/Sec) ---
+        // Since error values in ticks/sec are much larger than RPM,
+        // these gains are scaled down to prevent motor power from instantly maxing out.
+        double Kp = 0.0001;
+        double Ki = 0.00001;
+        double Kd = 0.000001;
+        double Kf = 0.0002; // Feedforward helps push the motor toward the target speed
 
         double previousError = 0;
         double integral = 0;
@@ -45,34 +42,35 @@ public class ShooterTest extends LinearOpMode {
 
             int currentPosition = flywheelMotor.getCurrentPosition();
 
-            // 1. Calculate ticks per second
-            double ticksPerSec = (currentPosition - lastPosition) / (dt > 0 ? dt : 0.001);
+            // 1. Calculate actual velocity in ticks per second
+            double actualVelocity = (currentPosition - lastPosition) / (dt > 0 ? dt : 0.001);
             lastPosition = currentPosition;
 
-            // 2. Convert ticks/sec to Revolutions Per Minute (RPM)
-            // (Ticks / Sec) * (60 Sec / 1 Min) / (Ticks / Rev) = RPM
-            double actualRPM = (ticksPerSec * 60.0) / TICKS_PER_REV;
+            // 2. Set target velocity in ticks per second
+            // (Adjust this based on your motor's max speed, e.g., 3000 to 5000 ticks/sec to start)
+            double targetVelocity = 3000.0;
 
-            // Target RPM (e.g., target speed of 3000 RPM)
-            double targetRPM = 3000.0;
-
-            // --- MANUAL PID CALCULATION USING RPM ---
-            double error = targetRPM - actualRPM;
+            // --- MANUAL PID CALCULATION ---
+            double error = targetVelocity - actualVelocity;
             integral += error * dt;
             double derivative = (dt > 0) ? (error - previousError) / dt : 0;
             previousError = error;
 
-            double pidOutput = (Kp * error) + (Ki * integral) + (Kd * derivative) + (Kf * targetRPM);
+            // Compute motor power output (-1.0 to 1.0)
+            double pidOutput = (Kp * error) + (Ki * integral) + (Kd * derivative) + (Kf * targetVelocity);
+
+            // Clamp power between -1.0 and 1.0
             pidOutput = Math.max(-1.0, Math.min(1.0, pidOutput));
 
             flywheelMotor.setPower(pidOutput);
 
-            // Telemetry showing RPM instead of raw ticks
+            // Telemetry to monitor ticks/sec performance
             telemetry.addData("Encoder Ticks", currentPosition);
-            telemetry.addData("Target RPM", targetRPM);
-            telemetry.addData("Actual RPM", actualRPM);
-            telemetry.addData("RPM Error", error);
+            telemetry.addData("Target Velocity (ticks/sec)", targetVelocity);
+            telemetry.addData("Actual Velocity (ticks/sec)", actualVelocity);
+            telemetry.addData("Error", error);
             telemetry.addData("Motor Power", pidOutput);
+            telemetry.update(); // Note: check your update spelling if needed, using telemetry.update();
             telemetry.update();
         }
     }
