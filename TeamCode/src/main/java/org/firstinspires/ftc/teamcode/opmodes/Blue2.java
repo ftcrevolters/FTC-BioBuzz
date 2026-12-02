@@ -28,10 +28,11 @@ public class Blue2 extends OpMode {
 
 
     private final Pose start = poseFactory.of(82.2699, 132.6963, 270);
-    private final Pose point1 = poseFactory.of(133.1734, 130.1799, 90);
+    private final Pose shoot = poseFactory.of(82.2699, 124.6963, 270);
+    private final Pose point1 = poseFactory.of(133.1734, 133, 90);
     private final Pose point1Control1 = poseFactory.of(113.9366, 115.3903, 0);
     private final Pose point2Start = poseFactory.of(133.1734, 130.1799, 90);
-    private final Pose point2 = poseFactory.of(80.2871, 133.7239, 270);
+    private final Pose point2 = poseFactory.of(82.2699, 124.7239, 270);
     private final Pose point2Control1 = poseFactory.of(102.1597, 107.9, 0);
     private final Pose point3Start = poseFactory.of(80.2871, 133.7239, 270);
     private final Pose point3 = poseFactory.of(85.4535, 28.6583, 90);
@@ -41,10 +42,15 @@ public class Blue2 extends OpMode {
     private final Pose point5Start = poseFactory.of(94.7068, 10.1334, 270);
     private final Pose point5 = poseFactory.of(84.4061, 31.5328, 90);
     private final Pose point6Start = poseFactory.of(84.4061, 31.5328, 90);
-    private final Pose point6 = poseFactory.of(131.4111, 38.62, 0);
+    private final Pose point6 = poseFactory.of(128, 38.62, 0);
 
     public Path path1() {
-        return Paths.curve(start, point1Control1, point1).linear(start, point1);
+        return Paths.curve(shoot, point1Control1, point1).linear(start, point1);
+    }
+
+
+    public Path path2shoot() {
+        return Paths.line(start, shoot).linear(start, shoot);
     }
 
     public Path path2() {
@@ -68,8 +74,10 @@ public class Blue2 extends OpMode {
     }
 
 
+
     private Command autoRoutine() {
         return sequential(
+                robot.Follow(path2shoot()),
                 robot.transferCommand.block(),
                 robot.depositCommand.startDeposit(),
                 waitMs(5000),
@@ -78,6 +86,7 @@ public class Blue2 extends OpMode {
                 waitMs(2000),
                 robot.transferCommand.block(),
                 robot.Follow(path1()),
+                waitMs(3000),
                 robot.Follow(path2()),
                 robot.intakeCommand.TakeFlower(),
                 robot.transferCommand.unblock(),
