@@ -28,7 +28,7 @@ public class depositMechanism{
     double Ki = 0.00001;
     double Kd = 0.000001;
     double Kf = 0.0005;
-    private double depositPower = 0;
+    private double depositPower = 0.95;
 
     double previousError = 0;
     double integral = 0;
@@ -37,7 +37,8 @@ public class depositMechanism{
 
     // Constructor for the intake mechanism
 
-    public depositMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
+    public depositMechanism(HardwareMap hardwareMap, Telemetry telemetry)
+    {
         this.hmap = hardwareMap;
         this.localTelemetry = telemetry;
         depositMotor = hmap.get(DcMotor.class, "depositMotor");
@@ -46,23 +47,12 @@ public class depositMechanism{
         telemetry.addData("Deposit Mechanism", "Initialized");
         telemetry.update();
     }
-    // Methods for the deposit mechanism
-
-    // Getters for the deposit mechanism
-
-    // Setters for the deposit mechanism
-
-    // Update method for the deposit mechanism
-
-    // periodic method for the deposit mechanism
-
-    // commands for the deposit mechanism
 
     /**
      * Starts the deposit command
      */
-
-    public int getDeposit(){
+    public int getDeposit()
+    {
         return DEPOSIT_STATUS;
     }
 
@@ -70,7 +60,6 @@ public class depositMechanism{
      * Starts the deposit power
      * @param power
      */
-
     public void setDeposit(double power)
     {
         depositPower = power;
@@ -79,7 +68,13 @@ public class depositMechanism{
     /**
      * Checking Status for Deposit
      */
-
+    double dt = 0;
+    int lastPosition=0;
+    int currentPosition = 0;
+    double actualVelocity = 0;
+    double error = 0;
+    double derivative = 0;
+    double pidOutput = 0;
     private void update()
     {
         if (depositPower == 0)
@@ -89,38 +84,38 @@ public class depositMechanism{
         if (depositPower < 0)
             DEPOSIT_STATUS = -1;
 
-        double dt = timer.seconds();
-        timer.reset();
-        int lastPosition = depositMotor.getCurrentPosition();
-
-
-        int currentPosition = depositMotor.getCurrentPosition();
-
+        //dt = timer.seconds();
+        //timer.reset();
+        //lastPosition = depositMotor.getCurrentPosition();
+        //currentPosition = depositMotor.getCurrentPosition();
         // 1. Calculate actual velocity in ticks per second
-        double actualVelocity = (currentPosition - lastPosition) / (dt > 0 ? dt : 0.001);
-        lastPosition = currentPosition;
-
-        double error = targetVelocity - actualVelocity;
-        integral += error * dt;
-        double derivative = (dt > 0) ? (error - previousError) / dt : 0;
-        previousError = error;
+        //actualVelocity = (currentPosition - lastPosition) / (dt > 0 ? dt : 0.001);
+        //lastPosition = currentPosition;
+        //error = targetVelocity - actualVelocity;
+        //integral += error * dt;
+        //derivative = (dt > 0) ? (error - previousError) / dt : 0;
+        //previousError = error;
 
         // Compute motor power output (-1.0 to 1.0)
-        double pidOutput = (Kp * error) + (Ki * integral) + (Kd * derivative) + (Kf * targetVelocity);
+        //pidOutput = (Kp * error) + (Ki * integral) + (Kd * derivative) + (Kf * targetVelocity);
 
         // Clamp power between -1.0 and 1.0
-        pidOutput = Math.max(-1.0, Math.min(1.0, pidOutput));
+        //pidOutput = Math.max(-1.0, Math.min(1.0, pidOutput));
 
-        if(depositPower == 0){
-            pidOutput = 0;
-        }
-
-        depositMotor.setPower(pidOutput);
+       // if(depositPower == 0){
+         //   pidOutput = 0;
+        //}
+        //depositMotor.setPower(pidOutput);
+        depositMotor.setPower(depositPower);
     }
 
     public void periodic()
     {
         update();
+    }
+
+    public void start(){
+        depositMotor.setPower(depositPower);
     }
 
 }

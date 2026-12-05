@@ -17,14 +17,16 @@ public abstract class Robot_Opmode extends OpMode {
         //schedule(robot.intake.periodic());
     }
     @Override
-    public void init_loop() {
+    public void init_loop()
+    {
         Scheduler.execute();
     }
 
     public abstract void init(HardwareMap hardwareMap, Telemetry telemetry);
 
     @Override
-    public void loop(){
+    public void loop()
+    {
         Scheduler.execute();
         telemetry.update();
     }

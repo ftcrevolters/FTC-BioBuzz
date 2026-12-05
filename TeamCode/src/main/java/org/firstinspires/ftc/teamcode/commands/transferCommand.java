@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.commands;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.transferMechanism;
 
@@ -10,7 +9,8 @@ public class transferCommand {
     // commands for transfer mechanism
     private final transferMechanism transfer;
 
-    public transferCommand(HardwareMap hardwareMap, Telemetry telemetry) {
+    public transferCommand(HardwareMap hardwareMap, Telemetry telemetry)
+    {
         this.transfer = new transferMechanism(hardwareMap, telemetry);
     }
 
@@ -46,6 +46,4 @@ public class transferCommand {
                 .setDone(() -> true)
                 .requiring();
     }
-
-
 }

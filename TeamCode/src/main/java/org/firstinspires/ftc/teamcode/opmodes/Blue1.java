@@ -91,20 +91,23 @@ public class Blue1 extends OpMode {
     }
 
     @Override
-    public void init() {
+    public void init()
+    {
         Scheduler.reset();
         robot = new Robot(hardwareMap, telemetry);
         robot.setPose(start);
     }
 
     @Override
-    public void init_loop(){
+    public void init_loop()
+    {
         Scheduler.execute();
         robot.transferCommand.block().schedule();
     }
 
     @Override
-    public void loop() {
+    public void loop()
+    {
         Scheduler.execute();
         robot.periodic();
         // add your other methods needed in the loop here
@@ -117,10 +120,10 @@ public class Blue1 extends OpMode {
     }
 
     @Override
-    public void start() {
+    public void start()
+    {
         schedule(robot.periodic());
         schedule(autoRoutine());
-
     }
 }
 

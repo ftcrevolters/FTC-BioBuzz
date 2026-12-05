@@ -16,7 +16,8 @@ public class transferMechanism {
     private HardwareMap hmap;
     private Telemetry localTelemetry;
 
-    public transferMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
+    public transferMechanism(HardwareMap hardwareMap, Telemetry telemetry)
+    {
         this.hmap = hardwareMap;
         this.localTelemetry = telemetry;
         transferMotor1 = hmap.get(DcMotor.class, "transferMotor");
@@ -31,21 +32,23 @@ public class transferMechanism {
     /**
      * Starts the transfer command
      */
-
-    public void start() {
+    public void start()
+    {
         transferMotor1.setPower(-transferPower);
         transferServo.setPosition(1);
     }
 
 
-    public int getTransfer() {
+    public int getTransfer()
+    {
         return TRANSFER_STATUS;
     }
+
     /**
      * Checks status of transfer
      */
-
-    private void update() {
+    private void update()
+    {
         if (transferPower == 0)
             TRANSFER_STATUS = 0;
         if (transferPower > 0)
@@ -54,7 +57,8 @@ public class transferMechanism {
             TRANSFER_STATUS = -1;
     }
 
-    public void periodic() {
+    public void periodic()
+    {
         update();
     }
 
@@ -65,10 +69,12 @@ public class transferMechanism {
         transferMotor1.setPower(0);
         transferServo.setPosition(1);
     }
-    public void block() {
+    public void block()
+    {
         transferServo.setPosition(1);
     }
-    public void unblock(){
+    public void unblock()
+    {
         transferServo.setPosition(0.8);
     }
 }

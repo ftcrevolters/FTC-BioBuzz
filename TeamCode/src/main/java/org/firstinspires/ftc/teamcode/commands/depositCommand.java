@@ -1,20 +1,13 @@
 package org.firstinspires.ftc.teamcode.commands;
 
 import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.behaviors.BlockedBehavior;
-import com.pedropathing.ivy.behaviors.ConflictBehavior;
-import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.depositMechanism;
-import org.firstinspires.ftc.teamcode.subsystems.intakeMechanism;
 
 public class depositCommand  {
     //commands for deposit mechanism
     depositMechanism deposit;
-
-
     HardwareMap hmap;
     Telemetry localTelemetry;
     public depositCommand(HardwareMap hardwareMap, Telemetry telemetry)
@@ -30,28 +23,29 @@ public class depositCommand  {
      */
     public Command startDeposit() {
         return Command.build()
-                .setStart(() -> deposit.setDeposit(-1))
+                //.setStart(() -> deposit.setDeposit(-0.94))
+                .setExecute(()->{
+                    deposit.periodic();
+                })
                 .setDone(() -> true)
                 .requiring();
     }
 
     /**
-     * Starts shooting command
-     * @return
-     */
-
-    /**
      * Stop shooting command
      * @return
      */
-    public Command stopDeposit() {
+    public Command idleDeposit()
+    {
         return Command.build()
-                .setStart(() -> deposit.setDeposit(0))
+                .setStart(() -> deposit.setDeposit(-0.5))
+                .setExecute(() -> {deposit.periodic();})
                 .setDone(()-> true)
                 .requiring();
     }
 
-    public void periodic() {
+    public void periodic()
+    {
         deposit.periodic();
     }
 }

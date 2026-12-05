@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.commands;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.subsystems.intakeMechanism;
 public class intakeCommand {
@@ -22,7 +21,8 @@ public class intakeCommand {
      * Starts the intake
      * @return
      */
-    public Command startIntake(){
+    public Command startIntake()
+    {
         return Command.build()
                 .setStart(()->{
                     intake.setIntake(0.7);
@@ -37,12 +37,15 @@ public class intakeCommand {
      * Stops the intake from moving
      * @return
      */
-    public Command stopIntake(){
+    public Command stopIntake()
+    {
         return Command.build()
                 .setStart(()->{
                     intake.end();
                 })
-                .setExecute(()->{intake.periodic();})
+                .setExecute(()->{
+                    //intake.periodic();
+                })
                 .setDone(()->{
                     return true;
                 })
@@ -54,20 +57,21 @@ public class intakeCommand {
      * Spits the intake if anything is to be jammed
      * @return
      */
-    public Command spitIntake(){
+    public Command spitIntake()
+    {
         return Command.build()
                 .setStart(()->{
                     intake.setIntake(-0.7);
                     intake.start();
                 })
-                .setExecute(()->{intake.periodic();})
                 .setDone(()->{
                     return true;
                 })
                 .setEnd(endCondition->{})
                 .requiring();
     }
-    public Command RaiseFlower() {
+    public Command RaiseFlower()
+    {
         return Command.build()
                 .setStart(() -> {
                     intake.getFlower();
@@ -78,7 +82,8 @@ public class intakeCommand {
                 .setEnd(endCondition->{})
                 .requiring();
     }
-    public Command TakeFlower() {
+    public Command TakeFlower()
+    {
         return Command.build()
                 .setStart(() -> {
                     intake.raiseFlower();
@@ -89,7 +94,8 @@ public class intakeCommand {
                 .setEnd(endCondition->{})
                 .requiring();
     }
-    public void periodic() {
+    public void periodic()
+    {
         intake.periodic();
     }
 }

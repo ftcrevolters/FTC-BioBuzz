@@ -20,25 +20,21 @@ public class intakeMechanism{
     private Servo flowerIntake;
     // Beam breaker
     private DigitalChannel beamBreaker;
-
     // Intake state
     private int INTAKE_STATUS;
     private double intakePower =0.5;
-
     private int count;
-
     private HardwareMap hmap;
     private Telemetry localTelemetry;
 
     // Constructor for the intake mechanism
-
     /**
      * Constructor
      * @param hardwareMap
      * @param telemetry
      */
-
-    public intakeMechanism(HardwareMap hardwareMap, Telemetry telemetry) {
+    public intakeMechanism(HardwareMap hardwareMap, Telemetry telemetry)
+    {
         this.hmap = hardwareMap;
         this.localTelemetry = telemetry;
         intakeMotor = hmap.get(DcMotor.class, "intakeMotor");
@@ -64,8 +60,11 @@ public class intakeMechanism{
         transferMotor.setPower(intakePower);
     }
 
-    public void end(){
+    public void end()
+    {
         intakeMotor.setPower(0);
+        transferMotor.setPower(0);
+        intakePower = 0;
     }
 
     // Getters for the intake mechanism
@@ -89,12 +88,14 @@ public class intakeMechanism{
     {
         intakePower = power;
     }
-    public void getFlower(){
+    public void getFlower()
+    {
         flowerIntake.setPosition(0.6);
         localTelemetry.addData("flower servo position", flowerIntake.getPosition());
         localTelemetry.update();
     }
-    public void raiseFlower(){
+    public void raiseFlower()
+    {
         flowerIntake.setPosition(0);
         localTelemetry.addData("flower servo position", flowerIntake.getPosition());
         localTelemetry.update();
@@ -131,7 +132,8 @@ public class intakeMechanism{
     {
         return count;
     }
-    public void periodic() {
+    public void periodic()
+    {
         update();
     }
 }
