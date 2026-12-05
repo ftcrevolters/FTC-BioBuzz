@@ -28,9 +28,8 @@ public class Blue2 extends OpMode {
 
 
     private final Pose start = poseFactory.of(82.2699, 132.6963, 270);
-    private final Pose shoot = poseFactory.of(82.2699, 124.6963, 270);
-    private final Pose point1 = poseFactory.of(131.5734, 132, 90);
-    private final Pose point1Control1 = poseFactory.of(113.9366, 115.3903, 0);
+    private final Pose shoot = poseFactory.of(82.2699, 117.6963, 270);
+    private final Pose point1 = poseFactory.of(131.63, 94.6, 0);
     private final Pose point2Start = poseFactory.of(133.1734, 130.1799, 90);
     private final Pose point2 = poseFactory.of(82.2699, 124.7239, 270);
     private final Pose point2Control1 = poseFactory.of(102.1597, 107.9, 0);
@@ -42,10 +41,10 @@ public class Blue2 extends OpMode {
     private final Pose point5Start = poseFactory.of(94.7068, 10.1334, 270);
     private final Pose point5 = poseFactory.of(84.4061, 31.5328, 90);
     private final Pose point6Start = poseFactory.of(84.4061, 31.5328, 90);
-    private final Pose point6 = poseFactory.of(128, 38.62, 0);
+    private final Pose point6 = poseFactory.of(125, 38.62, 0);
 
     public Path path1() {
-        return Paths.curve(shoot, point1Control1, point1).linear(start, point1);
+        return Paths.curve(shoot, point1).linear(start, point1);
     }
 
 
@@ -77,34 +76,33 @@ public class Blue2 extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                robot.Follow(path2shoot()),
-                robot.transferCommand.block(),
+                robot.intakeCommand.stopIntake(),
                 robot.depositCommand.startDeposit(),
-                waitMs(5000),
+                waitMs(1000),
+                robot.Follow(path2shoot()),
+                robot.intakeCommand.TakeFlower(),
                 robot.intakeCommand.startIntake(),
-                robot.transferCommand.unblock(),
                 waitMs(2000),
-                robot.transferCommand.block(),
                 robot.Follow(path1()),
-                waitMs(3000),
+                waitMs(400),
+                robot.intakeCommand.stopIntake(),
                 robot.Follow(path2()),
-                robot.intakeCommand.TakeFlower(),
-                robot.transferCommand.unblock(),
+                robot.intakeCommand.startIntake(),
                 waitMs(2000),
-                robot.transferCommand.block(),
                 robot.Follow(path3()),
-                waitMs(2000),
-                robot.intakeCommand.RaiseFlower(),
+                waitMs(700),
+                robot.intakeCommand.stopIntake(),
                 robot.Follow(path4()),
-                robot.transferCommand.unblock(),
+                robot.intakeCommand.startIntake(),
                 waitMs(2000),
-                robot.transferCommand.block(),
-                robot.intakeCommand.TakeFlower(),
                 robot.Follow(path5()),
+                waitMs(700),
+                robot.intakeCommand.stopIntake(),
                 robot.Follow(path6()),
-                robot.transferCommand.unblock(),
+                robot.intakeCommand.startIntake(),
                 waitMs(2000),
-                robot.transferCommand.endShoot()
+                robot.intakeCommand.stopIntake()
+
 
         );
     }

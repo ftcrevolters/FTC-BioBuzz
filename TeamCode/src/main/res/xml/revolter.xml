@@ -13,6 +13,8 @@
             <goBILDA5202SeriesMotor name="depositMotor" port="0" />
             <goBILDA5202SeriesMotor name="transferMotor" port="1" />
             <goBILDA5202SeriesMotor name="intakeMotor" port="2" />
+            <goBILDA5202SeriesMotor name="depositMotor2" port="3" />
+
 
         </LynxModule>
 

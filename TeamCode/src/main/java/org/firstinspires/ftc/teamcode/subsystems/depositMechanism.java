@@ -18,6 +18,7 @@ public class depositMechanism{
 
     // Declare variables for the intake mechanism with all the hardware needed
     private DcMotor depositMotor;
+    private DcMotor depositMotor2;
     private HardwareMap hmap;
     private Telemetry localTelemetry;
 
@@ -28,7 +29,7 @@ public class depositMechanism{
     double Ki = 0.00001;
     double Kd = 0.000001;
     double Kf = 0.0005;
-    private double depositPower = 0.95;
+    private double depositPower = 0.7;
 
     double previousError = 0;
     double integral = 0;
@@ -44,6 +45,9 @@ public class depositMechanism{
         depositMotor = hmap.get(DcMotor.class, "depositMotor");
         depositMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         depositMotor.setDirection(DcMotor.Direction.FORWARD);
+        depositMotor2 = hmap.get(DcMotor.class, "depositMotor2");
+        depositMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        depositMotor2.setDirection(DcMotor.Direction.FORWARD);
         telemetry.addData("Deposit Mechanism", "Initialized");
         telemetry.update();
     }
@@ -107,6 +111,7 @@ public class depositMechanism{
         //}
         //depositMotor.setPower(pidOutput);
         depositMotor.setPower(depositPower);
+        depositMotor2.setPower(depositPower);
     }
 
     public void periodic()

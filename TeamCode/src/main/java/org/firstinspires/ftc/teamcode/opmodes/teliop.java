@@ -25,11 +25,10 @@ public class teliop extends OpMode {
 
     public void loop() {
         Scheduler.execute();
-        robot.depositCommand.idleDeposit();
+        robot.depositCommand.startDeposit();
 
 
         if(gamepad1.right_bumper){
-            robot.depositCommand.startDeposit();
             robot.transferCommand.unblock().schedule();
             robot.intakeCommand.startIntake().schedule();
         }else{
@@ -45,12 +44,12 @@ public class teliop extends OpMode {
             robot.intakeCommand.stopIntake().schedule();
         }
 
-        if (gamepad1.dpad_down){
-            robot.intakeCommand.TakeFlower().schedule();
-        }
-        else{
-            robot.intakeCommand.RaiseFlower().schedule();
-        }
+       // if (gamepad1.dpad_down){
+         //   robot.intakeCommand.TakeFlower().schedule();
+       // }
+        //else{
+          //  robot.intakeCommand.RaiseFlower().schedule();
+        //}
         robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         robot.update();
     }

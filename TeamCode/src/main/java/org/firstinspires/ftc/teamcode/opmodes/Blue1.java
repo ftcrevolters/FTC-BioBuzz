@@ -27,7 +27,7 @@ public class Blue1 extends OpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(82.1716, 129.3451, 270);
+    private final Pose start = poseFactory.of(82.1716, 132.3451, 270);
     private final Pose path1 = poseFactory.of(82.0399, 129.3508, 270);
     private final Pose point2Start = poseFactory.of(82.0399, 129.3508, 270);
     private final Pose point2 = poseFactory.of(132.5508, 132.0587, 90);
@@ -44,11 +44,9 @@ public class Blue1 extends OpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                robot.intakeCommand.startIntake(),
                 robot.depositCommand.startDeposit(),
-                robot.transferCommand.startShoot(),
-                waitMs(2000),
-                robot.transferCommand.endShoot(),
+                waitMs(1000),
+                robot.intakeCommand.startIntake(),
                 robot.Follow(path1()),
                 robot.Follow(path2()),
                 robot.Follow(path3()),
