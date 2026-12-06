@@ -45,6 +45,7 @@ public class Blue1 extends OpMode {
     public Command autoRoutine() {
         return sequential(
                 robot.depositCommand.startDeposit(0.7),
+                robot.transferCommand.unblock(),
                 waitMs(1000),
                 robot.Follow(path1()),
                 robot.transferCommand.unblock(),
