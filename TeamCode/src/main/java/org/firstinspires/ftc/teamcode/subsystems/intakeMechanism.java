@@ -22,7 +22,7 @@ public class intakeMechanism{
     private DigitalChannel beamBreaker;
     // Intake state
     private int INTAKE_STATUS;
-    private double intakePower =0.5;
+    private double intakePower =0.7;
     private int count;
     private HardwareMap hmap;
     private Telemetry localTelemetry;

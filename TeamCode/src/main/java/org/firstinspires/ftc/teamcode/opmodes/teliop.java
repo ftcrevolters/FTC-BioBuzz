@@ -34,8 +34,9 @@ public class teliop extends OpMode {
         telemetry.update();
         if(gamepad1.right_bumper){
             robot.transferCommand.unblock().schedule();
-            robot.intakeCommand.startIntake().schedule();
-        }else{
+        }
+
+        if(gamepad1.left_bumper){
             robot.transferCommand.block().schedule();
         }
 
