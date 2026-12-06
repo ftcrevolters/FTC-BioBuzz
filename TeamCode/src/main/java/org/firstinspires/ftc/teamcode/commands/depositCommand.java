@@ -44,6 +44,25 @@ public class depositCommand  {
                 .requiring();
     }
 
+    public Command raiseSpeed()
+    {
+        return Command.build()
+                .setStart(() -> deposit.raise())
+                .setExecute(() -> {deposit.periodic();})
+                .setDone(()-> true)
+                .requiring();
+    }
+    public Command lowerSpeed()
+    {
+        return Command.build()
+                .setStart(() -> deposit.lower())
+                .setExecute(() -> {deposit.periodic();})
+                .setDone(()-> true)
+                .requiring();
+    }
+
+
+
     public void periodic()
     {
         deposit.periodic();
