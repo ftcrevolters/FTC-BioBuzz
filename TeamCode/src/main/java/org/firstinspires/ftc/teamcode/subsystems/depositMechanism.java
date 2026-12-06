@@ -29,7 +29,7 @@ public class depositMechanism{
     double Ki = 0.00001;
     double Kd = 0.000001;
     double Kf = 0.0005;
-    private double depositPower = 0.6;
+    private double depositPower = 0.7;
 
     double previousError = 0;
     double integral = 0;
@@ -88,32 +88,29 @@ public class depositMechanism{
         if (depositPower < 0)
             DEPOSIT_STATUS = -1;
 
-        //dt = timer.seconds();
-        //timer.reset();
-        //lastPosition = depositMotor.getCurrentPosition();
-        //currentPosition = depositMotor.getCurrentPosition();
-        // 1. Calculate actual velocity in ticks per second
-        //actualVelocity = (currentPosition - lastPosition) / (dt > 0 ? dt : 0.001);
-        //lastPosition = currentPosition;
-        //error = targetVelocity - actualVelocity;
-        //integral += error * dt;
-        //derivative = (dt > 0) ? (error - previousError) / dt : 0;
-        //previousError = error;
+        dt = timer.seconds();
+        timer.reset();
+        lastPosition = depositMotor.getCurrentPosition();
+        currentPosition = depositMotor.getCurrentPosition();
+         //1. Calculate actual velocity in ticks per second
+        actualVelocity = (currentPosition - lastPosition) / (dt > 0 ? dt : 0.001);
+        lastPosition = currentPosition;
+        error = targetVelocity - actualVelocity;
+        integral += error * dt;
+        derivative = (dt > 0) ? (error - previousError) / dt : 0;
+        previousError = error;
 
         // Compute motor power output (-1.0 to 1.0)
-        //pidOutput = (Kp * error) + (Ki * integral) + (Kd * derivative) + (Kf * targetVelocity);
+        pidOutput = (Kp * error) + (Ki * integral) + (Kd * derivative) + (Kf * targetVelocity);
 
         // Clamp power between -1.0 and 1.0
-        //pidOutput = Math.max(-1.0, Math.min(1.0, pidOutput));
+        pidOutput = Math.max(-1.0, Math.min(1.0, pidOutput));
 
-       // if(depositPower == 0){
-         //   pidOutput = 0;
-        //}
-        //depositMotor.setPower(pidOutput);
-        depositMotor.setPower(depositPower);
-        depositMotor2.setPower(depositPower);
-        localTelemetry.addData("deposit motor power", depositMotor.getPower());
-        localTelemetry.update();
+        if(depositPower == 0){
+            pidOutput = 0;
+        }
+        depositMotor.setPower(pidOutput);
+        depositMotor2.setPower(pidOutput);
     }
 
     public void periodic()
@@ -123,6 +120,12 @@ public class depositMechanism{
 
     public void start(){
         depositMotor.setPower(depositPower);
+    }
+    public void raise(){
+        targetVelocity = targetVelocity + 50;
+    }
+    public void lower(){
+        targetVelocity = targetVelocity - 50;
     }
 
 }

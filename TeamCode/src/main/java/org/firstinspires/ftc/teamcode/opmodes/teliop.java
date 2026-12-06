@@ -58,6 +58,7 @@ public class teliop extends OpMode {
         if(gamepad1.dpad_up){
             robot.intakeCommand.RaiseFlower().schedule();
         }
+        if(gam)
         robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         robot.update();
     }
