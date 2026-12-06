@@ -53,7 +53,7 @@ public class Red2 extends LinearOpMode {
                 robot.transferCommand.endShoot(),
                 robot.Follow(path2()),
                 robot.intakeCommand.startIntake(),
-                robot.depositCommand.startDeposit(),
+                robot.depositCommand.startDeposit(0.7),
                 robot.Follow(path3()),
                 robot.transferCommand.startShoot(),
                 waitMs(2000),

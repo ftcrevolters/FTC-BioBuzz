@@ -50,7 +50,7 @@ public class Red1 extends LinearOpMode {
         return sequential(
                 robot.transferCommand.block(),
                 robot.intakeCommand.startIntake(),
-                robot.depositCommand.startDeposit(),
+                robot.depositCommand.startDeposit(0.7),
                 robot.Follow(path1()),
                 robot.transferCommand.unblock(),
                 waitMs(2000),

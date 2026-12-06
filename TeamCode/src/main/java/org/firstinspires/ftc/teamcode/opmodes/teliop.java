@@ -12,6 +12,7 @@ public class teliop extends OpMode {
     //private Follower follower;
 
     private Robot robot;
+    double power4deposit = 0.7;
 
     @Override
     public void init() {
@@ -19,22 +20,28 @@ public class teliop extends OpMode {
         Scheduler.reset();
     }
 
+    @Override
     public void start() {
-        //robot.intake.on().schedule();
+
     }
 
+    @Override
     public void loop() {
         Scheduler.execute();
-        if (gamepad1.a){
-            robot.depositCommand.startDeposit();
-        }
+        robot.depositCommand.startDeposit(power4deposit);
 
+        telemetry.addData("Deposit power",power4deposit);
+        telemetry.update();
         if(gamepad1.right_bumper){
             robot.transferCommand.unblock().schedule();
             robot.intakeCommand.startIntake().schedule();
         }else{
             robot.transferCommand.block().schedule();
         }
+        if (gamepad2.dpad_up)   power4deposit += 0.05;
+        if (gamepad2.dpad_down) power4deposit -=0.05;
+        power4deposit = Math.max(0, Math.min(1.0, power4deposit));
+
 
         if (gamepad1.right_trigger > 0.1) {
             robot.intakeCommand.startIntake().schedule();

@@ -21,9 +21,9 @@ public class depositCommand  {
      * starts the motor for shooting
      * @return
      */
-    public Command startDeposit() {
+    public Command startDeposit(double speed) {
         return Command.build()
-                //.setStart(() -> deposit.setDeposit(-0.94))
+                .setStart(() -> deposit.setDeposit(speed))
                 .setExecute(()->{
                     deposit.periodic();
                 })

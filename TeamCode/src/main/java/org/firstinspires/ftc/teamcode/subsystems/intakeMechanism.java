@@ -96,7 +96,7 @@ public class intakeMechanism{
     }
     public void raiseFlower()
     {
-        flowerIntake.setPosition(0);
+        flowerIntake.setPosition(0.12);
         localTelemetry.addData("flower servo position", flowerIntake.getPosition());
         localTelemetry.update();
     }

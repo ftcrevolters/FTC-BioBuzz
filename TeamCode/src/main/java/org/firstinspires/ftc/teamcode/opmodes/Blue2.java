@@ -77,7 +77,7 @@ public class Blue2 extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 robot.intakeCommand.stopIntake(),
-                robot.depositCommand.startDeposit(),
+                robot.depositCommand.startDeposit(0.7),
                 waitMs(1000),
                 robot.Follow(path2shoot()),
                 robot.intakeCommand.TakeFlower(),

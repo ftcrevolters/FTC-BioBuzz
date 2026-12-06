@@ -44,7 +44,7 @@ public class Blue1 extends OpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                robot.depositCommand.startDeposit(),
+                robot.depositCommand.startDeposit(0.7),
                 waitMs(1000),
                 robot.intakeCommand.startIntake(),
                 robot.Follow(path1()),

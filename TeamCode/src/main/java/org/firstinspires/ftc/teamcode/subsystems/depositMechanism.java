@@ -29,7 +29,7 @@ public class depositMechanism{
     double Ki = 0.00001;
     double Kd = 0.000001;
     double Kf = 0.0005;
-    private double depositPower = 0.7;
+    private double depositPower = 0.6;
 
     double previousError = 0;
     double integral = 0;
@@ -112,6 +112,8 @@ public class depositMechanism{
         //depositMotor.setPower(pidOutput);
         depositMotor.setPower(depositPower);
         depositMotor2.setPower(depositPower);
+        localTelemetry.addData("deposit motor power", depositMotor.getPower());
+        localTelemetry.update();
     }
 
     public void periodic()
