@@ -29,7 +29,7 @@ public class depositMechanism{
     double Ki = 0.00001;
     double Kd = 0.000001;
     double Kf = 0.0005;
-    private double depositPower = 0.7;
+    private double depositPower = 0.6;
 
     double previousError = 0;
     double integral = 0;
@@ -92,7 +92,7 @@ public class depositMechanism{
         timer.reset();
         lastPosition = depositMotor.getCurrentPosition();
         currentPosition = depositMotor.getCurrentPosition();
-         //1. Calculate actual velocity in ticks per second
+        // 1. Calculate actual velocity in ticks per second
         actualVelocity = (currentPosition - lastPosition) / (dt > 0 ? dt : 0.001);
         lastPosition = currentPosition;
         error = targetVelocity - actualVelocity;
@@ -110,7 +110,10 @@ public class depositMechanism{
             pidOutput = 0;
         }
         depositMotor.setPower(pidOutput);
-        depositMotor2.setPower(pidOutput);
+        depositMotor.setPower(depositPower);
+        depositMotor2.setPower(depositPower);
+        localTelemetry.addData("deposit motor power", depositMotor.getPower());
+        localTelemetry.update();
     }
 
     public void periodic()
@@ -121,11 +124,11 @@ public class depositMechanism{
     public void start(){
         depositMotor.setPower(depositPower);
     }
-    public void raise(){
-        targetVelocity = targetVelocity + 50;
-    }
-    public void lower(){
+    public void lower() {
         targetVelocity = targetVelocity - 50;
+    }
+    public void raise() {
+        targetVelocity = targetVelocity + 50;
     }
 
 }

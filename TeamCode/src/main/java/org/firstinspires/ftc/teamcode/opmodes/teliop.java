@@ -38,10 +38,6 @@ public class teliop extends OpMode {
         }else{
             robot.transferCommand.block().schedule();
         }
-        if (gamepad2.dpad_up)   power4deposit += 0.05;
-        if (gamepad2.dpad_down) power4deposit -=0.05;
-        power4deposit = Math.max(0, Math.min(1.0, power4deposit));
-
 
         if (gamepad1.right_trigger > 0.1) {
             robot.intakeCommand.startIntake().schedule();
@@ -58,7 +54,12 @@ public class teliop extends OpMode {
         if(gamepad1.dpad_up){
             robot.intakeCommand.RaiseFlower().schedule();
         }
-        if(gam)
+        if(gamepad2.dpad_up){
+            robot.depositCommand.raiseSpeed().schedule();
+        }
+        if(gamepad2.dpad_down){
+            robot.depositCommand.lowerSpeed().schedule();
+        }
         robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         robot.update();
     }
