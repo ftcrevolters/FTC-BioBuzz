@@ -2,9 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
-
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
@@ -12,12 +10,10 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(name = "Blue1", group = "Autonomous")
@@ -27,21 +23,23 @@ public class Blue1 extends OpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
+    // Poses & Control Points
     private final Pose start = poseFactory.of(82.0381, 8.5322, 270);
-    private final Pose path1 = poseFactory.of(82.1931, 123.162, 270);
+    private final Pose path1Target = poseFactory.of(82.1931, 123.162, 270);
     private final Pose point2Start = poseFactory.of(82.1931, 123.162, 270);
     private final Pose point2 = poseFactory.of(129.1352, 45.5231, 0);
     private final Pose point2Control1 = poseFactory.of(134.873, 96.016, 0);
 
+    // Path definitions
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+        return Paths.line(start, path1Target).linear(start, path1Target);
     }
 
     public Path path2() {
         return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
     }
 
-    // Autonomous routine
+    // Autonomous routine using Robot command wrappers
     public Command autoRoutine() {
         return sequential(
                 robot.depositCommand.startDeposit(0.7),
@@ -51,46 +49,39 @@ public class Blue1 extends OpMode {
                 robot.intakeCommand.startIntake(),
                 waitMs(7000),
                 robot.transferCommand.block(),
-                robot.Follow(path2()));
+                robot.Follow(path2())
+        );
     }
 
-
-
-
     @Override
-    public void init()
-    {
+    public void init() {
         Scheduler.reset();
         robot = new Robot(hardwareMap, telemetry);
         robot.setPose(start);
     }
 
     @Override
-    public void init_loop()
-    {
+    public void init_loop() {
         Scheduler.execute();
         robot.transferCommand.block().schedule();
     }
 
     @Override
-    public void loop()
-    {
-        Scheduler.execute();
-        robot.periodic();
-        // add your other methods needed in the loop here
+    public void start() {
+        // Removed redundant schedule(robot.periodic()) since loop() handles it
+        schedule(autoRoutine());
+    }
 
+    @Override
+    public void loop() {
+        Scheduler.execute();
+        robot.periodic(); // Updates robot subsystems and follower
+
+        // Telemetry feedback
         telemetry.addData("X", robot.follower.pose().x());
         telemetry.addData("Y", robot.follower.pose().y());
         telemetry.addData("Heading", Math.toDegrees(robot.follower.pose().heading()));
         telemetry.addData("Follower Mode", robot.follower.mode());
         telemetry.update();
     }
-
-    @Override
-    public void start()
-    {
-        schedule(robot.periodic());
-        schedule(autoRoutine());
-    }
 }
-
