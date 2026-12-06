@@ -24,11 +24,10 @@ public class Blue1 extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     // Poses & Control Points
-    private final Pose start = poseFactory.of(82.0381, 8.5322, 270);
-    private final Pose path1Target = poseFactory.of(82.1931, 123.162, 270);
-    private final Pose point2Start = poseFactory.of(82.1931, 123.162, 270);
-    private final Pose point2 = poseFactory.of(129.1352, 45.5231, 0);
-    private final Pose point2Control1 = poseFactory.of(134.873, 96.016, 0);
+    private final Pose start = poseFactory.of(81.7573, 8.9179, 90);
+    private final Pose path1Target = poseFactory.of(81.7826, 25.8499, 90);
+    private final Pose point2Start = poseFactory.of(81.7826, 25.8499, 90);
+    private final Pose point2 = poseFactory.of(136.3962, 27.2377, 2);
 
     // Path definitions
     public Path path1() {
@@ -36,20 +35,18 @@ public class Blue1 extends OpMode {
     }
 
     public Path path2() {
-        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+        return Paths.curve(point2Start, point2Start, point2).linear(point2Start, point2);
     }
 
     // Autonomous routine using Robot command wrappers
     public Command autoRoutine() {
         return sequential(
                 robot.depositCommand.startDeposit(0.7),
-                robot.transferCommand.block(),
+                waitMs(12000),
                 robot.Follow(path1()),
                 robot.transferCommand.unblock(),
-                robot.intakeCommand.startIntake(),
-                waitMs(7000),
-                robot.transferCommand.block(),
-                robot.Follow(path2())
+                robot.Follow(path2()),
+                waitMs(7000)
         );
     }
 
