@@ -49,8 +49,4 @@ public class Robot {
         intakeCommand.periodic();
         depositCommand.periodic();
     }
-    public void startIntake(double power)
-    {
-        intakeCommand.startIntake();
-    }
 }

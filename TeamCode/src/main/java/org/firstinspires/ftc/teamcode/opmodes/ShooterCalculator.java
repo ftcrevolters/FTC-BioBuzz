@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.opmodes;
 public class ShooterCalculator {
 
     // All 4 Hive options
+    public static double hiveX;
+    public static double hiveY;
     public enum HiveTarget {
         HIVE_1, // (47.27, 62.60)
         HIVE_2, // (47.27, 81.40)
@@ -10,22 +12,36 @@ public class ShooterCalculator {
         HIVE_4  // (96.73, 81.40)
     }
 
-    // Returns the exact (X, Y) coordinates for the chosen hive
     public static double[] getTargetCoordinates(HiveTarget hive) {
         switch (hive) {
             case HIVE_1:
+                hiveX = 47.27;
+                hiveY = 62.60;
                 return new double[] { 47.27, 62.60 };
             case HIVE_2:
+                hiveX = 47.27;
+                hiveY = 81.40;
                 return new double[] { 47.27, 81.40 };
             case HIVE_3:
+                hiveX = 96.73;
+                hiveY = 62.60;
                 return new double[] { 96.73, 62.60 };
             case HIVE_4:
+                hiveX = 96.73;
+                hiveY = 81.40;
                 return new double[] { 96.73, 81.40 };
             default:
+                hiveX = 47.27;
+                hiveY = 62.60;
                 return new double[] { 47.27, 62.60 };
         }
     }
 
+    public static double shootAngle(double x, double y){
+        double xdis = hiveX - x;
+        double ydis = hiveY = y;
+        return Math.atan(xdis/ydis);
+    }
     // Linear interpolation calibration table for flywheel velocity
     public static double calculateFlywheelVelocity(double distance) {
         double[][] calibrationTable = {
