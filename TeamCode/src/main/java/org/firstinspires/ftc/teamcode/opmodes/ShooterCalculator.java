@@ -5,6 +5,9 @@ public class ShooterCalculator {
     // All 4 Hive options
     public static double hiveX;
     public static double hiveY;
+
+    public static double xdis;
+    public static double ydis;
     public enum HiveTarget {
         HIVE_1, // (47.27, 62.60)
         HIVE_2, // (47.27, 81.40)
@@ -38,12 +41,16 @@ public class ShooterCalculator {
     }
 
     public static double shootAngle(double x, double y){
-        double xdis = hiveX - x;
-        double ydis = hiveY = y;
+        xdis = hiveX - x;
+        ydis = hiveY = y;
         return Math.atan(xdis/ydis);
     }
+    public static double hiveDistance(){
+        return Math.sqrt(xdis*xdis + ydis*ydis);
+    }
     // Linear interpolation calibration table for flywheel velocity
-    public static double calculateFlywheelVelocity(double distance) {
+    public static double calculateFlywheelVelocity() {
+        double distance = hiveDistance();
         double[][] calibrationTable = {
                 {30.0, 1400.0},
                 {60.0, 1800.0},
