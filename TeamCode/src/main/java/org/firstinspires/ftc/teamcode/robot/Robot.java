@@ -101,18 +101,6 @@ public class Robot {
        // follower.manual(0, 0, turn);
        // return false;
    // }
-    public void turn(Pose current){
-        // Delta Angle in degree
-        double deltaAngle = Math.toDegrees(
-                Math.atan((hiveY - current.y())/(hiveX - current.x()))
-        );
-
-        Pose target = poseFactory.of(current.x(), current.y(), deltaAngle*-1);
-
-        follower.hold(target);
-        follower.update();
-        waitMs(4000);
-    }
 //    public double turnValue(double x, double y){
 //        return depositCommand.turnVal(x, y);
 //    }

@@ -17,7 +17,6 @@ public class ShooterTest extends LinearOpMode {
     @Override
     public void runOpMode() {
         flywheelMotor = hardwareMap.get(DcMotorEx.class, "depositMotor");
-
         flywheelMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         flywheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flywheelMotor.setDirection(DcMotor.Direction.FORWARD);

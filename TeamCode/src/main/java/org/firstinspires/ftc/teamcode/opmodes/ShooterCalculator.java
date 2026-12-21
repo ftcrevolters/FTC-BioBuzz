@@ -14,7 +14,7 @@ public class ShooterCalculator {
     }
     // Linear interpolation calibration table for flywheel velocity
     public static double calculateFlywheelVelocity() {
-        double distance = hiveDistance();
+        double distance = Math.sqrt(xdis*xdis + ydis*ydis);
         double[][] calibrationTable = {
                 {30.0, 1400.0},
                 {60.0, 1800.0},

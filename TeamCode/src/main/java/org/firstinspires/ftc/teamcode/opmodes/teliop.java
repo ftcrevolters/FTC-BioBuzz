@@ -65,8 +65,8 @@ public class teliop extends OpMode {
         if(gamepad2.dpad_down){
             robot.depositCommand.lowerSpeed().schedule();
         }
-        double hiveX = 96.73;
-        double hiveY = 81.40;
+        double hiveX = 84;
+        double hiveY = 84;
         Pose current = robot.follower.pose();
         Pose target;
         if (gamepad1.a){
@@ -82,6 +82,20 @@ public class teliop extends OpMode {
                     target.x(), target.y(), target.heading());
             waitMs(4000);
         }
+
+        {
+            double distance = Math.sqrt(
+                    (hiveY - current.y())*(hiveY - current.y())+
+            (hiveX - current.x())*(hiveX - current.x()));
+
+            double power = (distance-10)/30;
+            // robot.depositCommand.startDeposit(power);
+
+            telemetry.addData("Current position:", "x=%f, y=%f, " +
+                            "distance=%f, power=%f",
+                    current.x(), current.y(), distance, power);
+        }
+
         // robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         telemetry.addData("Current position:", "x=%f, y=%f, h=%f",
                 current.x(), current.y(), current.heading());

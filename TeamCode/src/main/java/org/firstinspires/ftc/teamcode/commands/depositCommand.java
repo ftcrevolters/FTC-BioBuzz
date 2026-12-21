@@ -21,10 +21,17 @@ public class depositCommand {
     }
 
     /** Starts the motor for shooting */
-    public Command startDeposit(double speed) {
+    public Command startDeposit(double power) {
         return Command.build()
-                .setStart(() -> deposit.setDeposit(speed))
+                .setStart(() -> deposit.setDepositPower(power))
                 .setExecute(() -> deposit.periodic())
+                .setDone(() -> true)
+                .requiring();
+    }
+
+    public Command setDepostPower(double power) {
+        return Command.build()
+                .setStart(() -> deposit.setDepositPower(power))
                 .setDone(() -> true)
                 .requiring();
     }
@@ -32,7 +39,7 @@ public class depositCommand {
     /** Stop shooting command */
     public Command idleDeposit() {
         return Command.build()
-                .setStart(() -> deposit.setDeposit(-0.5))
+                .setStart(() -> deposit.setDepositPower(-0.5))
                 .setExecute(() -> deposit.periodic())
                 .setDone(() -> true)
                 .requiring();
