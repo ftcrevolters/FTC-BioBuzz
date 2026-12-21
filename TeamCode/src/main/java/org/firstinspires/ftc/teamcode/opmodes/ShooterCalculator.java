@@ -8,43 +8,7 @@ public class ShooterCalculator {
 
     public static double xdis;
     public static double ydis;
-    public enum HiveTarget {
-        HIVE_1, // (47.27, 62.60)
-        HIVE_2, // (47.27, 81.40)
-        HIVE_3, // (96.73, 62.60)
-        HIVE_4  // (96.73, 81.40)
-    }
 
-    public static double[] getTargetCoordinates(HiveTarget hive) {
-        switch (hive) {
-            case HIVE_1:
-                hiveX = 47.27;
-                hiveY = 62.60;
-                return new double[] { 47.27, 62.60 };
-            case HIVE_2:
-                hiveX = 47.27;
-                hiveY = 81.40;
-                return new double[] { 47.27, 81.40 };
-            case HIVE_3:
-                hiveX = 96.73;
-                hiveY = 62.60;
-                return new double[] { 96.73, 62.60 };
-            case HIVE_4:
-                hiveX = 96.73;
-                hiveY = 81.40;
-                return new double[] { 96.73, 81.40 };
-            default:
-                hiveX = 47.27;
-                hiveY = 62.60;
-                return new double[] { 47.27, 62.60 };
-        }
-    }
-
-    public static double shootAngle(double x, double y){
-        xdis = hiveX - x;
-        ydis = hiveY = y;
-        return Math.atan(xdis/ydis);
-    }
     public static double hiveDistance(){
         return Math.sqrt(xdis*xdis + ydis*ydis);
     }

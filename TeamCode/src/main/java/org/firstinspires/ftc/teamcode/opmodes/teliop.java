@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -10,6 +12,8 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 @TeleOp (name="Test Teleop", group = "reVolter-Teleop")
 public class teliop extends OpMode {
     //private Follower follower;
+
+
 
     private Robot robot;
     double power4deposit = 0.7;
@@ -22,7 +26,7 @@ public class teliop extends OpMode {
 
     @Override
     public void start() {
-
+        robot.follower.setPose(robot.start);
     }
 
     @Override
@@ -61,7 +65,27 @@ public class teliop extends OpMode {
         if(gamepad2.dpad_down){
             robot.depositCommand.lowerSpeed().schedule();
         }
-        robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+        double hiveX = 96.73;
+        double hiveY = 81.40;
+        Pose current = robot.follower.pose();
+        Pose target;
+        if (gamepad1.a){
+           double deltaAngle = Math.toDegrees(
+                    Math.atan2((hiveY - current.y()),(hiveX - current.x()))
+            );
+
+             target = robot.poseFactory.of(current.x(), current.y(), deltaAngle);
+
+            robot.follower.hold(target);
+            robot.follower.update();
+            telemetry.addData("Current position:", "x=%f, y=%f, h=%f",
+                    target.x(), target.y(), target.heading());
+            waitMs(4000);
+        }
+        // robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+        telemetry.addData("Current position:", "x=%f, y=%f, h=%f",
+                current.x(), current.y(), current.heading());
+       telemetry.update();
         robot.update();
     }
 }

@@ -112,8 +112,8 @@ public class depositMechanism{
         depositMotor.setPower(pidOutput);
         depositMotor.setPower(depositPower);
         depositMotor2.setPower(depositPower);
-        localTelemetry.addData("deposit motor power", depositMotor.getPower());
-        localTelemetry.update();
+        //localTelemetry.addData("deposit motor power", depositMotor.getPower());
+        //localTelemetry.update();
     }
 
     public void periodic()

@@ -46,8 +46,8 @@ public class intakeMechanism{
         flowerIntake = hmap.get(Servo.class, "flowerIntake");
         flowerIntake.setDirection(Servo.Direction.FORWARD);
 
-        telemetry.addData("Intake Mechanism", "Initialized");
-        telemetry.update();
+        //telemetry.addData("Intake Mechanism", "Initialized");
+        //telemetry.update();
     }
     // Methods for the intake mechanism
 
@@ -118,9 +118,9 @@ public class intakeMechanism{
 
         intakeMotor.setPower(intakePower);
         transferMotor.setPower(intakePower);
-        localTelemetry.addData("Intake motor power", intakeMotor.getPower());
-        localTelemetry.addData("flower servo position", flowerIntake.getPosition());
-        localTelemetry.update();
+//        localTelemetry.addData("Intake motor power", intakeMotor.getPower());
+//        localTelemetry.addData("flower servo position", flowerIntake.getPosition());
+//        localTelemetry.update();
     }
     // periodic method for the intake mechanism
 
