@@ -2,14 +2,9 @@ package org.firstinspires.ftc.teamcode.commands;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
-import android.view.WindowContentFrameStats;
-
-import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.opmodes.ShooterCalculator;
 import org.firstinspires.ftc.teamcode.subsystems.depositMechanism;
 
 

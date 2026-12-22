@@ -22,8 +22,6 @@ public class depositMechanism{
     private HardwareMap hmap;
     private Telemetry localTelemetry;
     private double depositPower;
-    double targetVelocity = 1650;
-
 
     // Constructor for the intake mechanism
 
@@ -59,10 +57,10 @@ public class depositMechanism{
     {
         depositMotor.setVelocity(depositPower);
         depositMotor2.setVelocity(depositPower);
-        localTelemetry.addData("Current velocity",
-                "Motor-1=%f, Motor-2=%f",
-                depositMotor.getVelocity(),
-                depositMotor2.getVelocity());
+//        localTelemetry.addData("Current velocity",
+//                "Motor-1=%f, Motor-2=%f",
+//                depositMotor.getVelocity(),
+//                depositMotor2.getVelocity());
     }
 
     public void periodic()

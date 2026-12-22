@@ -19,6 +19,10 @@ public class teliop extends OpMode {
     private VoltageSensor batteryVoltage;
     double power4deposit = 0.7;
 
+    double hiveX = 84;
+    double hiveY = 84;
+    Pose target;
+
     @Override
     public void init() {
         robot = new Robot(hardwareMap,telemetry);
@@ -59,10 +63,14 @@ public class teliop extends OpMode {
             robot.intakeCommand.RaiseFlower().schedule();
         }
 
-        double hiveX = 84;
-        double hiveY = 84;
+
+
         Pose current = robot.follower.pose();
-        Pose target;
+        if (gamepad1.b)
+        {
+            hiveY=60;
+        }
+
         if (gamepad1.a){
            double deltaAngle = Math.toDegrees(
                     Math.atan2((hiveY - current.y()),(hiveX - current.x()))
@@ -83,7 +91,7 @@ public class teliop extends OpMode {
             double motor_min = 1450;
             double motor_max = 1590;
 
-            double distance = Math.sqrt(
+            double robotDistance = Math.sqrt(
                     (hiveY - current.y())*(hiveY - current.y())+
             (hiveX - current.x())*(hiveX - current.x()));
 
@@ -93,17 +101,17 @@ public class teliop extends OpMode {
             //• Scale:     Multiply that by the target span motor_max - motor_min.
             //• Offset:    Add motor_min to shift the result into the new starting bound.
 
-            double normalize = (distance-range_min)/(range_max-range_min);
+            double normalize = (robotDistance-range_min)/(range_max-range_min);
             double scale =  normalize*(motor_max-motor_min);
-            double offset = motor_min + scale;
+            double motorVelocity = motor_min + scale;
 
             // double batterOffset = 13/ batteryVoltage.getVoltage();
 
-            robot.depositCommand.startDeposit(offset).schedule();
+            robot.depositCommand.startDeposit(motorVelocity).schedule();
 
-            telemetry.addData("Current position:", "x=%f, y=%f, \n" +
-                            "distance=%f, velocity=%f, battery=%f",
-                    current.x(), current.y(), distance, offset, batteryVoltage.getVoltage());
+            telemetry.addData("Current position:",
+                    "x=%f, y=%f, distance=%f, velocity=%f, HiveX=%f HiveY=%f",
+                    current.x(), current.y(), robotDistance, motorVelocity, hiveX, hiveY);
         }
 
         robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
