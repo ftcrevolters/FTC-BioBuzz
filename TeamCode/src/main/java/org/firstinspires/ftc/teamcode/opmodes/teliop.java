@@ -78,10 +78,10 @@ public class teliop extends OpMode {
         }
 
         {
-            double range_min = 10.0;
+            double range_min = 30.0;
             double range_max = 48.0;
-            double motor_min = 0.5;
-            double motor_max = 0.6;
+            double motor_min = 1450;
+            double motor_max = 1590;
 
             double distance = Math.sqrt(
                     (hiveY - current.y())*(hiveY - current.y())+
@@ -97,14 +97,12 @@ public class teliop extends OpMode {
             double scale =  normalize*(motor_max-motor_min);
             double offset = motor_min + scale;
 
-            double batterOffset = 13/ batteryVoltage.getVoltage();
+            // double batterOffset = 13/ batteryVoltage.getVoltage();
 
-            double power = offset*batterOffset;
-
-            robot.depositCommand.startDeposit(power).schedule();
+            robot.depositCommand.startDeposit(offset).schedule();
 
             telemetry.addData("Current position:", "x=%f, y=%f, \n" +
-                            "distance=%f, power=%f, battery=%f",
+                            "distance=%f, velocity=%f, battery=%f",
                     current.x(), current.y(), distance, offset, batteryVoltage.getVoltage());
         }
 

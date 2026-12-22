@@ -34,10 +34,12 @@ public class depositMechanism{
 
         depositMotor = hmap.get(DcMotorEx.class, "depositMotor");
         depositMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        depositMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         depositMotor.setDirection(DcMotor.Direction.FORWARD);
 
         depositMotor2 = hmap.get(DcMotorEx.class, "depositMotor2");
         depositMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        depositMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         depositMotor2.setDirection(DcMotor.Direction.FORWARD);
     }
 
@@ -55,8 +57,8 @@ public class depositMechanism{
      */
     private void update()
     {
-        depositMotor.setPower(depositPower);
-        depositMotor2.setPower(depositPower);
+        depositMotor.setVelocity(depositPower);
+        depositMotor2.setVelocity(depositPower);
         localTelemetry.addData("Current velocity",
                 "Motor-1=%f, Motor-2=%f",
                 depositMotor.getVelocity(),
