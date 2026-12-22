@@ -18,8 +18,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class depositMechanism{
 
     // Declare variables for the intake mechanism with all the hardware needed
-    private DcMotorEx depositMotor;
-    private DcMotorEx depositMotor2;
+    private DcMotorEx depositMotor, depositMotor2;
     private HardwareMap hmap;
     private Telemetry localTelemetry;
     private double depositPower;
@@ -40,9 +39,6 @@ public class depositMechanism{
         depositMotor2 = hmap.get(DcMotorEx.class, "depositMotor2");
         depositMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         depositMotor2.setDirection(DcMotor.Direction.FORWARD);
-
-        telemetry.addData("Deposit Mechanism", "Initialized");
-        telemetry.update();
     }
 
     /**
@@ -61,6 +57,10 @@ public class depositMechanism{
     {
         depositMotor.setPower(depositPower);
         depositMotor2.setPower(depositPower);
+        localTelemetry.addData("Current velocity",
+                "Motor-1=%f, Motor-2=%f",
+                depositMotor.getVelocity(),
+                depositMotor2.getVelocity());
     }
 
     public void periodic()
@@ -71,14 +71,6 @@ public class depositMechanism{
     public void start()
     {
         depositMotor.setPower(depositPower);
+        depositMotor2.setPower(depositPower);
     }
-    public void lower()
-    {
-        targetVelocity = targetVelocity - 50;
-    }
-    public void raise()
-    {
-        targetVelocity = targetVelocity + 50;
-    }
-
 }
