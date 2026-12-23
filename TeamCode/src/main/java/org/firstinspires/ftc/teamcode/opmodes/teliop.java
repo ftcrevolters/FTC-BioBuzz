@@ -70,6 +70,10 @@ public class teliop extends OpMode {
         {
             hiveY=60;
         }
+        if (gamepad1.y)
+        {
+            hiveY=84;
+        }
 
         if (gamepad1.a){
            double deltaAngle = Math.toDegrees(
