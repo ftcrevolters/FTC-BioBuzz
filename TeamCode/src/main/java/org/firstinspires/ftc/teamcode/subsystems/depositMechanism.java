@@ -1,16 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.behaviors.BlockedBehavior;
-import com.pedropathing.ivy.behaviors.ConflictBehavior;
-import com.pedropathing.ivy.behaviors.InterruptedBehavior;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -21,7 +13,7 @@ public class depositMechanism{
     private DcMotorEx depositMotor, depositMotor2;
     private HardwareMap hmap;
     private Telemetry localTelemetry;
-    private double depositPower;
+    private double depositVelocity;
 
     // Constructor for the intake mechanism
 
@@ -43,11 +35,11 @@ public class depositMechanism{
 
     /**
      * Starts the deposit power
-     * @param power
+     * @param velocity
      */
-    public void setDepositPower(double power)
+    public void setDepositVelocity(double velocity)
     {
-        depositPower = power;
+        depositVelocity = velocity;
     }
 
     /**
@@ -55,8 +47,8 @@ public class depositMechanism{
      */
     private void update()
     {
-        depositMotor.setVelocity(depositPower);
-        depositMotor2.setVelocity(depositPower);
+        depositMotor.setVelocity(depositVelocity);
+        depositMotor2.setVelocity(depositVelocity);
 //        localTelemetry.addData("Current velocity",
 //                "Motor-1=%f, Motor-2=%f",
 //                depositMotor.getVelocity(),
@@ -70,7 +62,7 @@ public class depositMechanism{
 
     public void start()
     {
-        depositMotor.setPower(depositPower);
-        depositMotor2.setPower(depositPower);
+        depositMotor.setPower(depositVelocity);
+        depositMotor2.setPower(depositVelocity);
     }
 }

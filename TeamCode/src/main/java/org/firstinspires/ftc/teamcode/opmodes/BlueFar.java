@@ -19,13 +19,12 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(name = "blue2", group = "Autonomous")
-public class Blue2 extends OpMode {
+public class BlueFar extends OpMode {
     private Robot robot;
 
 
     // Poses
     private final PoseFactory poseFactory = PoseFactory.degrees();
-
 
     private final Pose start = poseFactory.of(82.2699, 132.6963, 270);
     private final Pose shoot = poseFactory.of(82.2699, 117.6963, 270);
@@ -77,7 +76,7 @@ public class Blue2 extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 robot.intakeCommand.stopIntake(),
-                robot.depositCommand.startDeposit(0.7),
+                robot.depositCommand.startDeposit(1590),
                 waitMs(1000),
                 robot.Follow(path2shoot()),
                 robot.intakeCommand.TakeFlower(),
@@ -102,8 +101,6 @@ public class Blue2 extends OpMode {
                 robot.intakeCommand.startIntake(),
                 waitMs(2000),
                 robot.intakeCommand.stopIntake()
-
-
         );
     }
 
@@ -117,23 +114,12 @@ public class Blue2 extends OpMode {
     public void init_loop(){
         Scheduler.execute();
         robot.transferCommand.block().schedule();
-        //robot.periodic();
-//        schedule(robot.periodic());
-
-
-        //telemetry.addData("X", robot.pose().x());
-        //telemetry.addData("Y", follower.pose().y());
-        //telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
-        //telemetry.addData("Follower Mode", follower.mode());
-        //telemetry.update();
-
     }
 
     @Override
     public void start() {
         schedule(robot.periodic());
         schedule(autoRoutine());
-
     }
 
     @Override

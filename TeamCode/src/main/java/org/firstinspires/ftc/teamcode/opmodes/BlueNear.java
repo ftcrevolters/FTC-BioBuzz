@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
@@ -17,7 +16,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 @Autonomous(name = "Blue1", group = "Autonomous")
-public class Blue1 extends OpMode {
+public class BlueNear extends OpMode {
 
     private Robot robot;
 

@@ -20,41 +20,41 @@ import org.firstinspires.ftc.teamcode.commands.intakeCommand;
 public class Robot {
     public Follower follower;
     public final PoseFactory poseFactory = PoseFactory.degrees();
+
     public final Pose start = poseFactory.of(82.2699, 132.6963, 270);
+
     public intakeCommand intakeCommand;
     public depositCommand depositCommand;
     public transferCommand transferCommand;
     // All 4 Hive options
     public static double hiveX;
     public static double hiveY;
-    public static double xdis;
-    public static double ydis;
     public Telemetry localtelemetry;
     public enum HiveTarget {
-        HIVE_RED_FRONT, // (47.27, 62.60)
-        HIVE_RED_BACK, // (47.27, 81.40)
-        HIVE_BLUE_FRONT, // (96.73, 62.60)
-        HIVE_BLUE_BACK  // (96.73, 81.40)
+        HIVE_RED_FRONT, //
+        HIVE_RED_BACK, //
+        HIVE_BLUE_FRONT, //
+        HIVE_BLUE_BACK  //
     }
 
     public static double[] getTargetCoordinates(HiveTarget hive) {
         switch (hive) {
             case HIVE_RED_FRONT:
-                hiveX = 47.27;
-                hiveY = 62.60;
-                return new double[] { 47.27, 62.60 };
+                hiveX = 60;
+                hiveY = 60;
+                return new double[] { 60, 60 };
             case HIVE_RED_BACK:
-                hiveX = 47.27;
-                hiveY = 81.40;
-                return new double[] { 47.27, 81.40 };
+                hiveX = 60;
+                hiveY = 84;
+                return new double[] { 60, 84 };
             case HIVE_BLUE_FRONT:
-                hiveX = 96.73;
-                hiveY = 62.60;
-                return new double[] { 96.73, 62.60 };
+                hiveX = 84;
+                hiveY = 60;
+                return new double[] { 84, 60 };
             case HIVE_BLUE_BACK:
-                hiveX = 96.73;
-                hiveY = 81.40;
-                return new double[] { 96.73, 81.40 };
+                hiveX = 84;
+                hiveY = 84;
+                return new double[] { 84, 84 };
             default:
                 hiveX = 47.27;
                 hiveY = 62.60;
@@ -73,8 +73,8 @@ public class Robot {
         return follow(follower,path);
     }
 
-    public Command periodic(){
-        //return infinite(() -> depositCommand.periodic());
+    public Command periodic()
+    {
         return infinite(this::update);
     }
 
@@ -86,24 +86,6 @@ public class Robot {
     {
         follower.manual(forward, lateral, turn);
     }
-   // private static final double TURN_KP = 1.5; // tune this
-   // private static final double DEADBAND = Math.toRadians(2);
-   // public boolean turnToHeading() {
-     //   Pose p = follower.pose(); // fresh every call
-       // double targetRadians = Math.toRadians(turnValue(p.x(), p.y()));
-       // double error = targetRadians - p.heading();
-       // error = Math.atan2(Math.sin(error), Math.cos(error));
-      //  if (Math.abs(error) < DEADBAND) {
-        //    follower.manual(0, 0, 0);
-        //    return true;
-      //  }
-       // double turn = Math.max(-1, Math.min(1, TURN_KP * error));
-       // follower.manual(0, 0, turn);
-       // return false;
-   // }
-//    public double turnValue(double x, double y){
-//        return depositCommand.turnVal(x, y);
-//    }
 
     public void update(){
         follower.update();
