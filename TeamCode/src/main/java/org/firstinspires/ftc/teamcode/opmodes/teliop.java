@@ -39,13 +39,13 @@ public class teliop extends OpMode {
     @Override
     public void loop() {
         Scheduler.execute();
-        if(gamepad1.right_bumper){
-            robot.transferCommand.unblock().schedule();
-        }
-
-        if(gamepad1.left_bumper){
-            robot.transferCommand.block().schedule();
-        }
+//        if(gamepad1.right_bumper){
+//            robot.transferCommand.unblock().schedule();
+//        }
+//
+//        if(gamepad1.left_bumper){
+//            robot.transferCommand.block().schedule();
+//        }
 
         if (gamepad1.right_trigger > 0.1) {
             robot.intakeCommand.startIntake().schedule();
@@ -66,6 +66,9 @@ public class teliop extends OpMode {
 
 
         Pose current = robot.follower.pose();
+        double deltaAngle = Math.toDegrees(
+                Math.atan2((hiveY - current.y()),(hiveX - current.x()))
+        );
         if (gamepad1.b)
         {
             hiveY=60;
@@ -76,17 +79,31 @@ public class teliop extends OpMode {
         }
 
         if (gamepad1.a){
-           double deltaAngle = Math.toDegrees(
-                    Math.atan2((hiveY - current.y()),(hiveX - current.x()))
-            );
+//            double deltaAngle = Math.toDegrees(
+//                    Math.atan2((hiveY - current.y()),(hiveX - current.x()))
+//            );
 
-             target = robot.poseFactory.of(current.x(), current.y(), deltaAngle);
+            target = robot.poseFactory.of(current.x(), current.y(), deltaAngle);
 
             robot.follower.hold(target);
             robot.follower.update();
             telemetry.addData("Current position:", "x=%f, y=%f, h=%f",
                     target.x(), target.y(), target.heading());
             waitMs(4000);
+            if(current.heading() == deltaAngle && current.y() > 30 + hiveY && hiveY == 84){
+                robot.transferCommand.unblock().schedule();
+                waitMs(500);
+                robot.intakeCommand.startIntake().schedule();
+
+            }
+            else if(current.heading() == deltaAngle && current.y() < hiveY - 30 && hiveY == 60){
+                robot.transferCommand.unblock().schedule();
+                waitMs(500);
+                robot.intakeCommand.startIntake().schedule();
+
+            }else{robot.transferCommand.block();}
+
+
         }
 
         {
@@ -117,6 +134,7 @@ public class teliop extends OpMode {
                     "x=%f, y=%f, distance=%f, velocity=%f, HiveX=%f HiveY=%f",
                     current.x(), current.y(), robotDistance, motorVelocity, hiveX, hiveY);
         }
+
 
         robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         telemetry.update();
