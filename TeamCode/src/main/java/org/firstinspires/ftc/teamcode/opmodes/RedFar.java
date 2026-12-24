@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -11,78 +12,80 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
-
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous(name = "Red2", group = "Autonomous")
+@Autonomous(name = "RedFar", group = "Autonomous")
 public class RedFar extends LinearOpMode {
-
-    private Follower follower;
-
     private Robot robot;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(59.7688, 133.2056, 270);
-    private final Pose path1 = poseFactory.of(59.0625, 23.6528, 90);
-    private final Pose path1Control1 = poseFactory.of(77.6758, 67.3967, 0);
-    private final Pose point2Start = poseFactory.of(59.0625, 23.6528, 90);
-    private final Pose point2 = poseFactory.of(7.4157, 9.1687, 270);
-    private final Pose point2Control1 = poseFactory.of(21.8822, 39.0207, 0);
-    private final Pose point3Start = poseFactory.of(7.4157, 9.1687, 270);
-    private final Pose point3 = poseFactory.of(59.3728, 118.6507, 270);
-    private final Pose point3Control1 = poseFactory.of(27.565, 140.219, 0);
-    private final Pose point4Start = poseFactory.of(59.3728, 118.6507, 270);
-    private final Pose point4 = poseFactory.of(9.9205, 46.4252, 180);
-    private final Pose point4Control1 = poseFactory.of(20.0519, 117.1368, 0);
-    private final Pose point5Start = poseFactory.of(9.9205, 46.4252, 180);
-    private final Pose point5 = poseFactory.of(8.1861, 97.731, 180);
-    private final Pose point5Control1 = poseFactory.of(27.341, 105.0199, 0);
+    private final Pose start = poseFactory.of(59.9306, 133.1882, 270);
+    private final Pose point1 = poseFactory.of(58.1984, 11.0897, 90);
+    private final Pose point1Control1 = poseFactory.of(70.4627, 70.4354, 0);
+    private final Pose point2Start = poseFactory.of(58.1984, 11.0897, 90);
+    private final Pose point2 = poseFactory.of(12.3225, 46.2732, 180);
+    private final Pose point3Start = poseFactory.of(12.3225, 46.2732, 180);
+    private final Pose point3 = poseFactory.of(58.8526, 118.2698, 270);
+    private final Pose point3Control1 = poseFactory.of(22.9749, 118.5878, 0);
+    private final Pose point4Start = poseFactory.of(58.8526, 118.2698, 270);
+    private final Pose point4 = poseFactory.of(47.2151, 130.4813, 90);
+    private final Pose point5Start = poseFactory.of(47.2151, 130.4813, 90);
+    private final Pose point5 = poseFactory.of(58.579, 114.3521, 270);
+    private final Pose point6Start = poseFactory.of(58.579, 114.3521, 270);
+    private final Pose point6 = poseFactory.of(9.2099, 113.269, 180);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                robot.Follow(path1()),
-                robot.transferCommand.startShoot(),
-                waitMs(2000),
-                robot.transferCommand.endShoot(),
-                robot.Follow(path2()),
-                robot.intakeCommand.startIntake(),
+                robot.transferCommand.block(),
                 robot.depositCommand.startDeposit(0.7),
+                robot.Follow(path1()),
+                robot.transferCommand.unblock(),
+                waitMs(3000),
+                robot.transferCommand.block(),
+                robot.Follow(path2()),
+                robot.intakeCommand.TakeFlower(),
                 robot.Follow(path3()),
-                robot.transferCommand.startShoot(),
-                waitMs(2000),
-                robot.transferCommand.endShoot(),
+                robot.transferCommand.unblock(),
+                waitMs(3000),
+                robot.transferCommand.block(),
                 robot.Follow(path4()),
                 robot.intakeCommand.TakeFlower(),
-                robot.Follow(path5())
+                robot.Follow(path5()),
+                robot.transferCommand.unblock(),
+                waitMs(3000),
+                robot.transferCommand.block(),
+                robot.Follow(path6())
         );
     }
 
     @Override
     public void runOpMode() {
         Scheduler.reset();
-
-        robot.setPose(start);
-        robot.update();
+        robot.follower = Constants.create(hardwareMap);
+        robot.follower.setPose(start);
+        robot.follower.update();
 
         waitForStart();
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
-            follower.update();
+            robot.follower.update();
             Scheduler.execute();
 
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
+            telemetry.addData("x", robot.follower.pose().x());
+            telemetry.addData("y", robot.follower.pose().y());
+            telemetry.addData("heading", robot.follower.pose().heading());
 
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
+            if (robot.follower.currentPath() != null) {
+                telemetry.addData("Current path distance remaining", robot.follower.distanceToEndpoint());
+                telemetry.addData("Path number", robot.follower.pathIndex());
             }
 
             telemetry.update();
@@ -90,11 +93,11 @@ public class RedFar extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.curve(start, path1Control1, path1).linear(start, path1);
+        return Paths.curve(start, point1Control1, point1).linear(start, point1);
     }
 
     public Path path2() {
-        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
     }
 
     public Path path3() {
@@ -102,10 +105,15 @@ public class RedFar extends LinearOpMode {
     }
 
     public Path path4() {
-        return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
+        return Paths.line(point4Start, point4).linear(point4Start, point4);
     }
 
     public Path path5() {
-        return Paths.curve(point5Start, point5Control1, point5).linear(point5Start, point5);
+        return Paths.line(point5Start, point5).linear(point5Start, point5);
+    }
+
+    public Path path6() {
+        return Paths.line(point6Start, point6).linear(point6Start, point6);
     }
 }
+

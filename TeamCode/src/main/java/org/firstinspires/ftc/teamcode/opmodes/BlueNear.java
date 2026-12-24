@@ -15,7 +15,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous(name = "Blue1", group = "Autonomous")
+@Autonomous(name = "BlueNear", group = "Autonomous")
 public class BlueNear extends OpMode {
 
     private Robot robot;
@@ -43,7 +43,7 @@ public class BlueNear extends OpMode {
                 robot.depositCommand.startDeposit(0.7),
                 waitMs(12000),
                 robot.Follow(path1()),
-                robot.transferCommand.unblock(),
+                robot.transferCommand.block(),
                 robot.Follow(path2()),
                 waitMs(7000)
         );

@@ -50,7 +50,7 @@ public class teliop extends OpMode {
     @Override
     public void loop() {
         Scheduler.execute();
-        if(gamepad1.right_bumper){
+       if(gamepad1.right_bumper){
             robot.transferCommand.unblock().schedule();
         }
 
@@ -74,50 +74,45 @@ public class teliop extends OpMode {
             robot.intakeCommand.RaiseFlower().schedule();
         }
 
-
-
         Pose current = robot.follower.pose();
+        double deltaAngle;
+        double robotDistance;
         if (gamepad1.b)
         {
             hiveY=60;
         }
-
-        if (gamepad1.a){
-           double deltaAngle = Math.toDegrees(
-                    Math.atan2((hiveY - current.y()),(hiveX - current.x()))
-            );
-
-             target = robot.poseFactory.of(current.x(), current.y(), deltaAngle);
-
-            robot.follower.hold(target);
-            robot.follower.update();
-            telemetry.addData("Current position:", "x=%f, y=%f, h=%f",
-                    target.x(), target.y(), target.heading());
-            waitMs(4000);
+        if (gamepad1.y)
+        {
+            hiveY=84;
         }
 
+        if (gamepad1.a)
         {
+            deltaAngle = Math.toDegrees(
+                    Math.atan2((hiveY - current.y()),(hiveX - current.x())));
+            robotDistance = Math.sqrt(
+                    (hiveY - current.y())*(hiveY - current.y())+
+                            (hiveX - current.x())*(hiveX - current.x()));
+
             double range_min = 30.0;
             double range_max = 48.0;
             double motor_min = 1450;
             double motor_max = 1590;
-
-            double robotDistance = Math.sqrt(
-                    (hiveY - current.y())*(hiveY - current.y())+
-            (hiveX - current.x())*(hiveX - current.x()));
-
             // How map function Works
             //• Normalize: Subtract range_min from distance and divide by the range span
             //              (range_max - range_min) to find where distance sits.
             //• Scale:     Multiply that by the target span motor_max - motor_min.
             //• Offset:    Add motor_min to shift the result into the new starting bound.
-
             double normalize = (robotDistance-range_min)/(range_max-range_min);
             double scale =  normalize*(motor_max-motor_min);
             double motorVelocity = motor_min + scale;
 
-            // double batterOffset = 13/ batteryVoltage.getVoltage();
+            target = robot.poseFactory.of(current.x(), current.y(), deltaAngle);
 
+            robot.follower.hold(target);
+            robot.follower.update();
+            waitMs(4000);
+            robot.intakeCommand.startIntake().schedule();
             robot.depositCommand.startDeposit(motorVelocity).schedule();
 
             telemetry.addData("Current position:",
@@ -126,6 +121,7 @@ public class teliop extends OpMode {
         }
 
         robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+        robot.follower.update();
         telemetry.update();
         robot.update();
     }
