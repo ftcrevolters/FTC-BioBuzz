@@ -22,7 +22,6 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 @Autonomous(name = "blueNear2", group = "Autonomous")
 public class blueNear2 extends LinearOpMode {
 
-    private Follower follower;
     private Robot robot;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -58,24 +57,24 @@ public class blueNear2 extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
+        robot.follower = Constants.create(hardwareMap);
+        robot.follower.setPose(start);
+        robot.follower.update();
 
         waitForStart();
         schedule(autoRoutine());
 
         while (opModeIsActive()) {
-            follower.update();
+            robot.follower.update();
             Scheduler.execute();
 
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
+            telemetry.addData("x", robot.follower.pose().x());
+            telemetry.addData("y", robot.follower.pose().y());
+            telemetry.addData("heading", robot.follower.pose().heading());
 
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
+            if (robot.follower.currentPath() != null) {
+                telemetry.addData("Current path distance remaining", robot.follower.distanceToEndpoint());
+                telemetry.addData("Path number", robot.follower.pathIndex());
             }
 
             telemetry.update();
