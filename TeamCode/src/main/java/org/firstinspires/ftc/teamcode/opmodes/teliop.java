@@ -1,23 +1,19 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 
-import com.pedropathing.api.PoseFactory;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 import org.firstinspires.ftc.teamcode.robot.Robot;
-import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 @TeleOp (name="Test Teleop", group = "reVolter-Teleop")
 public class teliop extends OpMode {
     //private Follower follower;
 
     private Robot robot;
-    private VoltageSensor batteryVoltage;
-    double power4deposit = 0.7;
+    double depositVelocity = 1590;
 
     double hiveX = 84;
     double hiveY = 84;
@@ -26,14 +22,29 @@ public class teliop extends OpMode {
     @Override
     public void init() {
         robot = new Robot(hardwareMap,telemetry);
-        batteryVoltage = hardwareMap.get(VoltageSensor.class,"Control Hub");
+        if (PoseStorage.isValid()) {
+
+            robot.follower.setPose(
+                    PoseStorage.currentPose
+            );
+
+            telemetry.addLine("Autonomous pose restored");
+
+        } else {
+
+            robot.follower.setPose(
+                    new Pose(0, 0, 0)
+            );
+
+            telemetry.addLine("WARNING: No saved pose");
+        }
         Scheduler.reset();
     }
 
     @Override
     public void start() {
         robot.follower.setPose(robot.start);
-        robot.depositCommand.startDeposit(power4deposit).schedule();
+        robot.depositCommand.startDeposit(depositVelocity).schedule();
     }
 
     @Override

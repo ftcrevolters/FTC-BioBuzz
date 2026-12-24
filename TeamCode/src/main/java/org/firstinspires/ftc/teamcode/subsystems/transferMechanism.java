@@ -71,7 +71,7 @@ public class transferMechanism {
     }
     public void block()
     {
-        transferServo.setPosition(0.8);
+        transferServo.setPosition(0.5);
     }
     public void unblock()
     {
