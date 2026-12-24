@@ -43,11 +43,24 @@ public class RedFar extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                robot.transferCommand.block(),
+                robot.depositCommand.startDeposit(0.7),
                 robot.Follow(path1()),
+                robot.transferCommand.unblock(),
+                waitMs(3000),
+                robot.transferCommand.block(),
                 robot.Follow(path2()),
+                robot.intakeCommand.TakeFlower(),
                 robot.Follow(path3()),
+                robot.transferCommand.unblock(),
+                waitMs(3000),
+                robot.transferCommand.block(),
                 robot.Follow(path4()),
+                robot.intakeCommand.TakeFlower(),
                 robot.Follow(path5()),
+                robot.transferCommand.unblock(),
+                waitMs(3000),
+                robot.transferCommand.block(),
                 robot.Follow(path6())
         );
     }
