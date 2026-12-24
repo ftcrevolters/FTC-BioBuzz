@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.pedropathing.ivy.Command;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -11,7 +12,10 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class transferMechanism {
     private DcMotor transferMotor1;
     private int TRANSFER_STATUS;
-    private double transferPower = 0.75;
+    private final double TRANSFERPOWER = 0.75;
+
+    private final double UNBLOCK = 1.0;
+    private final double BLOCK = 0.5;
     public Servo transferServo;
     private HardwareMap hmap;
     private Telemetry localTelemetry;
@@ -34,8 +38,9 @@ public class transferMechanism {
      */
     public void start()
     {
-        transferMotor1.setPower(-transferPower);
-        transferServo.setPosition(1);
+        transferServo.setPosition(UNBLOCK);
+        waitMs(1000);
+        transferMotor1.setPower(TRANSFERPOWER);
     }
 
 
@@ -49,11 +54,11 @@ public class transferMechanism {
      */
     private void update()
     {
-        if (transferPower == 0)
+        if (TRANSFERPOWER == 0)
             TRANSFER_STATUS = 0;
-        if (transferPower > 0)
+        if (TRANSFERPOWER > 0)
             TRANSFER_STATUS = 1;
-        if (transferPower < 0)
+        if (TRANSFERPOWER < 0)
             TRANSFER_STATUS = -1;
     }
 
@@ -65,16 +70,17 @@ public class transferMechanism {
     /**
      * Ends shoot command for transfer
      */
-    public void endShoot() {
+    public void endShoot()
+    {
         transferMotor1.setPower(0);
-        transferServo.setPosition(1);
+        transferServo.setPosition(BLOCK);
     }
     public void block()
     {
-        transferServo.setPosition(0.8);
+        transferServo.setPosition(BLOCK);
     }
     public void unblock()
     {
-        transferServo.setPosition(1);
+        transferServo.setPosition(UNBLOCK);
     }
 }
