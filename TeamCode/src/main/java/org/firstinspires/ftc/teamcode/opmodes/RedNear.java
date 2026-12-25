@@ -1,125 +1,148 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.pedropathing.api.Paths;
-
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+import static com.pedropathing.api.Paths.curve;
+import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.api.Paths.path;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous(name = "Red1", group = "Autonomous")
-public class RedNear extends LinearOpMode {
+@Autonomous(name = "Red Near", group = "Autonomous")
+public class RedNear extends OpMode {
     private Robot robot;
 
+    // Poses
     private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final Pose start = poseFactory.of(60, 10, 90);
+    private final Pose nearShoot = poseFactory.of(60, 25, 90);
 
-    private final Pose start = poseFactory.of(58.29, 7.931, 90);
-    private final Pose path1 = poseFactory.of(58.5071, 23.1075, 90);
-    private final Pose point2Start = poseFactory.of(58.5071, 23.1075, 90);
-    private final Pose point2 = poseFactory.of(9.3457, 46.6467, 180);
-    private final Pose point3Start = poseFactory.of(9.3457, 46.6467, 180);
-    private final Pose point3 = poseFactory.of(58.1839, 23.2318, 90);
-    private final Pose point4Start = poseFactory.of(58.1839, 23.2318, 90);
-    private final Pose point4 = poseFactory.of(46.8772, 131.5382, 90);
-    private final Pose point4Control1 = poseFactory.of(69.2759, 101.3972, 0);
-    private final Pose point5Start = poseFactory.of(46.8772, 131.5382, 90);
-    private final Pose point5 = poseFactory.of(57.9569, 119.3845, 270);
-    private final Pose point6Start = poseFactory.of(57.9569, 119.3845, 270);
-    private final Pose point6 = poseFactory.of(11.448, 120.177, 180);
+    private final Pose farFlower = poseFactory.of(48, 132, 90);
+    private final Pose farShoot = poseFactory.of(60, 116, 270);
+    private final Pose toNearFlowerControl = poseFactory.of(65, 78, 0);
 
-    public Path shoot() {
-        return Paths.line(start, path1).linear(start, path1);
+    private final Pose park = poseFactory.of(11, 120, 270);
+
+    public Path toNearShoot() {
+        return Paths.line(start, nearShoot).constant(nearShoot);
     }
 
-    public Path shootToFlower() {
-        return Paths.line(point2Start, point2).linear(point2Start, point2);
+    public Path toFarFlower() {
+        return Paths.curve(nearShoot, toNearFlowerControl, farFlower).linear(start, farFlower);
+    }
+    public Path toFarShoot() {
+        return Paths.line(farFlower, farShoot).linear(start, farShoot);
     }
 
-    public Path backToShoot() {
-        return Paths.line(point3Start, point3).linear(point3Start, point3);
+    public Path toPark() {
+        return Paths.line(farShoot, park).constant(park);
     }
 
-    public Path otherFlower() {
-        return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
-    }
-
-    public Path otherShoot() {
-        return Paths.line(point5Start, point5).linear(point5Start, point5);
-    }
-
-    public Path base() {
-        return Paths.line(point6Start, point6).linear(point6Start, point6);
-    }
-
-    // Autonomous routine
-    public Command autoRoutine() {
+    private Command autoRoutine() {
         return sequential(
-                robot.transferCommand.block(),
-                robot.depositCommand.startDeposit(0.7),
-                robot.Follow(shoot()),
+                // Start flywheel
+                parallel(
+                        robot.depositCommand.startDeposit(1510),
+                        robot.Follow(toNearShoot())
+                ),
+
+                waitMs(1000),
+
+                // Start shooting at far end
+                robot.transferCommand.unblock(),
+                waitMs(2000),
+
+                parallel(
+                        robot.intakeCommand.startIntake(0.7),
+                        robot.transferCommand.startTransfer()
+                ),
+                waitMs(3000),
+
+                // Go to flower near end
+                parallel(
+                        robot.Follow(toFarFlower()),
+                        robot.intakeCommand.stopIntake(),
+                        robot.transferCommand.stopTransfer(),
+                        robot.transferCommand.block(),
+                        robot.intakeCommand.TakeFlower()
+                ),
+
+                // Start flower intake
+                parallel(
+                        robot.intakeCommand.startIntake(0.7),
+                        robot.transferCommand.startTransfer()
+                ),
+                waitMs(4000),
+
+//              // rotate back and shoot
+                parallel(
+                        robot.intakeCommand.stopIntake(),
+                        robot.transferCommand.stopTransfer()
+                ),
+
+                robot.Follow(toFarShoot()),
                 robot.transferCommand.unblock(),
                 waitMs(1000),
-                robot.intakeCommand.startIntake(),
+                parallel(
+                        robot.intakeCommand.startIntake(0.7),
+                        robot.transferCommand.startTransfer()
+                ),
+//              // Go to Park
                 waitMs(2000),
-                robot.transferCommand.block(),
-                robot.intakeCommand.TakeFlower(),
-                robot.Follow(shootToFlower()),
-                waitMs(2000),
-                robot.intakeCommand.stopIntake(),
-                robot.Follow(backToShoot()),
-                robot.transferCommand.unblock(),
-                waitMs(1000),
-                robot.intakeCommand.startIntake(),
-                waitMs(2000),
-                robot.transferCommand.block(),
-                robot.Follow(otherFlower()),
-                waitMs(2000),
-                robot.intakeCommand.stopIntake(),
-                robot.Follow(otherShoot()),
-                robot.transferCommand.unblock(),
-                waitMs(1000),
-                robot.intakeCommand.startIntake(),
-                waitMs(2000),
-                robot.transferCommand.block(),
-                robot.Follow(base()));
+                robot.Follow(toPark())
+        );
     }
 
     @Override
-    public void runOpMode() {
+    public void init() {
         Scheduler.reset();
+        robot = new Robot(hardwareMap, telemetry);
+        robot.follower.setPose(start);
+        robot.transferCommand.block().schedule();
+        robot.intakeCommand.RaiseFlower().schedule();
+    }
 
-        robot.setPose(start);
-        robot.update();
+    @Override
+    public void init_loop() {
+        Scheduler.execute();
+    }
 
-        waitForStart();
+    @Override
+    public void start() {
+        schedule(robot.periodic());
         schedule(autoRoutine());
+    }
 
-        while (opModeIsActive()) {
-            robot.follower.update();
-            Scheduler.execute();
+    @Override
+    public void loop() {
+        Scheduler.execute();
+        robot.periodic();
+        // add your other methods needed in the loop here
 
-            telemetry.addData("x", robot.follower.pose().x());
-            telemetry.addData("y", robot.follower.pose().y());
-            telemetry.addData("heading", robot.follower.pose().heading());
+        telemetry.addData("X", robot.follower.pose().x());
+        telemetry.addData("Y", robot.follower.pose().y());
+        telemetry.addData("Motor speed,", robot.depositCommand.getVelocity());
+        telemetry.addData("Heading", Math.toDegrees(robot.follower.pose().heading()));
+        telemetry.addData("Follower Mode", robot.follower.mode());
+        telemetry.update();
+    }
 
-            if (robot.follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", robot.follower.distanceToEndpoint());
-                telemetry.addData("Path number", robot.follower.pathIndex());
-            }
-
-            telemetry.update();
+    @Override
+    public void stop() {
+        if (robot.follower != null) {
+            PoseStorage.save(robot.follower.pose(),false);
         }
     }
 
 }
-

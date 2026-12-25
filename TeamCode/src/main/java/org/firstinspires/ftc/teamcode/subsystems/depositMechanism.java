@@ -33,33 +33,23 @@ public class depositMechanism{
         depositMotor2.setDirection(DcMotor.Direction.FORWARD);
     }
 
-    /**
-     * Starts the deposit power
-     * @param velocity
-     */
     public void setDepositVelocity(double velocity)
     {
         depositVelocity = velocity;
     }
 
-    /**
-     * Checking Status for Deposit
-     */
-
-
-    public void periodic()
+    public void start(double velocity)
     {
-
-    }
-
-    public void start()
-    {
-        depositMotor.setPower(depositVelocity);
-        depositMotor2.setPower(depositVelocity);
+        depositMotor.setVelocity(velocity);
+        depositMotor2.setVelocity(velocity);
     }
 
     public double getVelocity()
     {
         return depositMotor.getVelocity();
+    }
+    public void periodic()
+    {
+
     }
 }

@@ -50,23 +50,41 @@ public class teliop extends OpMode {
     @Override
     public void loop() {
         Scheduler.execute();
-       if(gamepad1.right_bumper){
-            robot.transferCommand.unblock().schedule();
+
+       // Shoot
+        if (gamepad1.right_trigger > 0.1) {
+            robot.depositCommand.startDeposit(1500);
+        }
+        if (gamepad1.left_trigger > 0.1) {
+            robot.depositCommand.startDeposit(0);
         }
 
+        // Transfer and intake
+        if(gamepad1.a)
+        {
+            robot.transferCommand.startTransfer().schedule();
+            robot.intakeCommand.startIntake(0.7).schedule();
+        }
+        if(gamepad1.b)
+        {
+            robot.transferCommand.stopTransfer().schedule();
+            robot.intakeCommand.stopIntake().schedule();
+        }
+        if(gamepad1.x)
+        {
+            robot.transferCommand.reverseTransfer().schedule();
+            robot.intakeCommand.spitIntake().schedule();
+        }
+
+        // Gate
+        if(gamepad1.right_bumper){
+            robot.transferCommand.unblock().schedule();
+        }
         if(gamepad1.left_bumper){
             robot.transferCommand.block().schedule();
         }
 
-        if (gamepad1.right_trigger > 0.1) {
-            robot.intakeCommand.startIntake().schedule();
-        } else if (gamepad1.left_trigger > 0.1) {
-            robot.intakeCommand.spitIntake().schedule();
-        }
-        else{
-            robot.intakeCommand.stopIntake().schedule();
-        }
-
+        // flower
         if (gamepad1.dpad_down){
             robot.intakeCommand.TakeFlower().schedule();
         }
@@ -86,7 +104,7 @@ public class teliop extends OpMode {
             hiveY=84;
         }
 
-        if (gamepad1.a)
+        if (gamepad1.y)
         {
             deltaAngle = Math.toDegrees(
                     Math.atan2((hiveY - current.y()),(hiveX - current.x())));
@@ -112,7 +130,7 @@ public class teliop extends OpMode {
             robot.follower.hold(target);
             robot.follower.update();
             waitMs(4000);
-            robot.intakeCommand.startIntake().schedule();
+            robot.intakeCommand.startIntake(gamepad1.right_trigger).schedule();
             robot.depositCommand.startDeposit(motorVelocity).schedule();
 
             telemetry.addData("Current position:",

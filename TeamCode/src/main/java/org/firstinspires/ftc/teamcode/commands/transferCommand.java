@@ -18,19 +18,22 @@ public class transferCommand {
      * Starts sending pollen/nectar to the deposit and finishes immediately,
      * leaving the transfer running until endShoot() is run.
      */
-    public Command startShoot() {
+    public Command startTransfer() {
         return Command.build()
-                .setStart(() -> transfer.start())
+                .setStart(() -> transfer.startTransfer())
                 .setDone(() -> true)
                 .requiring();
     }
 
-    /**
-     * Stops sending pollen/nectar to the deposit.
-     */
-    public Command endShoot() {
+    public Command reverseTransfer() {
         return Command.build()
-                .setStart(() -> transfer.endShoot())
+                .setStart(() -> transfer.reverseTransfer())
+                .setDone(() -> true)
+                .requiring();
+    }
+    public Command stopTransfer() {
+        return Command.build()
+                .setStart(() -> transfer.stopTransfer())
                 .setDone(() -> true)
                 .requiring();
     }

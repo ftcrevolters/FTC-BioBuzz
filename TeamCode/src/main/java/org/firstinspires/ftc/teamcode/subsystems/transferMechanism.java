@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import static com.pedropathing.ivy.commands.Commands.waitMs;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -10,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class transferMechanism {
-    private DcMotor transferMotor1;
+    private DcMotor transferMotor;
     private int TRANSFER_STATUS;
     private final double TRANSFERPOWER = 0.75;
 
@@ -24,29 +22,35 @@ public class transferMechanism {
     {
         this.hmap = hardwareMap;
         this.localTelemetry = telemetry;
-        transferMotor1 = hmap.get(DcMotor.class, "transferMotor");
-        transferMotor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        transferMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
+        transferMotor = hmap.get(DcMotor.class, "transferMotor");
+        transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transferMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         transferServo = hmap.get(Servo.class, "transferServo");
 
         telemetry.addData("Transfer Mechanism", "Initialized");
         telemetry.update();
     }
 
-    /**
-     * Starts the transfer command
-     */
-    public void start()
+    public void startTransfer()
     {
-        transferServo.setPosition(UNBLOCK);
-        waitMs(1000);
-        transferMotor1.setPower(TRANSFERPOWER);
+        transferMotor.setPower(TRANSFERPOWER);
+    }
+    public void reverseTransfer()
+    {
+        transferMotor.setPower(TRANSFERPOWER);
     }
 
-
-    public int getTransfer()
+    public void stopTransfer()
     {
-        return TRANSFER_STATUS;
+        transferMotor.setPower(0);
+    }
+    public void block()
+    {
+        transferServo.setPosition(BLOCK);
+    }
+    public void unblock()
+    {
+        transferServo.setPosition(UNBLOCK);
     }
 
     public void periodic()
@@ -59,20 +63,4 @@ public class transferMechanism {
             TRANSFER_STATUS = -1;
     }
 
-    /**
-     * Ends shoot command for transfer
-     */
-    public void endShoot()
-    {
-        transferMotor1.setPower(0);
-        transferServo.setPosition(BLOCK);
-    }
-    public void block()
-    {
-        transferServo.setPosition(BLOCK);
-    }
-    public void unblock()
-    {
-        transferServo.setPosition(UNBLOCK);
-    }
 }

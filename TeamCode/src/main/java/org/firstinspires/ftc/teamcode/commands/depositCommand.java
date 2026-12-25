@@ -19,8 +19,7 @@ public class depositCommand {
      */
     public Command startDeposit(double velocity) {
         return Command.build()
-                .setStart(() -> deposit.setDepositVelocity(velocity))
-                .setExecute(() -> deposit.periodic())
+                .setStart(() -> deposit.start(velocity))
                 .setDone(() -> true)
                 .requiring();
     }

@@ -1,11 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.behaviors.BlockedBehavior;
-import com.pedropathing.ivy.behaviors.ConflictBehavior;
-import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -22,7 +17,7 @@ public class intakeMechanism{
     private DigitalChannel beamBreaker;
     // Intake state
     private int INTAKE_STATUS;
-    private double intakePower =0.7;
+    private double intakePower =0.3;
     private int count;
     private HardwareMap hmap;
     private Telemetry localTelemetry;
@@ -40,14 +35,8 @@ public class intakeMechanism{
         intakeMotor = hmap.get(DcMotor.class, "intakeMotor");
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         intakeMotor.setDirection(DcMotor.Direction.REVERSE);
-        transferMotor = hmap.get(DcMotor.class, "transferMotor");
-        transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        transferMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         flowerIntake = hmap.get(Servo.class, "flowerIntake");
         flowerIntake.setDirection(Servo.Direction.FORWARD);
-
-        //telemetry.addData("Intake Mechanism", "Initialized");
-        //telemetry.update();
     }
     // Methods for the intake mechanism
 
@@ -57,13 +46,11 @@ public class intakeMechanism{
     public void start()
     {
         intakeMotor.setPower(intakePower);
-        transferMotor.setPower(intakePower);
     }
 
     public void end()
     {
         intakeMotor.setPower(0);
-        transferMotor.setPower(0);
         intakePower = 0;
     }
 
@@ -88,15 +75,15 @@ public class intakeMechanism{
     {
         intakePower = power;
     }
-    public void getFlower()
+    public void lowerFlower()
     {
-        flowerIntake.setPosition(0.6);
+        flowerIntake.setPosition(1.0);
         localTelemetry.addData("flower servo position", flowerIntake.getPosition());
         localTelemetry.update();
     }
     public void raiseFlower()
     {
-        flowerIntake.setPosition(0.12);
+        flowerIntake.setPosition(0.45);
         localTelemetry.addData("flower servo position", flowerIntake.getPosition());
         localTelemetry.update();
     }
@@ -118,5 +105,6 @@ public class intakeMechanism{
         if (intakePower > 0)
             INTAKE_STATUS = 1;
         if (intakePower < 0)
-            INTAKE_STATUS = -1;    }
+            INTAKE_STATUS = -1;
+    }
 }

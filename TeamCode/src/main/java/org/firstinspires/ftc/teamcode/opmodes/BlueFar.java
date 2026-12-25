@@ -14,6 +14,7 @@ import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.api.Paths.path;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
@@ -54,33 +55,56 @@ public class BlueFar extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 // Start flywheel
-                robot.depositCommand.startDeposit(1510),
-                robot.Follow(toFarShoot()),
+                parallel(
+                    robot.depositCommand.startDeposit(1510),
+                    robot.Follow(toFarShoot())
+                ),
+
                 waitMs(1000),
+
                 // Start shooting at far end
                 robot.transferCommand.unblock(),
                 waitMs(2000),
-                robot.intakeCommand.startIntake(),
+
+                parallel(
+                    robot.intakeCommand.startIntake(0.7),
+                    robot.transferCommand.startTransfer()
+                ),
                 waitMs(3000),
+
                 // Go to flower near end
-                robot.Follow(toNearFlower()),
-                waitMs(700),
+                parallel(
+                    robot.Follow(toNearFlower()),
+                    robot.intakeCommand.stopIntake(),
+                    robot.transferCommand.stopTransfer(),
+                    robot.transferCommand.block(),
+                    robot.intakeCommand.TakeFlower()
+                ),
+
                 // Start flower intake
-                robot.transferCommand.block(),
-                waitMs(1000),
-                robot.intakeCommand.startIntake(),
+                parallel(
+                    robot.intakeCommand.startIntake(0.7),
+                    robot.transferCommand.startTransfer()
+                ),
                 waitMs(4000),
+
 //              // rotate back and shoot
-                robot.intakeCommand.stopIntake(),
+                parallel(
+                    robot.intakeCommand.stopIntake(),
+                    robot.transferCommand.stopTransfer()
+                ),
+
                 robot.Follow(toNearShoot()),
-                robot.depositCommand.startDeposit(1500),
                 robot.transferCommand.unblock(),
                 waitMs(1000),
-                robot.intakeCommand.startIntake(),
+                parallel(
+                        robot.intakeCommand.startIntake(0.7),
+                        robot.transferCommand.startTransfer()
+                ),
 //              // Go to Park
-                waitMs(700),
+                waitMs(2000),
                 robot.Follow(toPark())
-                );
+        );
     }
 
     @Override
@@ -88,12 +112,13 @@ public class BlueFar extends OpMode {
         Scheduler.reset();
         robot = new Robot(hardwareMap, telemetry);
         robot.follower.setPose(start);
+        robot.transferCommand.block().schedule();
+        robot.intakeCommand.RaiseFlower().schedule();
     }
 
     @Override
     public void init_loop() {
         Scheduler.execute();
-        robot.transferCommand.block().schedule();
     }
 
     @Override
