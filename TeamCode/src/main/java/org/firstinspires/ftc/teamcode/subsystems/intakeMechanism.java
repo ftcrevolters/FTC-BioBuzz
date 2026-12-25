@@ -101,27 +101,6 @@ public class intakeMechanism{
         localTelemetry.update();
     }
 
-    // Update method for the intake mechanism
-
-    /**
-     * update
-     * @return
-     */
-    public void update()
-    {
-        if (intakePower == 0)
-            INTAKE_STATUS = 0;
-        if (intakePower > 0)
-            INTAKE_STATUS = 1;
-        if (intakePower < 0)
-            INTAKE_STATUS = -1;
-
-        intakeMotor.setPower(intakePower);
-        transferMotor.setPower(intakePower);
-//        localTelemetry.addData("Intake motor power", intakeMotor.getPower());
-//        localTelemetry.addData("flower servo position", flowerIntake.getPosition());
-//        localTelemetry.update();
-    }
     // periodic method for the intake mechanism
 
     /**
@@ -134,6 +113,10 @@ public class intakeMechanism{
     }
     public void periodic()
     {
-        update();
-    }
+        if (intakePower == 0)
+            INTAKE_STATUS = 0;
+        if (intakePower > 0)
+            INTAKE_STATUS = 1;
+        if (intakePower < 0)
+            INTAKE_STATUS = -1;    }
 }

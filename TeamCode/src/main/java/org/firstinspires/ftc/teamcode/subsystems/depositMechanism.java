@@ -45,24 +45,21 @@ public class depositMechanism{
     /**
      * Checking Status for Deposit
      */
-    private void update()
-    {
-        depositMotor.setVelocity(depositVelocity);
-        depositMotor2.setVelocity(depositVelocity);
-//        localTelemetry.addData("Current velocity",
-//                "Motor-1=%f, Motor-2=%f",
-//                depositMotor.getVelocity(),
-//                depositMotor2.getVelocity());
-    }
+
 
     public void periodic()
     {
-        update();
+
     }
 
     public void start()
     {
         depositMotor.setPower(depositVelocity);
         depositMotor2.setPower(depositVelocity);
+    }
+
+    public double getVelocity()
+    {
+        return depositMotor.getVelocity();
     }
 }

@@ -14,7 +14,9 @@ public class depositCommand {
         this.deposit = new depositMechanism(hardwareMap, telemetry);
     }
 
-    /** Starts the motor for shooting */
+    /**
+     * Starts the motor for shooting
+     */
     public Command startDeposit(double velocity) {
         return Command.build()
                 .setStart(() -> deposit.setDepositVelocity(velocity))
@@ -22,8 +24,13 @@ public class depositCommand {
                 .setDone(() -> true)
                 .requiring();
     }
-    public void periodic()
-    {
+
+    public void periodic() {
         deposit.periodic();
     }
+
+    public double getVelocity() {
+        return deposit.getVelocity();
+    }
+
 }

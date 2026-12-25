@@ -14,8 +14,8 @@ public class transferMechanism {
     private int TRANSFER_STATUS;
     private final double TRANSFERPOWER = 0.75;
 
-    private final double UNBLOCK = 1.0;
-    private final double BLOCK = 0.5;
+    private final double UNBLOCK = 0.5;
+    private final double BLOCK = 1.0;
     public Servo transferServo;
     private HardwareMap hmap;
     private Telemetry localTelemetry;
@@ -49,10 +49,7 @@ public class transferMechanism {
         return TRANSFER_STATUS;
     }
 
-    /**
-     * Checks status of transfer
-     */
-    private void update()
+    public void periodic()
     {
         if (TRANSFERPOWER == 0)
             TRANSFER_STATUS = 0;
@@ -60,11 +57,6 @@ public class transferMechanism {
             TRANSFER_STATUS = 1;
         if (TRANSFERPOWER < 0)
             TRANSFER_STATUS = -1;
-    }
-
-    public void periodic()
-    {
-        update();
     }
 
     /**
