@@ -95,17 +95,15 @@ public class teliop extends OpMode {
         Pose current = robot.follower.pose();
         double deltaAngle;
         double robotDistance;
-        if (gamepad1.b)
-        {
-            hiveY=60;
-        }
-        if (gamepad1.y)
-        {
-            hiveY=84;
-        }
 
         if (gamepad1.y)
         {
+            if (current.y() > 72)
+            {
+                hiveY = 84;
+            }else{
+                hiveY = 60;
+            }
             deltaAngle = Math.toDegrees(
                     Math.atan2((hiveY - current.y()),(hiveX - current.x())));
             robotDistance = Math.sqrt(
