@@ -21,11 +21,11 @@ public class intakeCommand {
      * Starts the intake
      * @return
      */
-    public Command startIntake(double intkaePower)
+    public Command startIntake(double intakePower)
     {
         return Command.build()
                 .setStart(()->{
-                    intake.setIntake(intkaePower);
+                    intake.setIntake(intakePower);
                     intake.start();
                 })
                 .setExecute(()->{intake.periodic();})

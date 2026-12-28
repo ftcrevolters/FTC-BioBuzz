@@ -78,8 +78,8 @@ public class Robot {
         return infinite(this::update);
     }
 
-    public void setPose(Pose pose){
-        follower.setPose(pose);
+    public void setPose(double x, double y, double heading){
+        follower.setPose(poseFactory.of(x,y,heading));
     }
 
     public void drive(double forward, double lateral, double turn)

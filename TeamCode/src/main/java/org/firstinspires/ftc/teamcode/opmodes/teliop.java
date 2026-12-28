@@ -4,6 +4,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
@@ -13,11 +14,15 @@ public class teliop extends OpMode {
 
     private Robot robot;
     double depositVelocity = 1590;
+    Pose current = null;
+    double heading;
 
+    final double  RANGE_MIN = 30.0;
+    final double RANGE_MAX = 48.0;
+    final double MOTOR_MIN_VEL = 1450;
+    final double MOTOR_MAX_VEL = 1590;
     double hiveX = 84;
     double hiveY = 84;
-
-    private boolean wasShooting = false;
 
     @Override
     public void init() {
@@ -26,7 +31,7 @@ public class teliop extends OpMode {
             robot.follower.setPose(PoseStorage.currentPose);
             telemetry.addLine("Autonomous pose restored");
         } else {
-            robot.follower.setPose(new Pose(0, 0, 0));
+            robot.setPose(82, 132, 270);
             telemetry.addLine("WARNING: No saved pose");
         }
         Scheduler.reset();
@@ -37,10 +42,33 @@ public class teliop extends OpMode {
         robot.depositCommand.startDeposit(depositVelocity).schedule();
     }
 
+    public double getVelocity(){
+        hiveY = current.y()>72? 84:60;
+        double dx = hiveX - current.x();
+        double dy = hiveY - current.y();
+        heading = Math.toDegrees(Math.atan2(dy, dx));
+        double robotDistance = Math.hypot(dx, dy);
+
+        // How map function Works
+        //• Normalize: Subtract range_min from distance and divide by the range span
+        //              (range_max - range_min) to find where distance sits.
+        //• Scale:     Multiply that by the target span motor_max - motor_min.
+        //• Offset:    Add motor_min to shift the result into the new starting bound.
+        double normalize = (robotDistance-RANGE_MIN)/(RANGE_MAX-RANGE_MIN);
+        double scale =  normalize*(MOTOR_MAX_VEL-MOTOR_MIN_VEL);
+        double motorVelocity = MOTOR_MIN_VEL + scale;
+
+        motorVelocity = Math.min(motorVelocity, 1590);
+
+        telemetry.addData("Distance", robotDistance);
+        telemetry.addData("Velocity", motorVelocity);
+        telemetry.addData("Target heading", heading);
+        return motorVelocity;
+    }
     @Override
     public void loop() {
         Scheduler.execute();
-
+        current = robot.follower.pose();
         // Shoot
         if (gamepad1.right_trigger > 0.1) {
             robot.depositCommand.startDeposit(1500).schedule();
@@ -78,47 +106,31 @@ public class teliop extends OpMode {
         if (gamepad1.dpad_up) {
             robot.intakeCommand.RaiseFlower().schedule();
         }
-
-        Pose current = robot.follower.pose();
+        getVelocity();
 
         if (gamepad1.y) {
-            hiveY = current.y() > 72 ? 84 : 60;
-
-            double dx = hiveX - current.x();
-            double dy = hiveY - current.y();
-            double heading = Math.atan2(dy, dx);
-            double dist = Math.hypot(dx, dy);
-
-            // How map function Works
-            //• Normalize: Subtract range_min from distance and divide by the range span
-            //              (range_max - range_min) to find where distance sits.
-            //• Scale:     Multiply that by the target span motor_max - motor_min.
-            //• Offset:    Add motor_min to shift the result into the new starting bound.
-            double t = Math.min(1, Math.max(0, (dist - 30.0) / (48.0 - 30.0)));
-            double motorVelocity = 1450 + t * (1590 - 1450);
-
+            robot.transferCommand.stopTransfer().schedule();
+            robot.intakeCommand.stopIntake().schedule();
+            robot.transferCommand.unblock().schedule();
             robot.follower.hold(robot.poseFactory.of(current.x(), current.y(), heading));
-            robot.depositCommand.startDeposit(motorVelocity).schedule();
-
-            double err = Math.atan2(Math.sin(heading - current.heading()),
-                    Math.cos(heading - current.heading()));
-            if (Math.abs(err) < Math.toRadians(3)) {
-                robot.transferCommand.startTransfer().schedule();
-                robot.intakeCommand.startIntake(0.7).schedule();
-            }
-
-            wasShooting = true;
-            telemetry.addData("Distance", dist);
-            telemetry.addData("Velocity", motorVelocity);
-            telemetry.addData("Aim error (deg)", Math.toDegrees(err));
-        } else {
-            if (wasShooting) {
-                robot.transferCommand.stopTransfer().schedule();
-                robot.intakeCommand.stopIntake().schedule();
-                wasShooting = false;
-            }
-            robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+            robot.follower.update();
+            // ToDo fix the 2 sec delay to smart way if waiting
+//            robot.transferCommand.stopTransfer().schedule();
+//            robot.intakeCommand.stopIntake().schedule();
+//            robot.transferCommand.unblock().schedule();
+            waitMs(2000);
+            robot.transferCommand.startTransfer().schedule();
+            robot.intakeCommand.startIntake(0.7).schedule();
+            robot.depositCommand.startDeposit(getVelocity()).schedule();
+            waitMs(2000);
+//            robot.transferCommand.block().schedule();
+//            robot.transferCommand.stopTransfer().schedule();
+//            robot.intakeCommand.stopIntake().schedule();
         }
+
+        robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+        robot.follower.update();
+
 
         telemetry.addData("Pose", "x=%.1f y=%.1f h=%.1f",
                 current.x(), current.y(), Math.toDegrees(current.heading()));

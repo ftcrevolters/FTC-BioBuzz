@@ -53,7 +53,7 @@ public class BlueNear extends OpMode {
     public void init() {
         Scheduler.reset();
         robot = new Robot(hardwareMap, telemetry);
-        robot.setPose(start);
+        robot.setPose(81.7573, 8.9179, 90);
     }
 
     @Override
