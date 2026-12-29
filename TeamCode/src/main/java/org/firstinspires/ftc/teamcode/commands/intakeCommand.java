@@ -74,7 +74,7 @@ public class intakeCommand {
     {
         return Command.build()
                 .setStart(() -> {
-                    intake.lowerFlower();
+                    intake.raiseFlower();
                 })
                 .setDone(()->{
                     return true;
@@ -86,7 +86,7 @@ public class intakeCommand {
     {
         return Command.build()
                 .setStart(() -> {
-                    intake.raiseFlower();
+                    intake.lowerFlower();
                 })
                 .setDone(()->{
                     return true;

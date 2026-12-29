@@ -17,6 +17,8 @@ public class intakeMechanism{
     private DigitalChannel beamBreaker;
     // Intake state
     private int INTAKE_STATUS;
+    final private double RAISE = 1.0;
+    final private double LOWER = 0.55;
     private double intakePower =0.3;
     private int count;
     private HardwareMap hmap;
@@ -77,13 +79,13 @@ public class intakeMechanism{
     }
     public void lowerFlower()
     {
-        flowerIntake.setPosition(1.0);
+        flowerIntake.setPosition(LOWER);
         localTelemetry.addData("flower servo position", flowerIntake.getPosition());
         localTelemetry.update();
     }
     public void raiseFlower()
     {
-        flowerIntake.setPosition(0.45);
+        flowerIntake.setPosition(RAISE);
         localTelemetry.addData("flower servo position", flowerIntake.getPosition());
         localTelemetry.update();
     }

@@ -5,6 +5,12 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.limelightvision.LLStatus;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
+
+
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
@@ -23,6 +29,8 @@ public class teliop extends OpMode {
     final double MOTOR_MAX_VEL = 1590;
     double hiveX = 84;
     double hiveY = 84;
+    Limelight3A limelight;
+
 
     @Override
     public void init() {
@@ -34,16 +42,18 @@ public class teliop extends OpMode {
             robot.setPose(82, 132, 270);
             telemetry.addLine("WARNING: No saved pose");
         }
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.setPollRateHz(100); // This sets how often we ask Limelight for data (100 times per second)
         Scheduler.reset();
     }
 
     @Override
     public void start() {
-        robot.depositCommand.startDeposit(depositVelocity).schedule();
+        //robot.depositCommand.startDeposit(depositVelocity).schedule();
+        limelight.start(); // makes limelight start looking
     }
 
     public double getVelocity(){
-        hiveY = current.y()>72? 84:60;
         double dx = hiveX - current.x();
         double dy = hiveY - current.y();
         heading = Math.toDegrees(Math.atan2(dy, dx));
@@ -65,11 +75,27 @@ public class teliop extends OpMode {
         telemetry.addData("Target heading", heading);
         return motorVelocity;
     }
+    public void setAlliance(int alliance){
+        if (alliance == 1){
+            limelight.pipelineSwitch(1);
+        }
+        if (alliance == 0){
+            limelight.pipelineSwitch(0);
+        }
+    }
     @Override
     public void loop() {
         Scheduler.execute();
+        LLResult result = limelight.getLatestResult();
         current = robot.follower.pose();
+        hiveY = current.y()>72? 84:60;
         // Shoot
+        if (gamepad1.dpad_left){
+            setAlliance(1); // red
+        }
+        if(gamepad1.dpad_right){
+            setAlliance(0); // blue
+        }
         if (gamepad1.right_trigger > 0.1) {
             robot.depositCommand.startDeposit(1500).schedule();
         }
@@ -106,34 +132,50 @@ public class teliop extends OpMode {
         if (gamepad1.dpad_up) {
             robot.intakeCommand.RaiseFlower().schedule();
         }
-        getVelocity();
-
         if (gamepad1.y) {
-            robot.transferCommand.stopTransfer().schedule();
-            robot.intakeCommand.stopIntake().schedule();
-            robot.transferCommand.unblock().schedule();
-            robot.follower.hold(robot.poseFactory.of(current.x(), current.y(), heading));
-            robot.follower.update();
-            // ToDo fix the 2 sec delay to smart way if waiting
+                robot.transferCommand.stopTransfer().schedule();
+                robot.intakeCommand.stopIntake().schedule();
+                robot.transferCommand.unblock().schedule();
+                robot.follower.hold(robot.poseFactory.of(current.x(), current.y(), heading));
+                robot.follower.update();
+                // ToDo fix the 2 sec delay to smart way if waiting
+                waitMs(2000);
+                robot.depositCommand.startDeposit(getVelocity()).schedule();
+                robot.transferCommand.startTransfer().schedule();
+                robot.intakeCommand.startIntake(0.7).schedule();
+                waitMs(2000);
+            if(result == null || !result.isValid()){
+                telemetry.addData("hive status","tipped");
+            }
 //            robot.transferCommand.stopTransfer().schedule();
 //            robot.intakeCommand.stopIntake().schedule();
 //            robot.transferCommand.unblock().schedule();
-            waitMs(2000);
-            robot.transferCommand.startTransfer().schedule();
-            robot.intakeCommand.startIntake(0.7).schedule();
-            robot.depositCommand.startDeposit(getVelocity()).schedule();
-            waitMs(2000);
-//            robot.transferCommand.block().schedule();
+//            robot.follower.hold(robot.poseFactory.of(current.x(), current.y(), heading));
+//            robot.follower.update();
+           // ToDo fix the 2 sec delay to smart way if waiting
 //            robot.transferCommand.stopTransfer().schedule();
 //            robot.intakeCommand.stopIntake().schedule();
+//            robot.transferCommand.unblock().schedule();
+//            waitMs(2000);
+//            robot.depositCommand.startDeposit(getVelocity()).schedule();
+//            robot.transferCommand.startTransfer().schedule();
+//            robot.intakeCommand.startIntake(0.7).schedule();
+//            waitMs(2000);
         }
 
         robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         robot.follower.update();
 
-
         telemetry.addData("Pose", "x=%.1f y=%.1f h=%.1f",
                 current.x(), current.y(), Math.toDegrees(current.heading()));
+
+//        if (result != null && result.isValid()) {
+//            telemetry.addData("hive status","not tipped");
+//        }
+//        if(result == null || !result.isValid()){
+//            if(result == null){telemetry.addData("Limelight", "No Targets");}
+//
+//        }
 
         robot.follower.update();
         robot.update();
