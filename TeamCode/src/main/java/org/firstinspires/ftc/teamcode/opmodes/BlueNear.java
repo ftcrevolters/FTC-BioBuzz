@@ -10,6 +10,7 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -19,6 +20,8 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 public class BlueNear extends OpMode {
 
     private Robot robot;
+    Limelight3A limelight;
+
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
