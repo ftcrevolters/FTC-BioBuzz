@@ -20,7 +20,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous(name = "blue-far", group = "Autonomous")
+@Autonomous(name = "blue-far/red-near", group = "Autonomous")
 public class BlueFar extends OpMode {
     private Robot robot;
 

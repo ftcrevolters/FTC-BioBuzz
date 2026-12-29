@@ -19,7 +19,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-@Autonomous(name = "blueNear3", group = "Autonomous")
+@Autonomous(name = "blueNear/redFar", group = "Autonomous")
 public class blueNear3 extends OpMode {
     private Robot robot;
 

@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 
 
 
-    @Autonomous(name = "BluePark", group = "Autonomous")
+    @Autonomous(name = "BlueNearPark/RedFarPark", group = "Autonomous")
     public class BluePark extends LinearOpMode {
 
 
