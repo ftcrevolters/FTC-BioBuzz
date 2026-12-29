@@ -4,6 +4,7 @@ import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -82,15 +83,14 @@ public class Robot {
         return infinite(this::update);
     }
 
-    public void setPose(Pose pose){
-        follower.setPose(pose);
+    public void setPose(double x, double y, double heading){
+        follower.setPose(poseFactory.of(x,y,heading));
     }
 
     public void drive(double forward, double lateral, double turn)
     {
         follower.manual(forward, lateral, turn);
     }
-
     public void update(){
         follower.update();
         intakeCommand.periodic();

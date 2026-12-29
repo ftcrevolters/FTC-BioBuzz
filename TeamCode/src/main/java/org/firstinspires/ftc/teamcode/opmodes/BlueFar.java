@@ -6,6 +6,8 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -22,7 +24,7 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 @Autonomous(name = "blue-far", group = "Autonomous")
 public class BlueFar extends OpMode {
     private Robot robot;
-
+    Limelight3A limelight;
 
     // Poses
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -52,6 +54,14 @@ public class BlueFar extends OpMode {
         return Paths.line(nearShoot, park).constant(park);
     }
 
+    public Command shoot(){
+        LLResult result = limelight.getLatestResult();
+        if (result != null && result.isValid()) {
+            robot.intakeCommand.startIntake(0.7);
+            robot.transferCommand.startTransfer();
+        }
+        return null;
+    }
     private Command autoRoutine() {
         return sequential(
                 // Start flywheel
@@ -65,11 +75,7 @@ public class BlueFar extends OpMode {
                 // Start shooting at far end
                 robot.transferCommand.unblock(),
                 waitMs(2000),
-
-                parallel(
-                    robot.intakeCommand.startIntake(0.7),
-                    robot.transferCommand.startTransfer()
-                ),
+                shoot(),
                 waitMs(3000),
 
                 // Go to flower near end
@@ -97,10 +103,7 @@ public class BlueFar extends OpMode {
                 robot.Follow(toNearShoot()),
                 robot.transferCommand.unblock(),
                 waitMs(1000),
-                parallel(
-                        robot.intakeCommand.startIntake(0.7),
-                        robot.transferCommand.startTransfer()
-                ),
+                shoot(),
 //              // Go to Park
                 waitMs(2000),
                 robot.Follow(toPark())
@@ -114,6 +117,9 @@ public class BlueFar extends OpMode {
         robot.follower.setPose(start);
         robot.transferCommand.block().schedule();
         robot.intakeCommand.RaiseFlower().schedule();
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.setPollRateHz(100); // This sets how often we ask Limelight for data (100 times per second)
+        limelight.pipelineSwitch(0); // blue
     }
 
     @Override

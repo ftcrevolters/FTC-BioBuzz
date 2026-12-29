@@ -21,11 +21,11 @@ public class intakeCommand {
      * Starts the intake
      * @return
      */
-    public Command startIntake(double intkaePower)
+    public Command startIntake(double intakePower)
     {
         return Command.build()
                 .setStart(()->{
-                    intake.setIntake(intkaePower);
+                    intake.setIntake(intakePower);
                     intake.start();
                 })
                 .setExecute(()->{intake.periodic();})
@@ -74,7 +74,7 @@ public class intakeCommand {
     {
         return Command.build()
                 .setStart(() -> {
-                    intake.lowerFlower();
+                    intake.raiseFlower();
                 })
                 .setDone(()->{
                     return true;
@@ -86,7 +86,7 @@ public class intakeCommand {
     {
         return Command.build()
                 .setStart(() -> {
-                    intake.raiseFlower();
+                    intake.lowerFlower();
                 })
                 .setDone(()->{
                     return true;
