@@ -26,6 +26,9 @@ public class Robot {
     public intakeCommand intakeCommand;
     public depositCommand depositCommand;
     public transferCommand transferCommand;
+
+    public configPose configPose;
+
     // All 4 Hive options
     public static double hiveX;
     public static double hiveY;
@@ -67,6 +70,7 @@ public class Robot {
         this.transferCommand = new transferCommand(hardwareMap, telemetry);
         follower = Constants.create(hardwareMap);
         this.localtelemetry = telemetry;
+        configPose = new configPose(this);
     }
     public Command Follow(Path path)
     {
