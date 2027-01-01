@@ -30,8 +30,9 @@ public class BlueFar extends OpMode {
     private final Pose start = poseFactory.of(82, 132, 270);
     private final Pose farShoot = poseFactory.of(82, 116, 270);
 
-    private final Pose nearFlower = poseFactory.of(96, 18, 270);
-    private final Pose nearShoot = poseFactory.of(82, 25, 90);
+    private final Pose nearFlower = poseFactory.of(92, 12, 270);
+    private final Pose nearShoot = poseFactory.of(80, 23, 90);
+    private final Pose startNearShoot = poseFactory.of(92, 36, 90);
     private final Pose toNearFlowerControl = poseFactory.of(65, 78, 0);
 
     private final Pose park = poseFactory.of(130, 25, 90);
@@ -43,9 +44,13 @@ public class BlueFar extends OpMode {
     public Path toNearFlower() {
         return Paths.curve(farShoot, toNearFlowerControl, nearFlower).linear(start, nearFlower);
     }
+    public Path pullPollen() {
+        return Paths.line(nearFlower, startNearShoot).linear(nearFlower, startNearShoot);
+    }
+
 
     public Path toNearShoot() {
-        return Paths.line(nearFlower, nearShoot).constant(nearShoot);
+        return Paths.line(startNearShoot, nearShoot).constant(nearShoot);
     }
 
     public Path toPark() {
@@ -56,33 +61,35 @@ public class BlueFar extends OpMode {
                 // Start flywheel
                 parallel(
                     robot.depositCommand.startDeposit(1510),
+                    robot.intakeCommand.TakeFlower(),
+                    robot.transferCommand.unblock(),
                     robot.Follow(toFarShoot())
                 ),
 
                 waitMs(1000),
-
                 // Start shooting at far end
                 robot.transferCommand.unblock(),
                 waitMs(2000),
-                robot.intakeCommand.startIntake(0.7),
-                robot.transferCommand.startTransfer(),
+                // Start shooting at far end
+                parallel(robot.intakeCommand.startIntake(0.7),
+                        robot.transferCommand.startTransfer()),
                 waitMs(3000),
 
                 // Go to flower near end
                 parallel(
                     robot.Follow(toNearFlower()),
-                    robot.intakeCommand.stopIntake(),
-                    robot.transferCommand.stopTransfer(),
                     robot.transferCommand.block(),
                     robot.intakeCommand.TakeFlower()
                 ),
+                waitMs(1500),
 
                 // Start flower intake
                 parallel(
                     robot.intakeCommand.startIntake(0.7),
-                    robot.transferCommand.startTransfer()
+                    robot.transferCommand.startTransfer(),
+                    robot.Follow(pullPollen())
                 ),
-                waitMs(4000),
+                waitMs(2000),
 
 //              // rotate back and shoot
                 parallel(
@@ -90,11 +97,22 @@ public class BlueFar extends OpMode {
                     robot.transferCommand.stopTransfer()
                 ),
 
+                parallel(
                 robot.Follow(toNearShoot()),
-                robot.transferCommand.unblock(),
-                waitMs(1000),
-                // Go to Park
+                robot.transferCommand.unblock()
+                        ),
                 waitMs(2000),
+                parallel(
+                        robot.intakeCommand.startIntake(0.7),
+                        robot.transferCommand.startTransfer()
+                ),
+                // Go to Park
+                waitMs(3000),
+                parallel(
+                        robot.intakeCommand.stopIntake(),
+                        robot.transferCommand.stopTransfer(),
+                        robot.transferCommand.block()
+                ),
                 robot.Follow(toPark())
         );
     }
@@ -105,8 +123,6 @@ public class BlueFar extends OpMode {
         robot = new Robot(hardwareMap, telemetry);
         robot.follower.setPose(start);
         robot.transferCommand.block().schedule();
-        robot.intakeCommand.RaiseFlower().schedule();
-
     }
 
     @Override

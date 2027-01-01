@@ -37,7 +37,7 @@ public class transferMechanism {
     }
     public void reverseTransfer()
     {
-        transferMotor.setPower(TRANSFERPOWER);
+        transferMotor.setPower(-TRANSFERPOWER);
     }
 
     public void stopTransfer()

@@ -29,7 +29,7 @@ public class teliop extends OpMode {
     final double MOTOR_MAX_VEL = 1590;
     double hiveX = 84;
     double hiveY = 84;
-    Limelight3A limelight;
+//    Limelight3A limelight;
 
 
     @Override
@@ -42,15 +42,15 @@ public class teliop extends OpMode {
             robot.setPose(82, 132, 270);
             telemetry.addLine("WARNING: No saved pose");
         }
-        limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.setPollRateHz(100); // This sets how often we ask Limelight for data (100 times per second)
+//        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+//        limelight.setPollRateHz(100); // This sets how often we ask Limelight for data (100 times per second)
         Scheduler.reset();
     }
 
     @Override
     public void start() {
         //robot.depositCommand.startDeposit(depositVelocity).schedule();
-        limelight.start(); // makes limelight start looking
+        //limelight.start(); // makes limelight start looking
     }
 
     public double getVelocity(){
@@ -75,27 +75,27 @@ public class teliop extends OpMode {
         telemetry.addData("Target heading", heading);
         return motorVelocity;
     }
-    public void setAlliance(int alliance){
-        if (alliance == 1){
-            limelight.pipelineSwitch(1);
-        }
-        if (alliance == 0){
-            limelight.pipelineSwitch(0);
-        }
-    }
+//    public void setAlliance(int alliance){
+//        if (alliance == 1){
+//            limelight.pipelineSwitch(1);
+//        }
+//        if (alliance == 0){
+//            limelight.pipelineSwitch(0);
+//        }
+//    }
     @Override
     public void loop() {
         Scheduler.execute();
-        LLResult result = limelight.getLatestResult();
+        //LLResult result = limelight.getLatestResult();
         current = robot.follower.pose();
         hiveY = current.y()>72? 84:60;
         // Shoot
-        if (gamepad1.dpad_left){
-            setAlliance(1); // red
-        }
-        if(gamepad1.dpad_right){
-            setAlliance(0); // blue
-        }
+//        if (gamepad1.dpad_left){
+//            setAlliance(1); // red
+//        }
+//        if(gamepad1.dpad_right){
+//            setAlliance(0); // blue
+//        }
         if (gamepad1.right_trigger > 0.1) {
             robot.depositCommand.startDeposit(1500).schedule();
         }
@@ -144,9 +144,9 @@ public class teliop extends OpMode {
                 robot.transferCommand.startTransfer().schedule();
                 robot.intakeCommand.startIntake(0.7).schedule();
                 waitMs(2000);
-            if(result == null || !result.isValid()){
-                telemetry.addData("hive status","tipped");
-            }
+//            if(result == null || !result.isValid()){
+//                telemetry.addData("hive status","tipped");
+//            }
 //            robot.transferCommand.stopTransfer().schedule();
 //            robot.intakeCommand.stopIntake().schedule();
 //            robot.transferCommand.unblock().schedule();

@@ -18,7 +18,7 @@ public class intakeMechanism{
     // Intake state
     private int INTAKE_STATUS;
     final private double RAISE = 1.0;
-    final private double LOWER = 0.55;
+    final private double LOWER = 0.2;
     private double intakePower =0.3;
     private int count;
     private HardwareMap hmap;
